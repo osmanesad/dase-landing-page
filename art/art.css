@@ -67,11 +67,29 @@ h1 { margin: 23px 0 25px; font-size: clamp(72px, 9vw, 150px); line-height: .88; 
 .product-card { position: relative; min-width: 0; border: solid var(--line); border-width: 0 1px 1px 0; }
 .product-media { aspect-ratio: 1.15; display: grid; place-items: center; background: var(--paper-2); overflow: hidden; }
 .product-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.product-media.has-photo {
+  position: relative;
+  background:
+    var(--photo-left-fill, linear-gradient(var(--photo-edge-left, var(--paper-2)), var(--photo-edge-left, var(--paper-2)))) left / 50% 100% no-repeat,
+    var(--photo-right-fill, linear-gradient(var(--photo-edge-right, var(--paper-2)), var(--photo-edge-right, var(--paper-2)))) right / 50% 100% no-repeat;
+}
+.product-card .has-photo img, .related-card .has-photo img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+:is(.product-card, .related-card, .artist-featured) .has-photo:not(.gallery-wall) img {
+  inset: 0 auto 0 50%;
+  width: auto;
+  max-width: 100%;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
 .product-media .placeholder { display: grid; place-items: center; width: 43%; aspect-ratio: 1; color: #514a40; font-size: 12px; letter-spacing: .08em; border: 1px solid #af9d87; outline: 1px solid #d4c4ae; outline-offset: 5px; }
-.product-card:nth-child(5n+2) .product-media { background: #e2dfd2; }
-.product-card:nth-child(5n+3) .product-media { background: #ebe1d5; }
-.product-card:nth-child(5n+4) .product-media { background: #e5e3d9; }
-.product-card:nth-child(5n+5) .product-media { background: #eae0d2; }
+.product-card:nth-child(5n+2) .product-media:not(.has-photo) { background: #e2dfd2; }
+.product-card:nth-child(5n+3) .product-media:not(.has-photo) { background: #ebe1d5; }
+.product-card:nth-child(5n+4) .product-media:not(.has-photo) { background: #e5e3d9; }
+.product-card:nth-child(5n+5) .product-media:not(.has-photo) { background: #eae0d2; }
 .product-body { display: grid; gap: 7px; padding: 14px; }
 .product-body > p { font-size: 12px; color: #514a40; margin: 0; }
 .product-body h3 { font-size: 17px; letter-spacing: -.035em; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
@@ -87,8 +105,6 @@ dialog::backdrop { background: #11110f96; }
 .close { width: 44px; height: 44px; background: transparent; border: 1px solid var(--line); font-size: 24px; }
 dialog h2 { font-size: 36px; }
 #product-image { margin-bottom: 18px; }
-#product-image .product-media { aspect-ratio: 1.55; }
-#product-image img { object-fit: contain; }
 #product-title { margin-bottom: 12px; }
 #product-price { font-weight: 750; }
 #basket-items { list-style: none; padding: 0; margin: 0; }
@@ -132,6 +148,11 @@ dialog h2 { font-size: 36px; }
 .artist-section :focus-visible { outline-color:var(--orange); }
 #product-dialog { width:min(760px,calc(100% - 28px)); padding:clamp(20px,4vw,36px); overscroll-behavior:contain; }
 #product-image .product-media { aspect-ratio:1.6; }
+#product-image .has-photo {
+  display:block;
+  aspect-ratio:auto;
+}
+#product-image img { height:auto; max-height:65dvh; object-fit:contain; }
 #product-image .mini-mosaic { width:42%; }
 .visual-note { font-size:14px; color:#514a40; }
 .gallery-controls { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
@@ -249,3 +270,37 @@ nav { flex-wrap:wrap; }
   .hero-art { min-height:350px; }
   .studio-collage { height:260px; max-width:400px; }
 }
+
+.store-price { display: block; margin-top: 4px; }
+
+/* A quiet gallery wall around the original, uncropped artwork photographs. */
+.product-media.gallery-wall, .product-card .product-media.gallery-wall {
+  background: radial-gradient(ellipse at 35% 20%, #ffffff70, transparent 65%),
+    linear-gradient(135deg, var(--photo-edge-left, #e3dbe1), var(--photo-edge-right, #c9bec9));
+}
+.product-card .gallery-wall img, .related-card .gallery-wall img {
+  padding: clamp(18px, 3vw, 38px);
+  filter: drop-shadow(5px 10px 7px #211c2338);
+}
+#product-image .gallery-wall {
+  display: grid;
+  aspect-ratio: auto;
+  padding: clamp(22px, 4vw, 42px);
+}
+#product-image .gallery-wall img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 62dvh;
+  box-shadow: 5px 10px 18px #211c2340;
+}
+.artist-featured::after { display: none; }
+.artist-featured .product-media { width: 100%; height: 100%; aspect-ratio: auto; }
+.artist-featured .product-media img { position: absolute; inset: 0; object-fit: contain; }
+.artist-featured .gallery-wall img { padding: 22px; filter: drop-shadow(4px 7px 5px #211c2338); }
+.real-collage img { position: absolute; object-fit: contain; box-shadow: 5px 10px 20px #211c2333; }
+.real-collage .hero-watercolor { width: 55%; height: auto; left: 0; top: 0; transform: rotate(-9deg); }
+.real-collage .hero-canvas { width: 40%; height: 88%; right: 3%; top: 5%; transform: rotate(7deg); }
+.real-collage .hero-mosaic { width: 29%; height: auto; left: 30%; bottom: 0; transform: rotate(-5deg); }
+.hero-art:has(.real-collage) { background: linear-gradient(135deg, #e9e4d8, #d0d7cd); }
+.preparation-notice p:last-child { font-size: 15px; }

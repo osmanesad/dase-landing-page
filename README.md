@@ -1,4 +1,66 @@
-# DASE Coffee
+# DASE Coffee · Kahve, kitap ve sanat / Coffee, books & art
+
+Beyoğlu, İstanbul’daki DASE Coffee’nin Türkçe ve İngilizce web sitesi.
+
+A bilingual website for DASE Coffee in Beyoğlu, Istanbul.
+
+[Türkçe](#türkçe) · [English](#english) · [Denetim / Audit](docs/AUDIT.md) · [Değişiklikler / Changelog](CHANGELOG.md)
+
+## Türkçe
+
+### Proje hakkında
+
+DASE’nin kahve, kitap ve sanat dünyasını bir araya getiren, derleme gerektirmeyen statik web sitesi. Ana sayfa ve ayrı Sanat sayfası Türkçe/İngilizce dil seçimini, mobil ekranları ve klavyeyle kullanımı destekler. Kahve ve kitap bölümleri hazırlanıyor; Sanat sayfasında gerçek eser fotoğrafları, sanatçı profilleri, filtreler, detay pencereleri, fotoğraf galerileri ve ilgili eserler bulunur.
+
+### Güncel içerik
+
+- İrem: 8 mozaik; 450 TL liste fiyatı, DASE’de 300 TL dükkân fiyatı.
+- Beyza: 4 suluboya; fiyat ve satın alma bilgisi dükkânda.
+- Ayşegül: 3 tuval; yalnızca sergileniyor, satılık değil. İletişim düğmesi benzer bir çalışma talebi oluşturur.
+- Genel seçki: her sanatçıdan iki eser, toplam altı eser. Sanatçı filtresi o sanatçının tüm eserlerini gösterir.
+- M04, M03’ün ek fotoğrafıdır; ayrı eser değildir. M08 katalogda yer almaz.
+- Online sipariş `ordersEnabled: false` ile kapalıdır. WhatsApp üzerinden uygunluk bilgisi ve kişiye özel çalışma talebi gönderilebilir.
+
+**Adres:** Kuloğlu Mahallesi, Hacıoğlu Sokak No: 1B, Beyoğlu/İstanbul.
+
+Sitede belirtilen soft opening saatleri hafta içi ve cumartesi **09:30–21:30**; pazar şimdilik kapalı. Saat güncellemeleri için [@dasecoffee.co](https://www.instagram.com/dasecoffee.co/).
+
+### Çalıştırma ve kontrol
+
+Site için Node.js veya derleme gerekmez. Proje kökünü bir statik HTTP sunucusuyla açın: ana sayfa `/`, sanat sayfası `/art/`. Dosyadan önizlemede `art/index.html` yolunu açıkça kullanın. Göreli bağlantılar alt dizinde barındırmayı destekler.
+
+Geliştirme kontrolleri için Node.js 22.22.2+ veya 24.15.0+ (ilgili ana sürümlerde), ya da 26+ gerekir:
+
+```sh
+npm ci
+npm test
+```
+
+Windows PowerShell yürütme politikası engellerse `npm.cmd ci` ve `npm.cmd test` kullanın. On test grubu; bağlantıları, çevirileri, 15 eseri, filtreleri, galeriyi, WhatsApp mesajlarını, depolama hatalarını, sepet/stok sınırlarını ve ödeme kurallarını kontrol eder. JSDOM yerleşim çizmez; pencere ve kaydırma API’leri test ortamında taklit edilir. Gerçek tarayıcı kontrolünün kapsamı [denetim raporunda](docs/AUDIT.md) açıklanır.
+
+### İçerik yönetimi
+
+Eserler, iki dilde ad/açıklama, sanatçı profilleri ve WhatsApp numarası `art/catalog.js` içindedir. `image` ana fotoğrafı, `images` ek fotoğrafları tanımlar. Ölçü, malzeme, fiyat ve stok için yalnızca doğrulanmış bilgiler ekleyin. Mevcut eser isimleri fotoğrafları tarif eder; sanatçıların onayladığı özgün isimler değildir.
+
+Ana sayfa çevirileri `index.html`, Sanat sayfası çevirileri `art/shop.js` içindedir. Saatler değiştiğinde iki sayfanın Türkçe HTML metinlerini ve her iki dildeki çevirilerini birlikte güncelleyin. Ortak tema `assets/warmth.css` ve `assets/brand/botanical.svg` kullanır; eserlerin orijinal fotoğrafları korunur.
+
+Online satış açılmadan önce fiyat, stok ve ödeme sağlayıcı bilgileri doğrulanmalıdır. Ödeme düğmesi; sipariş açıkken, `available` durumunda, fotoğrafı ve adı olan, kuruş cinsinden pozitif tam sayı fiyat ve pozitif tam sayı stok içeren üründe görünür. `paymentUrl` gerçek HTTPS ödeme adresi olmalıdır. Sepet toplamı WhatsApp üzerinden teyit edilir. Site kart bilgisi toplamaz.
+
+### Sunucuya yükleme
+
+`index.html`, `styles.css`, `assets/` ve `art/` klasörlerini aynı dizin yapısıyla yükleyin. `.git`, `node_modules`, testler ve geliştirme dosyaları statik sunucu yüklemesine dahil edilmez. GitHub’a gönderim, canlı hosting dağıtımının doğrulandığı anlamına gelmez.
+
+Yerel `sunucu-guncel/` ve ZIP dosyası ayrı yükleme kopyalarıdır. `.github-publish/` ayrı Git gönderim klasörüdür; GitHub kaynaklarıyla karıştırılmamalıdır.
+
+Fotoğraflar, eserler ve marka varlıkları için bu depoda yeniden kullanım lisansı verilmez. Manrope font lisansı `assets/fonts/manrope/OFL.txt` içindedir.
+
+## English
+
+### Overview
+
+A responsive static website with Turkish/English language switching, visit information, artist profiles, artwork filters, detail dialogs, photo galleries and WhatsApp inquiries. The coffee and books sections are being prepared. The site lists the address as Kuloğlu Mahallesi, Hacıoğlu Sokak No: 1B, Beyoğlu/İstanbul.
+
+Automated checks run in GitHub Actions on every push and pull request. See [the audit report](docs/AUDIT.md) for the current verification scope. This repository grants no reuse license for photographs, artworks or brand assets; the Manrope font license is included in `assets/fonts/manrope/OFL.txt`.
 
 Static website; no build step required.
 
@@ -11,13 +73,19 @@ Upload these files and folders together, preserving their structure:
 - `assets/` (images and fonts)
 - `art/` (`index.html`, `art.css`, `catalog.js`, `shop.js`)
 
-Art page: `art/index.html`. Relative links support subdirectory hosting and opening the HTML files directly.
+Art page: `art/` (the previous `art/index.html` address remains valid). Relative links support subdirectory hosting. Open `art/index.html` explicitly when previewing without a web server.
 
-`.github-publish/` is the publishing checkout. Its home page and `art/` folder must be published together.
+The project root is the source for this audit. `sunucu-guncel/` and `sunucu-guncel.zip` are synchronized upload copies; upload their contents together. `.github-publish/` is a separate publishing checkout and is not automatically synchronized.
+
+## Soft opening and visual theme
+
+Both pages share `assets/warmth.css` and the decorative `assets/brand/botanical.svg`. Keep the entire `assets/` folder when uploading. Background leaves do not intercept clicks or appear as content to screen readers.
+
+DASE is in soft opening: weekdays and Saturday 09:30–21:30, temporarily closed on Sundays. Opening-hour updates point to `@dasecoffee.co`. When hours change, update the Turkish fallback HTML and both translations in `index.html`, plus the fallback HTML in `art/index.html` and both translations in `art/shop.js`.
 
 ## Art collection
 
-Edit products in `art/catalog.js`. Current products are drafts; add photos, prices and stock before enabling sales. Orders are disabled with `ordersEnabled: false`.
+Edit products in `art/catalog.js`. Online orders are disabled with `ordersEnabled: false`. Irem's eight photographed mosaics are marked `in-store`: the catalog shows a 450 TL list price and a 300 TL in-store price, with WhatsApp availability inquiries. Beyza's four watercolours are also `in-store`, with prices available on a visit; do not invent a price. Aysegul's three canvases have `display-only` status: they are not for sale. Their WhatsApp action requests a similar commission, never purchase of the displayed work. Both artists' details link to their Instagram and to the DASE visit section. Add verified stock and payment details before enabling online sales.
 
 Every product opens a detail dialog, including drafts. Missing product photographs are replaced by clearly labelled illustrative drawings. Add `image` for the main photograph and `images` for additional gallery photographs. Fill the Turkish and English `name` and `description` fields and `size` with verified details.
 
@@ -25,7 +93,7 @@ For payment links, set the product's `paymentUrl` to the real HTTPS checkout add
 
 The WhatsApp number is configured once in `whatsapp`. Product inquiries include the product code, name and artist. Artist profiles and bilingual biographies are in `artists` in `art/catalog.js`. Each product has an `artistId` (`beyza`, `irem`, or `aysegul`) and a `category` (`watercolor`, `mosaic`, or `canvas`). Profile buttons filter the collection by artist. Commission requests include the artist name and prompts for subject, colours, dimensions and timing; they go to the DASE WhatsApp number.
 
-The catalog contains six mosaic drafts for Irem (M01-M06), six watercolour postcard drafts for Beyza (B01-B06), and six canvas painting drafts for Aysegul (A01-A06). These are placeholders with illustrative visuals, not confirmed artworks or stock. Replace each draft's photographs, descriptions, dimensions, prices and stock with real information before enabling sales. Irem's profile also covers canvas paintings; add those as new products with `artistId: "irem"` and `category: "canvas"`. Decorative profile visuals are abstract technique studies, not artist portraits or actual artworks.
+The catalog contains 15 photographed works: eight mosaics for Irem (M01-M03, M05-M07, M09-M10), four fish-themed watercolours for Beyza (B01-B04), and three exhibition canvases for Aysegul (A01-A03). M04 is an additional photograph in the M03 gallery, not a separate artwork. M08 is not listed. Unused draft entries have been removed. Artwork names describe the images; they are not confirmed artist-given titles. Dimensions and exact materials have not been invented. The original photos are preserved: `presentation: "gallery-wall"` uses CSS wall colours, spacing and shadows for Aysegul's canvases. `photoEdgeColors` supplies matching background tones. The hero collage and profile headers use real artwork photos; small circular images are artist portraits. Instagram links point to `@lartedibeyz`, `@atelier.tue`, and `@lulashel`.
 
 Verify that the desktop Art menu, mobile Art link and home page art card open the same page. The Art page logo and Coffee/Books/Visit links should return to the home page.
 
@@ -33,6 +101,6 @@ Verify that the desktop Art menu, mobile Art link and home page art card open th
 
 Development checks require a Node.js version supported by JSDOM: 22.22.2+, 24.15.0+ in their respective release lines, or 26+. Run `npm ci`, then `npm test`. The site itself remains buildless: do not upload `node_modules`, tests or npm files to static hosting unless your host serves directly from the repository.
 
-The seven test groups execute the actual HTML and scripts in JSDOM and check local links/assets, translations, profiles, all 18 product dialogs, artist filtering, related works, gallery errors, commissions, basket persistence, stock limits and payment gating. JSDOM does not render layouts; dialog and scroll platform methods are shimmed. The tests do not contact WhatsApp or payment services, validate a merchant account, or charge a payment. See `CHANGELOG.md` for the latest audit findings and remaining content requirements.
+The ten test groups execute the actual HTML and scripts in JSDOM and check local links/assets, translations, profiles, all 15 product dialogs, artist filtering, related works, gallery error recovery, commissions, basket persistence, stock limits, payment gating, directory URLs and in-store prices/inquiries in both languages. Exhibition canvases and unpriced watercolours remain unavailable for checkout even when orders are enabled. JSDOM does not render layouts; dialog and scroll platform methods are shimmed. The tests do not contact WhatsApp or payment services, validate a merchant account, or charge a payment. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd test` if script execution policy blocks `npm.ps1`. See `CHANGELOG.md` for the latest audit findings and remaining content requirements.
 
-The all-artists view shows six works total (two per artist), interleaved by artist. Select an artist from their profile or the filters to see all six of their works.
+The all-artists view shows six works total (two per artist), interleaved by artist. Select an artist from their profile or the filters to see all their works: eight for Irem, four for Beyza and three for Aysegul.

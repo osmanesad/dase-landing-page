@@ -120,6 +120,15 @@
     .footer-links a:hover,nav a:hover{color:var(--orange)}
     [id]{scroll-margin-top:90px}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker-track{animation-duration:66s}*{transition:none!important}}
+    @media(max-width:900px){
+      header{grid-template-columns:1fr auto} nav{display:none}.lang{display:block}.mobile-art{display:inline-block;margin-right:12px;text-underline-offset:4px;text-decoration:underline}
+      .hero{grid-template-columns:1fr}.hero-side{min-height:52vh}.hero-main{min-height:78vh}
+      .hero-bottom,.section-head,.manifesto,.visit,.footer-top{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}.card{min-height:290px}
+      .orb{width:62vw;height:62vw;right:-20vw;top:24vh}
+      h1{font-size:clamp(82px,25vw,170px)}
+      .section-head{margin-bottom:46px}
+    }
     @media(max-width:600px){
       header{padding:14px 20px}.brand{font-size:22px}main{padding-top:58px}
       .hero-main{min-height:68vh;padding-top:55px;padding-bottom:28px}
@@ -135,29 +144,21 @@
       .footer-word{font-size:clamp(75px,20vw,130px)}
       .footer-bottom{gap:14px;flex-wrap:wrap}
     }
-    @media(max-width:900px){
-      header{grid-template-columns:1fr auto} nav{display:none}.lang{display:block}.mobile-art{display:inline-block;margin-right:12px;text-underline-offset:4px;text-decoration:underline}
-      .hero{grid-template-columns:1fr}.hero-side{min-height:52vh}.hero-main{min-height:78vh}
-      .hero-bottom,.section-head,.manifesto,.visit,.footer-top{grid-template-columns:1fr}
-      .cards{grid-template-columns:1fr}.card{min-height:290px}
-      .orb{width:62vw;height:62vw;right:-20vw;top:24vh}
-      h1{font-size:clamp(82px,25vw,170px)}
-      .section-head{margin-bottom:46px}
-    }
   </style>
+  <link rel="stylesheet" href="assets/warmth.css?v=20261220-address" />
 </head>
-<body>
+<body class="home-page">
   <header>
     <a class="brand" href="#top">dase <small>coffee</small></a>
     <nav class="mono" aria-label="Ana menü">
       <a href="#about" data-i18n="navAbout">HAKKIMIZDA</a>
       <a href="#coffee" data-i18n="navCoffee">KAHVE</a>
       <a href="#books" data-i18n="navBooks">KİTAPLAR</a>
-      <a href="art/index.html" data-i18n="navArt">SANAT</a>
+      <a href="art/" data-i18n="navArt">SANAT</a>
       <a href="#visit" data-i18n="navVisit">ZİYARET</a>
     </nav>
     <div class="lang mono" aria-label="Dil seçimi">
-      <a class="mobile-art" href="art/index.html" data-i18n="navArt">SANAT</a>
+      <a class="mobile-art" href="art/" data-i18n="navArt">SANAT</a>
       <button type="button" data-lang="tr" aria-pressed="true">TR</button>
       <span class="lang-separator" aria-hidden="true">/</span>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -165,10 +166,20 @@
   </header>
 
   <main id="top">
+    <aside class="soft-opening" aria-labelledby="welcome-title">
+      <div>
+        <p class="welcome-label" id="welcome-title" data-i18n="welcomeLabel">SOFT OPENING · KAPIMIZ AÇIK</p>
+        <p class="welcome-copy" data-i18n="welcomeCopy">İlk günlerimizdeyiz; ritmimizi birlikte buluyoruz. Her şeyi denediğimiz bu soft opening döneminde, geri bildirimlerinle DASE’yi güzelleştiriyoruz. Bir kahveye bekleriz.</p>
+      </div>
+      <div class="welcome-hours">
+        <p data-i18n="welcomeHours">Hafta içi ve cumartesi <strong>09:30–21:30</strong> · Pazar şimdilik kapalı.</p>
+        <a href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer" data-i18n="hoursUpdates">Saatlerdeki güncellemeler için Instagram’dayız ↗</a>
+      </div>
+    </aside>
     <section class="hero">
       <div class="hero-main">
         <div>
-          <div class="eyebrow" data-i18n="heroEyebrow">BEYOĞLU, İSTANBUL · 2026'DA AÇILIYOR</div>
+          <div class="eyebrow" data-i18n="heroEyebrow">BEYOĞLU, İSTANBUL · KAHVE, KİTAP, SANAT</div>
           <h1><span>dase</span><span>coffee</span></h1>
         </div>
         <div class="orb"></div>
@@ -179,7 +190,7 @@
       </div>
       <aside class="hero-side">
         <div class="side-note" data-i18n="sideNote">iyi kahve.<br>iyi kitaplar.<br>biraz sanat.<br>ve daha fazlası.</div>
-        <div class="side-footer mono"><span><i class="dot"></i><span data-i18n="openingSoon">YAKINDA AÇILIYOR</span></span><a class="map-link" href="https://maps.app.goo.gl/FEnyfhcmao8dagh98" target="_blank" rel="noopener noreferrer" aria-label="DASE Coffee konumunu Google Maps'te aç">41°01′56″N · 28°58′51″E <span class='arrow-icon' aria-hidden='true'></span></a></div>
+        <div class="side-footer mono"><span><i class="dot"></i><span data-i18n="openingSoon">DASE’DE BULUŞALIM</span></span><a class="map-link" href="https://maps.app.goo.gl/FEnyfhcmao8dagh98" target="_blank" rel="noopener noreferrer" aria-label="DASE Coffee konumunu Google Maps'te aç">41°01′56″N · 28°58′51″E <span class='arrow-icon' aria-hidden='true'></span></a></div>
       </aside>
     </section>
 
@@ -193,7 +204,7 @@
       <div class="cards">
         <article class="card" id="coffee"><span class="card-no">01.1</span><div><h3 data-i18n="coffeeTitle">kahve</h3><p data-i18n="coffeeCopy">Espresso, V60 ve özenle seçilmiş çekirdekler. Her fincanda biraz daha vakit.</p></div><div class="card-pending"><span class="pending-label"><span class="pending-signal" aria-hidden="true"></span><span data-i18n="preparing">HAZIRLANIYOR</span></span><p class="pending-copy" data-i18n="coffeePreparing">Kahve menümüz hazırlanıyor. Çekirdeklerimiz ve menü detayları yakında burada.</p></div></article>
         <article class="card" id="books"><span class="card-no">01.2</span><div><h3 data-i18n="booksTitle">kitaplar</h3><p data-i18n="booksCopy">Edebiyat, sanat ve tasarım. Raflarda keşfedilmeyi bekleyen kitaplar.</p></div><div class="card-pending"><span class="pending-label"><span class="pending-signal" aria-hidden="true"></span><span data-i18n="preparing">HAZIRLANIYOR</span></span><p class="pending-copy" data-i18n="booksPreparing">Kitap seçkimiz hazırlanıyor. Raflarımızdan öneriler ve kitap detayları yakında burada.</p></div></article>
-        <a class="card" id="art" href="art/index.html"><span class="card-no">01.3</span><div><h3 data-i18n="artTitle">sanat</h3><p data-i18n="artCopy">Beyza, İrem ve Ayşegül’den suluboya kartpostallar, mozaikler, tuval resimleri ve sana özel çalışmalar.</p></div><span class='arrow-icon' aria-hidden='true'></span></a>
+        <a class="card" id="art" href="art/"><span class="card-no">01.3</span><div><h3 data-i18n="artTitle">sanat</h3><p data-i18n="artCopy">Beyza, İrem ve Ayşegül’den suluboya kartpostallar, mozaikler, tuval resimleri ve sana özel çalışmalar.</p></div><span class='arrow-icon' aria-hidden='true'></span></a>
       </div>
     </section>
 
@@ -217,9 +228,16 @@
           <a class="button" href="mailto:info@dasecoffee.co">INFO@DASECOFFEE.CO <span class='arrow-icon' aria-hidden='true'></span></a>
         </div>
         <div class="visit-panel">
-          <div class="mono" style="font-size:11px" data-i18n="openingLabel">AÇILIŞ</div>
-          <strong data-i18n="openingPlace">2026<br>İstanbul</strong>
-          <div class="mono" style="font-size:11px;line-height:1.7" data-i18n="visitCopy">AÇILIŞ TARİHİ YAKINDA DUYURULACAK.</div>
+          <div class="mono" style="font-size:11px" data-i18n="openingLabel">BULUŞMA NOKTASI</div>
+          <strong data-i18n="openingPlace">Çukurcuma<br>İstanbul</strong>
+          <address class="street-address">Kuloğlu Mahallesi,<br>Hacıoğlu Sokak No: 1B<br>Beyoğlu/İstanbul</address>
+          <dl class="hours-list" aria-label="Açılış saatleri" data-hours-label>
+            <div><dt data-i18n="weekdays">Hafta içi</dt><dd><time datetime="09:30">09:30</time>–<time datetime="21:30">21:30</time></dd></div>
+            <div><dt data-i18n="saturday">Cumartesi</dt><dd><time datetime="09:30">09:30</time>–<time datetime="21:30">21:30</time></dd></div>
+            <div><dt data-i18n="sunday">Pazar</dt><dd data-i18n="sundayClosed">Şimdilik kapalı</dd></div>
+          </dl>
+          <p class="hours-note" data-i18n="visitCopy">Soft opening dönemindeyiz. Kahveye, kitaplara ve eserleri yakından görmeye bekleriz.</p>
+          <a class="hours-instagram" href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer" data-i18n="hoursUpdates">Saatlerdeki güncellemeler için Instagram’dayız ↗</a>
           <a class="button" href="https://maps.app.goo.gl/FEnyfhcmao8dagh98" target="_blank" rel="noopener noreferrer"><span data-i18n="directionsLink">HARİTADA GÖR</span><span class='arrow-icon' aria-hidden='true'></span></a>
         </div>
       </div>
@@ -247,15 +265,17 @@
     });
     const translations = {
       tr: {
+        welcomeLabel: "SOFT OPENING · KAPIMIZ AÇIK", welcomeCopy: "İlk günlerimizdeyiz; ritmimizi birlikte buluyoruz. Her şeyi denediğimiz bu soft opening döneminde, geri bildirimlerinle DASE’yi güzelleştiriyoruz. Bir kahveye bekleriz.",
+        welcomeHours: "Hafta içi ve cumartesi <strong>09:30–21:30</strong> · Pazar şimdilik kapalı.", hoursUpdates: "Saatlerdeki güncellemeler için Instagram’dayız ↗", weekdays: "Hafta içi", saturday: "Cumartesi", sunday: "Pazar", sundayClosed: "Şimdilik kapalı",
         title: "DASE Coffee — Beyoğlu, İstanbul",
         description: "DASE Coffee — Beyoğlu, İstanbul'da kahve, kitap ve sanat.",
         navAbout: "HAKKIMIZDA", navCoffee: "KAHVE", navBooks: "KİTAPLAR", navArt: "SANAT", navVisit: "ZİYARET",
         preparing: "HAZIRLANIYOR", coffeePreparing: "Kahve menümüz hazırlanıyor. Çekirdeklerimiz ve menü detayları yakında burada.", booksPreparing: "Kitap seçkimiz hazırlanıyor. Raflarımızdan öneriler ve kitap detayları yakında burada.",
-        heroEyebrow: "BEYOĞLU, İSTANBUL · 2026'DA AÇILIYOR",
+        heroEyebrow: "BEYOĞLU, İSTANBUL · KAHVE, KİTAP, SANAT",
         heroCopy: "Kahve içmek, kitaplara bakmak, yeni şeyler keşfetmek ve biraz daha kalmak için bir yer.",
         heroMeta: "KAHVE / KİTAP / SANAT<br>ATÖLYELER / OBJELER / İNSANLAR",
         sideNote: "iyi kahve.<br>iyi kitaplar.<br>biraz sanat.<br>ve daha fazlası.",
-        openingSoon: "YAKINDA AÇILIYOR",
+        openingSoon: "DASE’DE BULUŞALIM",
         ticker: "<span class='ticker-group'>KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · </span><span class='ticker-group' aria-hidden='true'>KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · </span>",
         aboutLabel: "01 / DASE COFFEE", aboutTitle: "Tek bir şey olmaya çalışmıyoruz.",
         coffeeTitle: "kahve", coffeeCopy: "Espresso, V60 ve özenle seçilmiş çekirdekler. Her fincanda biraz daha vakit.",
@@ -263,19 +283,21 @@
         artTitle: "sanat", artCopy: "Beyza, İrem ve Ayşegül’den suluboya kartpostallar, mozaikler, tuval resimleri ve sana özel çalışmalar.",
         noteLabel: "02 / BİR NOT", noteTitle: "Bir yere sadece kahve içmek için gitmeyiz.",
         stayLonger: "biraz<br>daha<br>kal.", manifestoCopy: "DASE Coffee'nin acele ettirmeyen bir yer olmasını istiyoruz. Bir kahve al, bir kitaba bak, bir şeyi merak et, biriyle konuş ya da hiçbir şey yapma.",
-        visitLabel: "03 / ZİYARET", openingLabel: "AÇILIŞ", openingPlace: "2026<br>İstanbul", visitCopy: "AÇILIŞ TARİHİ YAKINDA DUYURULACAK.", directionsLink: "HARİTADA GÖR",
+        visitLabel: "03 / ZİYARET", openingLabel: "BULUŞMA NOKTASI", openingPlace: "Çukurcuma<br>İstanbul", visitCopy: "Soft opening dönemindeyiz. Kahveye, kitaplara ve eserleri yakından görmeye bekleriz.", directionsLink: "HARİTADA GÖR",
         mailLink: "E-POSTA <span class='arrow-icon' aria-hidden='true'></span>", backTop: "BAŞA DÖN <span class='arrow-icon arrow-up' aria-hidden='true'></span>", footerTags: "KAHVE · KİTAPLAR · SANAT", footerLocation: "BEYOĞLU, İSTANBUL"
       },
       en: {
+        welcomeLabel: "SOFT OPENING · OUR DOOR IS OPEN", welcomeCopy: "These are our first days, and we’re finding our rhythm together. During our soft opening, we’re trying things out and making DASE better with your feedback. Come by for a coffee.",
+        welcomeHours: "Weekdays and Saturday <strong>09:30–21:30</strong> · Closed on Sundays for now.", hoursUpdates: "Follow our Instagram for updates to opening hours ↗", weekdays: "Weekdays", saturday: "Saturday", sunday: "Sunday", sundayClosed: "Closed for now",
         title: "DASE Coffee — Beyoğlu, Istanbul",
         description: "DASE Coffee — coffee, books and art in Beyoğlu, Istanbul.",
         navAbout: "ABOUT", navCoffee: "COFFEE", navBooks: "BOOKS", navArt: "ART", navVisit: "VISIT",
         preparing: "COMING SOON", coffeePreparing: "Our coffee menu is taking shape. Beans and menu details will be here soon.", booksPreparing: "Our book selection is taking shape. Recommendations and book details will be here soon.",
-        heroEyebrow: "BEYOĞLU, ISTANBUL · OPENING IN 2026",
+        heroEyebrow: "BEYOĞLU, ISTANBUL · COFFEE, BOOKS, ART",
         heroCopy: "A place for coffee, browsing books, discovering new things and staying a little longer.",
         heroMeta: "COFFEE / BOOKS / ART<br>WORKSHOPS / OBJECTS / PEOPLE",
         sideNote: "good coffee.<br>good books.<br>a little art.<br>and more.",
-        openingSoon: "OPENING SOON",
+        openingSoon: "MEET US AT DASE",
         ticker: "<span class='ticker-group'>COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · </span><span class='ticker-group' aria-hidden='true'>COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · </span>",
         aboutLabel: "01 / DASE COFFEE", aboutTitle: "We are not trying to be just one thing.",
         coffeeTitle: "coffee", coffeeCopy: "Espresso, V60 and carefully selected beans. A little more time in every cup.",
@@ -283,7 +305,7 @@
         artTitle: "art", artCopy: "Watercolour postcards, mosaics, canvas paintings and commissions by Beyza, İrem and Ayşegül.",
         noteLabel: "02 / A NOTE", noteTitle: "We do not go somewhere just to drink coffee.",
         stayLonger: "stay<br>a little<br>longer.", manifestoCopy: "We want DASE Coffee to be a place that never rushes you. Have a coffee, look through a book, get curious, talk to someone or do nothing at all.",
-        visitLabel: "03 / VISIT", openingLabel: "OPENING", openingPlace: "2026<br>Istanbul", visitCopy: "THE OPENING DATE WILL BE ANNOUNCED SOON.", directionsLink: "VIEW ON MAPS",
+        visitLabel: "03 / VISIT", openingLabel: "MEETING PLACE", openingPlace: "Çukurcuma<br>Istanbul", visitCopy: "We’re in our soft opening. Come by for coffee, books and a closer look at the artworks.", directionsLink: "VIEW ON MAPS",
         mailLink: "EMAIL <span class='arrow-icon' aria-hidden='true'></span>", backTop: "BACK TO TOP <span class='arrow-icon arrow-up' aria-hidden='true'></span>", footerTags: "COFFEE · BOOKS · ART", footerLocation: "BEYOĞLU, ISTANBUL"
       }
     };
@@ -303,6 +325,7 @@
       });
       document.querySelector(".lang").setAttribute("aria-label", lang === "tr" ? "Dil seçimi" : "Language selection");
       document.querySelector("nav").setAttribute("aria-label", lang === "tr" ? "Ana menü" : "Main navigation");
+      document.querySelector("[data-hours-label]").setAttribute("aria-label", lang === "tr" ? "Açılış saatleri" : "Opening hours");
       document.querySelector(".ticker").setAttribute("aria-label", lang === "tr" ? "Kahve, kitaplar, sanat, Beyoğlu" : "Coffee, books, art, Beyoğlu");
       updateTickerControl(lang);
       try {

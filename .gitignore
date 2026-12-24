@@ -1,2 +1,5 @@
 node_modules/
 .audit-tools/
+.github-publish/
+sunucu-guncel/
+sunucu-guncel.zip

@@ -1,0 +1,60 @@
+/* Shared paper tones and quiet botanical impressions. */
+:root { --paper: #f6f1e7; --paper-2: #ece5d8; --ink: #25261f; --green: #3e5344; --orange: #df9b70; }
+body { background-color: var(--paper); }
+:is(.home-page .hero-main, .home-page .manifesto-right, .home-page #visit, .art-page .hero-copy, .art-page .artists-section, .art-page .collection) {
+  position: relative;
+  isolation: isolate;
+}
+:is(.home-page .hero-main, .home-page .manifesto-right, .home-page #visit, .art-page .hero-copy, .art-page .artists-section, .art-page .collection)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("brand/botanical.svg") no-repeat right bottom / min(66%, 470px) auto;
+  opacity: .13;
+}
+.home-page .hero-main { background: radial-gradient(ellipse at 20% 25%, #fff9ed, transparent 70%); }
+.home-page .hero-main::before { background-position: right 12% bottom -35px; background-size: min(65%, 510px) auto; opacity: .17; }
+.home-page .hero-side { background: radial-gradient(ellipse at top left, #3b4c3d, #26372e 80%); }
+.home-page .manifesto-right::before { opacity: .11; background-position: right -70px center; }
+.home-page #visit::before { background-position: left -75px bottom -90px; background-size: 430px auto; }
+.home-page .cards { background: #faf6edb8; }
+.home-page .visit-panel { background: #fffbf2d9; border-color: #7c8d6945; box-shadow: 0 12px 36px #51412a08; gap: 20px; }
+.home-page .orb { background: #dea17b; opacity: .77; }
+.art-page .hero-copy::before { background-position: right -100px bottom -100px; opacity: .1; }
+.art-page .artists-section::before { background-position: left -100px top 0; }
+.art-page .collection::before { background-position: right -80px top 0; background-size: 440px auto; }
+.art-page .artist-profile-copy, .art-page .product-body { background: #fcf8efec; }
+.art-page .preparation-notice { background: #3e5344; }
+.soft-opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  padding: 25px var(--pad);
+  color: #374735;
+  background: #e9eddf;
+  border-bottom: 1px solid #63775838;
+}
+.soft-opening p { margin: 0; }
+.soft-opening .welcome-label { display: flex; align-items: center; gap: 9px; font-size: 11px; font-weight: 700; letter-spacing: .1em; margin-bottom: 8px; }
+.welcome-label::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: #6d8357; box-shadow: 0 0 0 4px #6d83571c; }
+.soft-opening .welcome-copy { font-size: 14px; line-height: 1.65; max-width: 590px; }
+.soft-opening .welcome-hours { display: grid; gap: 5px; justify-self: end; font-size: 13px; line-height: 1.6; }
+.soft-opening a, .hours-instagram { text-decoration: underline; text-underline-offset: 4px; }
+.soft-opening a { display: inline-block; padding: 4px 0; }
+.soft-opening a:focus-visible { outline: 2px solid #374735; outline-offset: 3px; }
+.hours-list { display: grid; gap: 12px; margin: 0; }
+.hours-list > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 22px; padding-bottom: 12px; border-bottom: 1px solid #63775830; }
+.hours-list dt { font-size: 14px; line-height: 1.5; }
+.hours-list dd { margin: 0; font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.hours-note { font-size: 14px; line-height: 1.65; margin: 0; max-width: 450px; }
+.hours-instagram { font-size: 14px; line-height: 1.6; }
+.street-address { margin: 0; font-style: normal; font-size: 14px; line-height: 1.7; }
+@media(max-width:700px) {
+  .soft-opening { grid-template-columns: 1fr; gap: 16px; padding-top: 22px; padding-bottom: 22px; }
+  .soft-opening .welcome-hours { justify-self: start; }
+  .home-page .hero-main::before { background-size: 290px auto; background-position: right -75px bottom -50px; opacity: .13; }
+  .home-page #visit::before { background-size: 300px auto; background-position: left -100px bottom -50px; }
+}

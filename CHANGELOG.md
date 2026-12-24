@@ -1,5 +1,62 @@
 # Değişiklikler ve denetim
 
+## 25 Aralık 2026 — GitHub hazırlığı / GitHub preparation
+
+- Türkçe ve İngilizce proje, çalıştırma, içerik yönetimi ve dağıtım açıklamaları eklendi. / Added Turkish and English project, setup, content maintenance and deployment documentation.
+- Güncel site, 15 gerçek eser ve eksik görseller GitHub gönderim klasörüne eşitlendi. / Synchronized the current site, 15 real artworks and missing images into the publishing checkout.
+- 10 test grubu geçti; npm audit güvenlik açığı bildirmedi. / All 10 test groups passed; npm audit reported no vulnerabilities.
+- Chrome’da iki dil, iki sayfa ve beş ekran genişliği kontrol edildi; JavaScript hatası, bozuk sayfa görseli ve yatay taşma saptanmadı. / Checked both languages and pages at five widths in Chrome with no JavaScript errors, broken page images or horizontal overflow detected.
+- Push ve pull request için GitHub Actions kontrolleri eklendi. Ayrıntılar: `docs/AUDIT.md`. / Added GitHub Actions checks for pushes and pull requests. Details: `docs/AUDIT.md`.
+- Online satış kapalı; canlı hosting dağıtımı bu denetimde doğrulanmadı. / Online sales remain disabled; live hosting deployment was not verified in this audit.
+
+## 20 Aralık 2026 — Tam adres
+
+- Kullanıcının bildirdiği “Kuloğlu Mahallesi, Hacıoğlu Sokak No: 1B, Beyoğlu/İstanbul” adresi ana sayfanın ziyaret bölümüne ve Sanat sayfasının alt bilgisine eklendi. Adres iki dilde de özel yer adları korunarak gösteriliyor.
+- Sunucu klasörü ve ZIP paketi güncellendi.
+
+## 20 Aralık 2026 — Fotoğraf zemin geçişleri
+
+- Beyza ve İrem’in fotoğraflarında farklı renkli yan şeritlere yol açan kart sırasına bağlı CSS kuralları fotoğraflı kartlardan kaldırıldı.
+- Her fotoğrafın sol ve sağ kenarından beş farklı yükseklikte okunan tonlarla düşey zemin geçişleri tanımlandı. Kart ve önerilerde fotoğrafın yalnızca en dış kenarına hafif CSS geçişi uygulandı; orijinal dosyalar korunuyor.
+- Ayşegül’ün mevcut duvar zeminleri korundu. CSS, katalog ve JavaScript önbellek sürümleri yenilendi; sunucu klasörü ve ZIP paketi güncellendi.
+
+## 20 Aralık 2026 — Sıcak zemin ve soft opening
+
+- Ana sayfa ve Sanat sayfasına ortak `assets/warmth.css` eklendi. Krem kâğıt tonları, adaçayı yeşili ve yumuşak turuncu detaylarla zemin ısıtıldı. `assets/brand/botanical.svg` ile silik yaprak izleri kullanıldı; dekor katmanları tıklamaları engellemiyor.
+- İki sayfada Türkçe/İngilizce soft opening karşılama bandı var: dükkân açık, deneme ve geri bildirim süreci devam ediyor.
+- Saatler hafta içi ve cumartesi 09:30–21:30, pazar şimdilik kapalı olarak gösteriliyor. Ana sayfa ziyaret bölümüne ayrıca gün bazında saat listesi eklendi.
+- Saat değişiklikleri için `@dasecoffee.co` Instagram hesabına yönlendirme eklendi.
+- 10 test grubu geçti. Chrome’da iki dil ve 320–1440 piksel arasında beş genişlikte sayfalar ve eser pencereleri kontrol edildi; yatay taşma veya JavaScript hatası yok. Mobil ve masaüstü ekran görüntüleri incelendi.
+- Sunucu klasörü ve ZIP paketi yeni CSS ve SVG dosyalarıyla birlikte güncellendi; canlıya yükleme yapılmadı.
+
+## 20 Aralık 2026 — DASE’deki gerçek eserler
+
+- Ayşegül’ün gönderilen ZIP dosyasındaki üç tuvali A01–A03 olarak eklendi. `display-only` durumundaki eserlerde “DASE’de sergileniyor · Satılık değil” bilgisi gösteriliyor; WhatsApp düğmesi benzer bir çalışma talebi oluşturuyor.
+- Beyza’nın dört balık temalı suluboyası B01–B04 olarak eklendi. Satın alma ve fiyat için dükkâna ziyaret yönlendirmesi yapılıyor; fiyat uydurulmadı.
+- Eski Beyza/Ayşegül taslakları gerçek eserlerle değiştirildi. Katalogda 8 mozaik, 4 suluboya, 3 tuval olmak üzere 15 eser bulunuyor.
+- Ayşegül’ün orijinal görselleri korunarak CSS ile esere özel lila, gül kurusu ve adaçayı tonlarında duvar arka planları, boşluk ve gölgeler tasarlandı. Suluboyaların kâğıt dokulu fotoğrafları korunuyor. Açılış kolajı ve sanatçı kartları gerçek eser görselleri kullanıyor.
+- Üst açıklama üç sanatçıyı kapsayacak şekilde Türkçe/İngilizce yenilendi. Eser detaylarında sanatçının Instagram’ına ve DASE ziyaret bölümüne bağlantılar var; Ayşegül ve Beyza için açıklamalar ve WhatsApp mesajları ayrıştırıldı.
+- Kullanıcının eserlerin dükkânda görülebileceği bilgisine uygun olarak ana sayfadaki “yakında açılıyor” metinleri ziyaret davetiyle değiştirildi.
+- 10 test grubu; tüm eser detayları, sergilenen eserlerin ve fiyatı belirtilmeyen suluboyaların online siparişe kapalı kalması, iki dilde yönlendirmeler ve galeri davranışlarını doğruluyor. Chrome’da beş ekran genişliğinde yerleşim ve eser pencereleri kontrol edildi.
+- Sunucu klasörü ve ZIP yükleme paketi güncellendi. Canlı dağıtım yapılmadı.
+
+## 20 Aralık 2026 — Tekrarlanan mavi mozaik
+
+- M03 ve M04 aynı eserin iki farklı fotoğrafı olduğu için tek M03 kaydında birleştirildi. M04 fotoğrafı M03 detay galerisinin ikinci görseli olarak korundu.
+- İrem’in seçkisinde 8, katalogda toplam 20 eser bulunuyor. Testler, README ve sunucu yükleme paketi güncellendi; 9 test grubu geçti.
+
+## 20 Aralık 2026 — Sistem denetimi
+
+- Ana sayfadaki mobil CSS kuralları tablet kurallarından sonra uygulanıyor; küçük ekran için tanımlanan başlık, dekor ve bölüm yükseklikleri artık ezilmiyor.
+- Galeride yüklenemeyen görselden başka bir görsele geçerken eski hata mesajı temizleniyor.
+- Ürün ve öneri kartlarında mozaik fotoğraflarının altının kesilmesi giderildi; fotoğraf tamamı görünerek kutuya sığıyor. Fotoğrafa özel kenar renkleri boşlukları tamamlıyor.
+- Sanat menüsünün kendi sayfa bağlantısı `./` olarak düzeltildi; dizin ve eski `index.html` adresleri aynı hedefe ulaşıyor.
+- Eski test beklentileri güncel 21 esere ve Instagram kullanıcı adlarına uyarlandı. Dokuz fotoğraflı mozaiğin dosyaları, iki dilde mağaza fiyatları ve WhatsApp uygunluk mesajları test kapsamına alındı.
+- README güncel katalog ve yükleme akışına uyarlandı; eski kayıtların aşağıdaki tarihli açıklamaları geçmiş durumu anlatır.
+- Sunucu yükleme klasörü ve ZIP paketi güncel sayfalar, kodlar ve eksik mozaik fotoğraflarıyla eşitlendi.
+- Doğrulama: 9 JSDOM test grubu geçti. Gerçek Chrome'da iki dil, 320/390/768/1024/1440 piksel genişlikleri, görsel yüklenmesi ve ürün pencereleri kontrol edildi; yatay taşma veya JavaScript hatası saptanmadı. Mobil ve masaüstü ekran görüntüleri incelendi.
+- Açılış durumu teyit bekliyor: ana sayfa “yakında açılıyor”, Sanat sayfası mağazadan alışveriş bilgisi gösteriyor. İşletme durumu varsayılarak değiştirilmedi. Canlı sunucuya dağıtım yapılmadı.
+
 ## 23 Kasım 2026 — Tüm sanatçıların kartlarında hareket
 
 - Mozaik kartlarındaki üzerine gelince düzleşme ve hafif büyüme efekti, Beyza’nın suluboya ve Ayşegül’ün tuval temsillerine de uygulandı.
@@ -92,3 +149,10 @@ Testler gerçek sayfa HTML’ini ve uygulama kodunu JSDOM ortamında çalıştı
 - Sanatçı profilleri, sanatçıya göre eserler, ürün detayları, galeri desteği, ilgili eserler, WhatsApp bilgi/özel sipariş ve ürün bazında ödeme bağlantısı desteği mevcuttur.
 
 Ürünler temsili görseller kullanan taslaklardır; `ordersEnabled: false` korunmuştur. Gerçek fotoğraflar, ürün açıklamaları/ölçüleri, fiyatlar, stoklar ve ödeme sağlayıcı linkleri tamamlanmadan satışa açılmamalıdır. Kart bilgisi sitede toplanmaz. GitHub’a gönderim, canlı hosting dağıtımının doğrulandığı anlamına gelmez.
+
+## 14 Aralık 2026 — Sanat bağlantıları
+
+- Masaüstü, mobil ve ana sayfa kartı aynı `art/` adresine bağlandı. Eski `art/index.html` dosyası korundu.
+- Sanat sayfasının CSS ve JavaScript adresleri önbellek için sürümlendirildi.
+- Sunucu yükleme kopyası güncel ana sayfa ve sanat dosyalarıyla eşitlendi.
+- Dizin adresi, eski adres ve alt dizin barındırma senaryoları test edildi. Canlı sunucuya yükleme yapılmadı.

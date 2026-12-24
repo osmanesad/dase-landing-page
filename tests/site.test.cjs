@@ -12,7 +12,7 @@ function page(file, options = {}) {
   const console = new VirtualConsole();
   console.on('jsdomError', error => errors.push(error));
   const dom = new JSDOM(read(file), {
-    url: 'https://example.test/subdirectory/' + file,
+    url: options.url || 'https://example.test/subdirectory/' + file,
     runScripts: 'outside-only', virtualConsole: console
   });
   const w = dom.window;
@@ -56,14 +56,15 @@ test('both pages: links, assets, IDs, accessible references and JavaScript synta
         continue;
       }
       const url = new URL(value, 'https://example.test/' + file);
-      const target = url.pathname.replace(/^\//, '') || file;
+      let target = url.pathname.replace(/^\//, '') || file;
+      if (target.endsWith('/')) target += 'index.html';
       assert(fs.existsSync(path.join(root, target)), value);
       if (url.hash) {
         const destination = target === file ? d : new JSDOM(read(target)).window.document;
         assert(destination.getElementById(decodeURIComponent(url.hash.slice(1))), value);
       }
     }
-    for (const script of d.querySelectorAll('script')) new vm.Script(script.src ? read(script.getAttribute('src').startsWith('art/') ? script.getAttribute('src') : path.posix.join(path.posix.dirname(file), script.getAttribute('src'))) : script.textContent);
+    for (const script of d.querySelectorAll('script')) new vm.Script(script.src ? read(script.getAttribute('src').startsWith('art/') ? script.getAttribute('src').split('?')[0] : path.posix.join(path.posix.dirname(file), script.getAttribute('src').split('?')[0])) : script.textContent);
     for (const css of [file === 'index.html' ? d.querySelector('style').textContent : read('art/art.css')]) {
       for (const match of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) assert(fs.existsSync(path.resolve(root, path.dirname(file), match[1])), match[1]);
     }
@@ -76,7 +77,7 @@ test('home: all three Art entry points, translations and malformed saved languag
   for (const saved of ['tr', 'en', 'toString', 'constructor', 'invalid']) {
     const { dom, d, errors } = page('index.html', { saved });
     assert.equal(d.documentElement.lang, saved === 'en' ? 'en' : 'tr');
-    assert.equal(d.querySelectorAll('a[href="art/index.html"]').length, 3);
+    assert.equal(d.querySelectorAll('a[href="art/"]').length, 3);
     for (const id of ['coffee', 'books']) {
       const card = d.getElementById(id);
       assert.equal(card.tagName, 'ARTICLE');
@@ -112,13 +113,14 @@ test('home: all three Art entry points, translations and malformed saved languag
   }
 });
 
-test('art: profiles, 18 products, filtering, all dialogs, recommendations and profile return', () => {
+test('art: profiles, 15 products, filtering, all dialogs, recommendations and profile return', () => {
   const { dom, w, d, errors } = page('art/index.html');
   assert.equal(d.querySelectorAll('.artist-profile').length, 3);
-  assert(d.querySelector('.preparation-notice').textContent.includes('henüz satışa açık değildir'));
+  assert(d.querySelector('.preparation-notice').textContent.includes('300 TL'));
+  assert.equal(w.DASE_ART.ordersEnabled, false);
   const initial = new JSDOM(read('art/index.html')).window.document;
-  assert(initial.querySelector('.preparation-notice').textContent.includes('hazırlanıyor'));
-  const instagramProfiles = { beyza: 'beyzaornekl', irem: 'atelier.tue', aysegul: 'asheluldag' };
+  assert(initial.querySelector('.preparation-notice').textContent.includes('satılık değil'));
+  const instagramProfiles = { beyza: 'lartedibeyz', irem: 'atelier.tue', aysegul: 'lulashel' };
   for (const [id, handle] of Object.entries(instagramProfiles)) {
     const link = d.querySelector(`#sanatci-${id} .artist-instagram`);
     assert.equal(link.href, `https://www.instagram.com/${handle}/`);
@@ -135,17 +137,17 @@ test('art: profiles, 18 products, filtering, all dialogs, recommendations and pr
   assert.equal(new Set(mixedOrder).size, 6);
   for (const artist of w.DASE_ART.artists) {
     assert.equal(mixedOrder.filter(id => w.DASE_ART.products.find(p => p.id === id).artistId === artist.id).length, 2);
-    assert.equal(w.DASE_ART.products.filter(product => product.artistId === artist.id).length, 6);
+    assert.equal(w.DASE_ART.products.filter(product => product.artistId === artist.id).length, {irem: 8, beyza: 4, aysegul: 3}[artist.id]);
   }
   for (let index = 0; index < mixedOrder.length; index += 3) {
     const artistIds = mixedOrder.slice(index, index + 3).map(id => w.DASE_ART.products.find(p => p.id === id).artistId);
     assert.equal(new Set(artistIds).size, 3, 'each group of three represents all artists');
   }
-  assert.equal(new Set(w.DASE_ART.products.map(p => p.id)).size, 18);
+  assert.equal(new Set(w.DASE_ART.products.map(p => p.id)).size, 15);
   for (const artist of w.DASE_ART.artists) {
     click(d, `#sanatci-${artist.id} button`);
     assert.equal(d.activeElement.id, 'collection-title');
-    assert.equal(d.querySelectorAll('.product-card').length, 6);
+    assert.equal(d.querySelectorAll('.product-card').length, {irem: 8, beyza: 4, aysegul: 3}[artist.id]);
     assert(d.querySelector('#collection-empty').hidden);
     for (const button of d.querySelectorAll('.product-card h3 button')) {
       button.click();
@@ -177,7 +179,7 @@ test('art: profiles, 18 products, filtering, all dialogs, recommendations and pr
   }
   for (const lang of ['en', 'tr']) {
     click(d, `[data-lang="${lang}"]`);
-    assert(d.querySelector('#preparation-title').textContent.includes(lang === 'en' ? 'taking shape' : 'hazırlanıyor'));
+    assert(d.querySelector('#preparation-title').textContent.includes(lang === 'en' ? 'Three artists' : 'Üç sanatçı'));
     for (const node of d.querySelectorAll('[data-copy]')) assert(node.textContent.trim(), node.dataset.copy);
     assert.equal(d.documentElement.lang, lang);
   }
@@ -196,6 +198,9 @@ test('gallery and broken image fallback; disabled sales keep checkout hidden', (
   assert(d.querySelector('#product-image .image-error'));
   assert(d.querySelector('#product-visual-note').textContent.includes('yüklenemedi'));
   assert(d.querySelector('#product-payment').hidden);
+  click(d, '#product-gallery button:first-child');
+  assert.equal(d.querySelector('#product-visual-note').textContent, '');
+  assert.equal(d.querySelector('#product-image img').getAttribute('src'), 'photos/test.webp');
   assert.equal(errors.length, 0);
   dom.window.close();
 });
@@ -248,4 +253,101 @@ test('both pages remain usable when localStorage is unavailable', () => {
     if (file.startsWith('art/')) { click(d, '[data-product-id="M01"] button'); assert(d.querySelector('#product-dialog').open); }
     assert.equal(errors.length, 0); dom.window.close();
   }
+});
+
+test('art directory and legacy index URLs resolve the same assets and home links', () => {
+  for (const url of ['https://example.test/art/', 'https://example.test/art/index.html', 'https://example.test/subdirectory/art/']) {
+    const { dom, d, errors } = page('art/index.html', { url });
+    const directory = new URL('./', url);
+    for (const script of d.querySelectorAll('script[src]')) {
+      assert.equal(new URL(script.src).pathname, directory.pathname + script.getAttribute('src').split('?')[0]);
+      assert(new URL(script.src).searchParams.has('v'));
+    }
+    assert.equal(d.querySelector('nav [aria-current="page"]').href, directory.href);
+    assert.equal(new URL(d.querySelector('.brand').href).pathname, new URL('../index.html', url).pathname);
+    assert.equal(d.querySelectorAll('.artist-profile').length, 3);
+    assert.equal(errors.length, 0);
+    dom.window.close();
+  }
+});
+
+
+test('in-store mosaics: actual photos, bilingual prices and availability inquiries', () => {
+  const { dom, w, d, errors } = page('art/index.html');
+  const mosaics = w.DASE_ART.products.filter(p => p.artistId === 'irem');
+  assert.equal(mosaics.length, 8);
+  assert(!w.DASE_ART.products.some(p => p.id === 'M04'));
+  click(d, '[data-artist-filter="irem"]');
+  click(d, '[data-product-id="M03"] button');
+  assert.equal(d.querySelectorAll('#product-gallery button').length, 2);
+  click(d, '#product-gallery button:nth-child(2)');
+  assert.equal(d.querySelector('#product-image img').getAttribute('src'), 'photos/irem/m04.jpg');
+  for (const language of ['tr', 'en']) {
+    click(d, `[data-lang="${language}"]`);
+    click(d, '[data-artist-filter="irem"]');
+    for (const product of mosaics) {
+      assert.equal(product.status, 'in-store');
+      assert(fs.existsSync(path.join(root, 'art', product.image)), product.image);
+      click(d, `[data-product-id="${product.id}"] button`);
+      const price = d.querySelector('#product-price');
+      assert(price.querySelector('s').textContent.includes('450'));
+      assert(price.querySelector('.store-price').textContent.includes('300'));
+      assert(d.querySelector('#product-add').hidden);
+      assert(d.querySelector('#product-payment').hidden);
+      assert(!d.querySelector('#product-whatsapp').hidden);
+      const message = new URL(d.querySelector('#product-whatsapp').href).searchParams.get('text');
+      assert(message.includes(product.id));
+      assert(message.includes(language === 'tr' ? 'dükkândan' : 'in store'));
+      assert(d.querySelector('#product-payment-note').textContent.includes(language === 'tr' ? 'dükkândan' : 'in-store'));
+    }
+  }
+  assert.equal(errors.length, 0);
+  dom.window.close();
+});
+
+test('real watercolours and exhibition canvases: no checkout, correct inquiries and artist links', () => {
+  const { dom, w, d, errors } = page('art/index.html', { configure(data) { data.ordersEnabled = true; } });
+  for (const language of ['tr', 'en']) {
+    click(d, `[data-lang="${language}"]`);
+    const notice = d.querySelector('.preparation-notice').textContent;
+    for (const name of ['Beyza', 'İrem', 'Ayşegül']) assert(notice.includes(name));
+    assert(!notice.includes(language === 'tr' ? 'hazırlanıyor' : 'in preparation'));
+    for (const artistId of ['beyza', 'aysegul']) {
+      click(d, `[data-artist-filter="${artistId}"]`);
+      assert.equal(d.querySelector('#collection-note').textContent, '');
+      const artist = w.DASE_ART.artists.find(a => a.id === artistId);
+      for (const product of w.DASE_ART.products.filter(p => p.artistId === artistId)) {
+        assert(fs.existsSync(path.join(root, 'art', product.image)));
+        click(d, `[data-product-id="${product.id}"] button`);
+        assert.equal(d.querySelector('#product-image img').getAttribute('src'), product.image);
+        assert(!d.querySelector('#product-image .artist-visual'));
+        assert(d.querySelector('#product-add').hidden);
+        assert(d.querySelector('#product-payment').hidden);
+        assert(!d.querySelector('#product-payment').hasAttribute('href'));
+        assert.equal(d.querySelector('#product-instagram').href, artist.instagram);
+        assert.equal(d.querySelector('#product-instagram').target, '_blank');
+        assert.equal(d.querySelector('#product-visual-note').textContent, '');
+        const message = new URL(d.querySelector('#product-whatsapp').href).searchParams.get('text');
+        assert(message.includes(product.id));
+        assert(message.includes(artist.name));
+        const price = d.querySelector('#product-price').textContent;
+        const note = d.querySelector('#product-payment-note').textContent;
+        assert(!price.includes('NaN'));
+        if (artistId === 'aysegul') {
+          assert.equal(product.status, 'display-only');
+          assert(price.includes(language === 'tr' ? 'Satılık değil' : 'Not for sale'));
+          assert(note.includes(language === 'tr' ? 'satılık değil' : 'not for sale'));
+          assert(message.includes(language === 'tr' ? 'özel bir çalışma' : 'commission'));
+          assert(d.querySelector('#product-image .gallery-wall'));
+        } else {
+          assert.equal(product.status, 'in-store');
+          assert(price.includes(language === 'tr' ? 'Fiyat için ziyaret et' : 'Visit for prices'));
+          assert(message.includes(language === 'tr' ? 'fiyatını' : 'price'));
+          assert(!message.includes(language === 'tr' ? 'mozaik' : 'mosaic'));
+        }
+      }
+    }
+  }
+  assert.equal(errors.length, 0);
+  dom.window.close();
 });

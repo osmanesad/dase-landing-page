@@ -6,17 +6,18 @@
   <meta name="description" content="DASE’de sanat: Beyza, İrem ve Ayşegül’den suluboya kartpostallar, mozaikler, tuval resimleri ve kişiye özel resim siparişleri.">
   <title>Sanat — DASE Coffee</title>
   <link rel="icon" href="../assets/favicon.png?v=1" type="image/png">
-  <link rel="stylesheet" href="art.css?v=20261123-signal2">
-  <script src="catalog.js" defer></script>
-  <script src="shop.js" defer></script>
+  <link rel="stylesheet" href="art.css?v=20261220-photo-tones">
+  <link rel="stylesheet" href="../assets/warmth.css?v=20261220-address">
+  <script src="catalog.js?v=20261220-photo-tones" defer></script>
+  <script src="shop.js?v=20261220-photo-tones" defer></script>
 </head>
-<body>
+<body class="art-page">
   <header class="site-header">
     <a class="brand" href="../index.html">dase <small>coffee</small></a>
     <nav aria-label="Ana menü" data-aria="nav">
       <a href="../index.html#coffee" data-copy="coffee">KAHVE</a>
       <a href="../index.html#books" data-copy="books">KİTAPLAR</a>
-      <a href="index.html" aria-current="page" data-copy="art">SANAT</a>
+      <a href="./" aria-current="page" data-copy="art">SANAT</a>
       <a href="../index.html#visit" data-copy="visit">ZİYARET</a>
     </nav>
     <div class="header-actions">
@@ -32,10 +33,20 @@
   </header>
 
   <main>
+    <aside class="soft-opening" aria-labelledby="welcome-title">
+      <div>
+        <p class="welcome-label" id="welcome-title" data-copy="welcomeLabel">SOFT OPENING · KAPIMIZ AÇIK</p>
+        <p class="welcome-copy" data-copy="welcomeCopy">İlk günlerimizdeyiz; ritmimizi birlikte buluyoruz. Her şeyi denediğimiz bu soft opening döneminde, geri bildirimlerinle DASE’yi güzelleştiriyoruz. Bir kahveye bekleriz.</p>
+      </div>
+      <div class="welcome-hours">
+        <p><span data-copy="welcomeDays">Hafta içi ve cumartesi</span> <strong>09:30–21:30</strong> · <span data-copy="welcomeSunday">Pazar şimdilik kapalı.</span></p>
+        <a href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer" data-copy="hoursUpdates">Saatlerdeki güncellemeler için Instagram’dayız ↗</a>
+      </div>
+    </aside>
     <aside class="preparation-notice" aria-labelledby="preparation-title">
-      <p class="eyebrow"><span class="preparation-signal" aria-hidden="true"></span><span data-copy="preparationLabel">YAKINDA</span></p>
-      <div><h2 id="preparation-title" data-copy="preparationTitle">Sanat alanımız hazırlanıyor.</h2>
-      <p data-copy="preparationCopy">Sanatçılarımızı şimdiden tanıyabilirsin. Eser fotoğrafları ve satış bilgileri yakında eklenecek; şu an gördüğün ürünler temsili görseller içeren taslaklardır ve henüz satışa açık değildir.</p></div>
+      <p class="eyebrow"><span class="preparation-signal" aria-hidden="true"></span><span data-copy="preparationLabel">DASE’DE SANAT</span></p>
+      <div><h2 id="preparation-title" data-copy="preparationTitle">Üç sanatçı, aynı buluşma noktası.</h2>
+      <p data-copy="preparationCopy">Beyza’nın suluboyalarını, İrem’in mozaiklerini ve Ayşegül’ün tuval çalışmalarını DASE Coffee’de yakından keşfet. Beyza’nın eserlerini dükkânda görüp fiyat alabilir ve satın alabilirsin; İrem’in mozaikleri dükkânda 300 TL. Ayşegül’ün üç tuvali sergileniyor, satılık değil. Daha fazla eser için sanatçıların Instagram hesaplarına, sana özel bir çalışma için bize WhatsApp’tan veya sanatçıya Instagram’dan ulaşabilirsin.</p></div>
     </aside>
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
@@ -46,8 +57,8 @@
         <a class="action" href="#ozel-siparis" data-copy="commissionLink">Sana özel bir resim</a></div>
       </div>
       <figure class="hero-art">
-        <div class="studio-collage" aria-hidden="true"><div class="paper-study"></div><div class="canvas-study"></div><div class="artwork" id="hero-tiles"></div></div>
-        <figcaption data-copy="illustration">Renk ve doku çalışması · Temsili görsel</figcaption>
+        <div class="studio-collage real-collage" aria-hidden="true"><img class="hero-watercolor" src="photos/beyza/b01.jpg" alt="" width="1289" height="1268"><img class="hero-canvas" src="photos/aysegul/aysegul-eser-02.webp" alt=""><img class="hero-mosaic" src="photos/irem/m01.jpg" alt=""></div>
+        <figcaption data-copy="illustration">Beyza · İrem · Ayşegül — DASE’den bir seçki</figcaption>
       </figure>
     </section>
 
@@ -78,7 +89,7 @@
 
   <footer>
     <a class="brand" href="../index.html">dase <small>coffee</small></a>
-    <span class="eyebrow">ÇUKURCUMA, BEYOĞLU</span>
+    <address class="street-address">Kuloğlu Mahallesi,<br>Hacıoğlu Sokak No: 1B<br>Beyoğlu/İstanbul</address>
     <a href="mailto:info@dasecoffee.co">info@dasecoffee.co</a>
   </footer>
 
@@ -99,6 +110,8 @@
     <button id="product-add" class="action primary" type="button" data-copy="add">Sepete ekle</button>
     <a id="product-payment" class="action primary" target="_blank" rel="noopener noreferrer" hidden data-copy="pay">Ödeme linkiyle satın al</a>
     <a id="product-whatsapp" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="askProduct">WhatsApp’tan bilgi al</a>
+    <a id="product-instagram" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="moreOnInstagram">Instagram’da diğer çalışmalar</a>
+    <a class="action" href="../index.html#visit" data-copy="visitDase">DASE’de yakından gör</a>
     </div>
     <p class="order-note" id="product-payment-note"></p>
     <section class="related-section" aria-labelledby="related-title">

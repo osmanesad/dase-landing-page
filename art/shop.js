@@ -34,8 +34,16 @@ const copy = {
 
 const byId = (id) => document.getElementById(id);
 Object.assign(copy.tr, {
-  preparationLabel: "YAKINDA", preparationTitle: "Sanat alanımız hazırlanıyor.",
-  preparationCopy: "Sanatçılarımızı şimdiden tanıyabilirsin. Eser fotoğrafları ve satış bilgileri yakında eklenecek; şu an gördüğün ürünler temsili görseller içeren taslaklardır ve henüz satışa açık değildir.",
+  welcomeLabel: "SOFT OPENING · KAPIMIZ AÇIK", welcomeCopy: "İlk günlerimizdeyiz; ritmimizi birlikte buluyoruz. Her şeyi denediğimiz bu soft opening döneminde, geri bildirimlerinle DASE’yi güzelleştiriyoruz. Bir kahveye bekleriz.",
+  welcomeDays: "Hafta içi ve cumartesi", welcomeSunday: "Pazar şimdilik kapalı.", hoursUpdates: "Saatlerdeki güncellemeler için Instagram’dayız ↗",
+  preparationLabel: "DASE’DE SANAT", preparationTitle: "Üç sanatçı, aynı buluşma noktası.",
+  preparationCopy: "Beyza’nın suluboyalarını, İrem’in mozaiklerini ve Ayşegül’ün tuval çalışmalarını DASE Coffee’de yakından keşfet. Beyza’nın eserlerini dükkânda görüp fiyat alabilir ve satın alabilirsin; İrem’in mozaikleri dükkânda 300 TL. Ayşegül’ün üç tuvali sergileniyor, satılık değil. Daha fazla eser için sanatçıların Instagram hesaplarına, sana özel bir çalışma için bize WhatsApp’tan veya sanatçıya Instagram’dan ulaşabilirsin.",
+  onDisplay: "DASE’de sergileniyor · Satılık değil", priceInStore: "Dükkânda satın al · Fiyat için ziyaret et",
+  displayNote: "Bu eser satılık değil. DASE’yi ziyaret edip yakından inceleyebilirsin. Benzer bir çalışma için bize WhatsApp’tan veya sanatçıya Instagram’dan yazabilirsin.",
+  priceInquiryNote: "Bu suluboya eseri DASE’de görebilir, fiyatını öğrenebilir ve dükkândan satın alabilirsin.",
+  commissionSimilar: "Benzer bir çalışma için yaz", similarInquiry: "Merhaba DASE, bu eser gibi bana özel bir çalışma yaptırmak istiyorum:",
+  watercolorInquiry: "Merhaba DASE, bu suluboya eserini dükkânda görmek ve fiyatını öğrenmek istiyorum:",
+  moreOnInstagram: "Instagram’da diğer çalışmalar", visitDase: "DASE’de yakından gör",
   artistLabel: "ÜÇ SANATÇI, FARKLI DÜNYALAR",
   pay: "Ödeme linkiyle satın al", askProduct: "WhatsApp’tan bilgi al", photoUnavailable: "Görsel yüklenemedi. Fotoğraf için bize yazabilirsin.",
   related: "Diğer eserlere göz at", allProducts: "Genel seçkiye dön", collectionOverview: "Her sanatçıdan iki çalışma. Daha fazlası için sanatçının profiline veya filtresine göz at.", preview: "Temsili çizim · Eser fotoğrafları yakında.",
@@ -43,18 +51,30 @@ Object.assign(copy.tr, {
   paymentSoon: "Online ödeme henüz açık değil. WhatsApp üzerinden ürün ve satışa çıkış bilgisi alabilirsin.",
   paymentReady: "Ödeme, bağlantıda açılan sağlayıcının sayfasında tamamlanır. Stok ve teslimat bilgilerini satın almadan önce teyit et.",
   askMessage: "Merhaba DASE, bu eser hakkında bilgi alabilir miyim?", image: "Görsel",
-  illustration: "Renk ve doku çalışması · Temsili görsel", meetArtists: "Sanatçıları keşfet", artistsTitle: "üretenlerle tanış.", artistsIntro: "Önce sanatçıyı tanı, sonra eserlerine göz at.",
+  illustration: "Beyza · İrem · Ayşegül — DASE’den bir seçki", meetArtists: "Sanatçıları keşfet", artistsTitle: "üretenlerle tanış.", artistsIntro: "Önce sanatçıyı tanı, sonra eserlerine göz at.",
   viewWorks: "Eserlerini keşfet", commissionLink: "Sana özel bir resim", allArtists: "Tüm sanatçılar", artistPrefix: "Sanatçı: ", worksSuffix: " · eserleri",
   emptyWorks: "Bu sanatçının eserleri yakında burada. Bu sırada özel bir resim için fikrini paylaşabilirsin.",
   commissionLabel: "BİRLİKTE BİR FİKİRDEN BAŞLAYALIM", commissionTitle: "senin için, sana özel.",
   commissionIntro: "Beyza, İrem ve Ayşegül sipariş üzerine resim yapabilir. Aklındaki konuyu, renkleri ve düşündüğün ölçüyü paylaş; sanatçı, süre ve fiyatı birlikte netleştirelim.",
   commissionNote: "Talebin DASE’nin WhatsApp hattına iletilir. Uygunluk, teslim süresi ve ödeme ayrıntıları görüşme sonrasında belirlenir.",
   commissionMessage: "Merhaba DASE, sipariş üzerine bir resim yaptırmak istiyorum. Sanatçı: ", commissionPrompt: "Konu / renkler: \nDüşündüğüm ölçü: \nTercih ettiğim tarih: ", anyArtist: "Birlikte seçelim", filterLabel: "Sanatçıya göre eserler",
-  mosaic: "Mozaik", watercolor: "Suluboya kartpostal", canvas: "Tuval resmi"
+  listPrice: "Liste fiyatı", storePrice: "DASE Coffee’de",
+  storeNote: "İndirimli fiyat dükkândan alımlarda geçerli. Gelmeden önce uygunluğunu WhatsApp’tan sorabilirsin.",
+  storeInquiry: "Merhaba DASE, bu mozaiği dükkândan almak istiyorum. Eser hâlâ mevcut mu?",
+  askAvailability: "WhatsApp’tan uygunluğunu sor",
+  mosaic: "Mozaik", watercolor: "Suluboya", canvas: "Tuval resmi"
 });
 Object.assign(copy.en, {
-  preparationLabel: "COMING SOON", preparationTitle: "Our art space is taking shape.",
-  preparationCopy: "Meet our artists while we prepare the collection. Artwork photographs and sales details will be added soon. The products currently shown are drafts with illustrative visuals and are not yet available to buy.",
+  welcomeLabel: "SOFT OPENING · OUR DOOR IS OPEN", welcomeCopy: "These are our first days, and we’re finding our rhythm together. During our soft opening, we’re trying things out and making DASE better with your feedback. Come by for a coffee.",
+  welcomeDays: "Weekdays and Saturday", welcomeSunday: "Closed on Sundays for now.", hoursUpdates: "Follow our Instagram for updates to opening hours ↗",
+  preparationLabel: "ART AT DASE", preparationTitle: "Three artists, one meeting place.",
+  preparationCopy: "Discover Beyza’s watercolours, İrem’s mosaics and Ayşegül’s canvases in person at DASE Coffee. View Beyza’s works, ask for prices and purchase in store; İrem’s mosaics are 300 TL in store. Ayşegül’s three canvases are on display and are not for sale. Explore more on the artists’ Instagram accounts; for a commission, contact DASE on WhatsApp or the artist on Instagram.",
+  onDisplay: "On display at DASE · Not for sale", priceInStore: "Purchase in store · Visit for prices",
+  displayNote: "This artwork is not for sale. Visit DASE to see it in person. For a similar commission, contact us on WhatsApp or the artist on Instagram.",
+  priceInquiryNote: "See this watercolour at DASE, ask for its price and purchase it in store.",
+  commissionSimilar: "Ask about a similar commission", similarInquiry: "Hello DASE, I would like to commission a work like this:",
+  watercolorInquiry: "Hello DASE, I would like to see this watercolour in store and ask for its price:",
+  moreOnInstagram: "Explore more on Instagram", visitDase: "See it in person at DASE",
   artistLabel: "THREE ARTISTS, DIFFERENT WORLDS",
   pay: "Buy with payment link", askProduct: "Ask on WhatsApp", photoUnavailable: "The image could not be loaded. Contact us for a photograph.",
   related: "Explore other works", allProducts: "Back to the selection", collectionOverview: "Two works from each artist. Explore an artist’s profile or filter to see more.", preview: "Illustrative drawing · Artwork photographs coming soon.",
@@ -62,14 +82,18 @@ Object.assign(copy.en, {
   paymentSoon: "Online payment is not available yet. Ask us on WhatsApp about this piece and its release.",
   paymentReady: "Payment is completed on the provider’s linked page. Confirm availability and delivery before purchasing.",
   askMessage: "Hello DASE, could you tell me more about this artwork?", image: "Image",
-  illustration: "Colour and texture study · Illustrative visual", meetArtists: "Meet the artists", artistsTitle: "meet the makers.", artistsIntro: "Get to know each artist, then explore their work.",
+  illustration: "Beyza · İrem · Ayşegül — A selection at DASE", meetArtists: "Meet the artists", artistsTitle: "meet the makers.", artistsIntro: "Get to know each artist, then explore their work.",
   viewWorks: "Explore their works", commissionLink: "A painting for you", allArtists: "All artists", artistPrefix: "Artist: ", worksSuffix: " · works",
   emptyWorks: "This artist’s works are coming soon. In the meantime, share your idea for a commissioned painting.",
   commissionLabel: "LET’S START WITH AN IDEA", commissionTitle: "made for you.",
   commissionIntro: "Beyza, İrem and Ayşegül welcome painting commissions. Share your subject, colours and preferred size; we’ll discuss the artist, timing and price together.",
   commissionNote: "Your request goes to DASE’s WhatsApp. Availability, delivery time and payment details are agreed after discussing your request.",
   commissionMessage: "Hello DASE, I would like to commission a painting. Artist: ", commissionPrompt: "Subject / colours: \nPreferred size: \nPreferred date: ", anyArtist: "Help me choose", filterLabel: "Works by artist",
-  mosaic: "Mosaic", watercolor: "Watercolour postcard", canvas: "Canvas painting"
+  listPrice: "List price", storePrice: "At DASE Coffee",
+  storeNote: "The discounted price applies to in-store purchases. Check availability on WhatsApp before visiting.",
+  storeInquiry: "Hi DASE, I’d like to buy this mosaic in store. Is it still available?",
+  askAvailability: "Check availability on WhatsApp",
+  mosaic: "Mosaic", watercolor: "Watercolour", canvas: "Canvas painting"
 });
 
 function whatsappLink(message) {
@@ -169,7 +193,11 @@ function renderArtists() {
     profile.id = "sanatci-" + artist.id;
     const visual = element("div", "artist-visual " + artist.visual);
     visual.setAttribute("aria-hidden", "true");
-    if (artist.visual === "mosaic") visual.append(illustration({ id: "artist-irem" }));
+    const featured = products.find(product => product.artistId === artist.id && product.image);
+    if (featured) {
+      visual.classList.add("artist-featured");
+      visual.append(media(featured, true));
+    } else if (artist.visual === "mosaic") visual.append(illustration({ id: "artist-irem" }));
     const content = element("div", "artist-profile-copy");
     const name = element("h3", "", artist.name);
     name.id = "artist-name-" + artist.id;
@@ -225,6 +253,7 @@ function purchasable(product) {
 }
 
 function productStatus(product) {
+  if (product.status === "display-only") return labels.onDisplay;
   if (product.status === "sold" || (product.status === "available" && product.stock === 0)) return labels.sold;
   if (purchasable(product)) return formatMoney(product.priceKurus);
   return product.image ? labels.coming : labels.photoSoon;
@@ -236,6 +265,18 @@ function media(product, lazy = false) {
   if (!product.image) {
     wrapper.append(illustration(product));
     return wrapper;
+  }
+  wrapper.classList.add("has-photo");
+  if (product.presentation === "gallery-wall") wrapper.classList.add("gallery-wall");
+  if (product.photoEdgeColors) {
+    const [left, right] = product.photoEdgeColors;
+    wrapper.style.setProperty("--photo-edge-left", left);
+    wrapper.style.setProperty("--photo-edge-right", right);
+  }
+  if (product.photoEdgeTones) {
+    const [left, right] = product.photoEdgeTones;
+    wrapper.style.setProperty("--photo-left-fill", "linear-gradient(to bottom, " + left.join(", ") + ")");
+    wrapper.style.setProperty("--photo-right-fill", "linear-gradient(to bottom, " + right.join(", ") + ")");
   }
   const photo = element("img");
   photo.alt = productName(product);
@@ -264,13 +305,29 @@ function mixedCatalog() {
   return result;
 }
 
+function renderPrice(node, product) {
+  if (product.status !== "in-store") {
+    node.textContent = productStatus(product);
+    return;
+  }
+  if (!Number.isSafeInteger(product.storePriceKurus) || product.storePriceKurus <= 0) {
+    node.textContent = labels.priceInStore;
+    return;
+  }
+  node.replaceChildren(
+    element("span", "", labels.listPrice + " "),
+    element("s", "", formatMoney(product.priceKurus)),
+    element("strong", "store-price", labels.storePrice + " " + formatMoney(product.storePriceKurus))
+  );
+}
+
 function renderCatalog() {
   const grid = byId("products");
   const artist = artists.find(item => item.id === selectedArtist);
   const visible = artist ? products.filter(product => product.artistId === artist.id) : mixedCatalog().slice(0, 6);
   byId("collection-title").textContent = artist ? artist.name + labels.worksSuffix : labels.collection;
   byId("collection-context").textContent = artist ? localized(artist.medium) : labels.collectionOverview;
-  byId("collection-note").textContent = visible.length && !visible.some(purchasable) ? labels.coming : "";
+  byId("collection-note").textContent = visible.length && visible.every(product => product.status === "draft") ? labels.coming : "";
   byId("collection-empty").hidden = visible.length > 0;
   grid.hidden = visible.length === 0;
   const inquiry = byId("collection-commission");
@@ -302,7 +359,9 @@ function renderCatalog() {
       });
       heading.append(details);
     }
-    body.append(heading, element("p", "artist-credit", artistFor(product)?.name || "DASE"), element("p", "", productStatus(product)));
+    const price = element("p");
+    renderPrice(price, product);
+    body.append(heading, element("p", "artist-credit", artistFor(product)?.name || "DASE"), price);
     card.append(media(product, true), body);
     grid.append(card);
   }
@@ -318,7 +377,11 @@ function renderProduct() {
   const gallery = byId("product-gallery");
   gallery.replaceChildren();
   const showImage = (index) => {
-    byId("product-image").replaceChildren(media({ ...product, image: photos[index] || "" }));
+    const image = photos[index] || "";
+    byId("product-visual-note").textContent = image ? "" : labels.preview;
+    const photoEdgeColors = image === product.image ? product.photoEdgeColors : undefined;
+    const photoEdgeTones = image === product.image ? product.photoEdgeTones : undefined;
+    byId("product-image").replaceChildren(media({ ...product, image, photoEdgeColors, photoEdgeTones }));
     [...gallery.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   };
   photos.forEach((src, index) => {
@@ -337,7 +400,10 @@ function renderProduct() {
   const size = byId("product-size");
   size.textContent = product.size ? labels.size + " " + product.size : "";
   size.hidden = !product.size;
-  byId("product-price").textContent = productStatus(product);
+  const inStore = product.status === "in-store";
+  const displayOnly = product.status === "display-only";
+  const priceOnVisit = inStore && !Number.isSafeInteger(product.storePriceKurus);
+  renderPrice(byId("product-price"), product);
   const add = byId("product-add");
   add.hidden = !purchasable(product);
   add.disabled = (basket.get(product.id) || 0) >= product.stock;
@@ -346,11 +412,16 @@ function renderProduct() {
   payment.hidden = !paymentUrl;
   payment.removeAttribute("href");
   if (paymentUrl) payment.href = paymentUrl;
-  byId("product-payment-note").textContent = paymentUrl ? labels.paymentReady : purchasable(product) ? labels.orderNote : labels.paymentSoon;
+  byId("product-payment-note").textContent = displayOnly ? labels.displayNote : priceOnVisit ? labels.priceInquiryNote : inStore ? labels.storeNote : paymentUrl ? labels.paymentReady : purchasable(product) ? labels.orderNote : labels.paymentSoon;
   const contact = byId("product-whatsapp");
   contact.hidden = !canContact;
   contact.removeAttribute("href");
-  if (canContact) contact.href = whatsappLink(labels.askMessage + "\n" + product.id + " · " + productName(product) + "\n" + labels.artistPrefix + (artist?.name || "DASE"));
+  contact.textContent = displayOnly ? labels.commissionSimilar : inStore ? labels.askAvailability : labels.askProduct;
+  if (canContact) contact.href = whatsappLink((displayOnly ? labels.similarInquiry : priceOnVisit ? labels.watercolorInquiry : inStore ? labels.storeInquiry : labels.askMessage) + "\n" + product.id + " · " + productName(product) + "\n" + labels.artistPrefix + (artist?.name || "DASE"));
+  const instagram = byId("product-instagram");
+  instagram.hidden = !artist?.instagram;
+  instagram.removeAttribute("href");
+  if (artist?.instagram) instagram.href = artist.instagram;
   const related = byId("related-products");
   related.replaceChildren();
   const sameArtist = products.filter(item => item.artistId === product.artistId);
@@ -479,21 +550,6 @@ function setLanguage(next) {
   if (activeProduct) renderProduct();
 }
 
-function renderIllustration() {
-  const colors = { C: "#e2cc9d", E: "#f2e2bc", G: "#294236", T: "#68816b", O: "#d37648", B: "#754533", D: "#222e25" };
-  const rows = [
-    "CECGTTEC", "ECGTTOCE", "CGTTOOEC", "GTTCOOEG",
-    "TTCEOGTD", "TCEBGTDG", "CEBGTDGE", "EBGTDGEC"
-  ];
-  const tileBoard = byId("hero-tiles");
-  rows.join("").split("").forEach((color, index) => {
-    const tile = element("span", "tile");
-    tile.style.setProperty("--tile", colors[color]);
-    tile.style.setProperty("--turn", ((index * 17) % 7 - 3) + "deg");
-    tileBoard.append(tile);
-  });
-}
-
 byId("product-add").addEventListener("click", () => {
   const id = activeProduct.id;
   if (!setQuantity(id, (basket.get(id) || 0) + 1)) return;
@@ -524,5 +580,4 @@ try {
   savedLanguage = "tr";
 }
 restoreBasket();
-renderIllustration();
 setLanguage(savedLanguage);
