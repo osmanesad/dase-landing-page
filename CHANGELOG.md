@@ -1,5 +1,15 @@
 # Değişiklikler ve denetim
 
+## 25 Aralık 2026 — Sanat satışına hazırlık / Art sales preparation
+
+- Ayşegül A01–A03 gerçek fotoğraflarıyla `coming-soon` durumuna alındı. Beyza ve İrem’in koşulları korundu. / Moved Ayşegül A01–A03 to coming soon with original photos; retained Beyza/İrem’s conditions.
+- Tüm/satıştaki eserler, sanatçılar ve özel sipariş gezinmesi; paylaşılabilir eser bağlantıları ve yakınlaştırma eklendi. / Added all/available works navigation, artists/commissions, shareable artwork links and photo zoom.
+- Merkezi veri sözleşmesi, yayın filtresi, satış/fiyat onayları ve rezerve/satıldı/sergi durumları eklendi. / Added a central data contract, publication filtering, sale/price approvals and reserved/sold/exhibition states.
+- Özel sipariş formu isteğe bağlı bilgileri WhatsApp mesajına aktarır; otomatik rezervasyon, ödeme veya süre/fiyat taahhüdü yok. / Optional commission briefs transfer to WhatsApp without automatic reservation, payment or price/timing promises.
+- Bilinmeyen eser ve teslim bilgileri gizlenir. Veritabanı oluşturulmadı; iç finansal bilgi eklenmedi. / Unknown artwork/fulfillment facts stay hidden; no database or internal financial data was added.
+- 18 test grubu geçti. Yeni akışlar Chrome’da iki dil ve beş genişlikte kontrol edildi. Ayrıntılar: `docs/AUDIT.md`, `docs/SALES.md`. / All 18 test groups passed; new flows checked in Chrome in two languages at five widths. See audit and sales documentation.
+- Sepet/ödeme kapalı; canlı hosting bu çalışmada güncellenmedi. / Basket/payment remain disabled; live hosting was not updated in this work.
+
 ## 25 Aralık 2026 — GitHub hazırlığı / GitHub preparation
 
 - Türkçe ve İngilizce proje, çalıştırma, içerik yönetimi ve dağıtım açıklamaları eklendi. / Added Turkish and English project, setup, content maintenance and deployment documentation.

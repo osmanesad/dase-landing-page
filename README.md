@@ -16,7 +16,7 @@ DASE’nin kahve, kitap ve sanat dünyasını bir araya getiren, derleme gerekti
 
 - İrem: 8 mozaik; 450 TL liste fiyatı, DASE’de 300 TL dükkân fiyatı.
 - Beyza: 4 suluboya; fiyat ve satın alma bilgisi dükkânda.
-- Ayşegül: 3 tuval; yalnızca sergileniyor, satılık değil. İletişim düğmesi benzer bir çalışma talebi oluşturur.
+- Ayşegül: 3 orijinal tuval; satışa hazırlık için **Yakında** durumunda. Onaylar tamamlanana kadar satın alma talebi alınmaz.
 - Genel seçki: her sanatçıdan iki eser, toplam altı eser. Sanatçı filtresi o sanatçının tüm eserlerini gösterir.
 - M04, M03’ün ek fotoğrafıdır; ayrı eser değildir. M08 katalogda yer almaz.
 - Online sipariş `ordersEnabled: false` ile kapalıdır. WhatsApp üzerinden uygunluk bilgisi ve kişiye özel çalışma talebi gönderilebilir.
@@ -36,7 +36,7 @@ npm ci
 npm test
 ```
 
-Windows PowerShell yürütme politikası engellerse `npm.cmd ci` ve `npm.cmd test` kullanın. On test grubu; bağlantıları, çevirileri, 15 eseri, filtreleri, galeriyi, WhatsApp mesajlarını, depolama hatalarını, sepet/stok sınırlarını ve ödeme kurallarını kontrol eder. JSDOM yerleşim çizmez; pencere ve kaydırma API’leri test ortamında taklit edilir. Gerçek tarayıcı kontrolünün kapsamı [denetim raporunda](docs/AUDIT.md) açıklanır.
+Windows PowerShell yürütme politikası engellerse `npm.cmd ci` ve `npm.cmd test` kullanın. On sekiz test grubu; bağlantıları, çevirileri, 15 eseri, filtreleri, galeriyi, WhatsApp mesajlarını, depolama hatalarını, sepet/stok sınırlarını ve ödeme kurallarını kontrol eder. JSDOM yerleşim çizmez; pencere ve kaydırma API’leri test ortamında taklit edilir. Gerçek tarayıcı kontrolünün kapsamı [denetim raporunda](docs/AUDIT.md) açıklanır.
 
 ### İçerik yönetimi
 
@@ -71,7 +71,7 @@ Upload these files and folders together, preserving their structure:
 - `index.html`
 - `styles.css`
 - `assets/` (images and fonts)
-- `art/` (`index.html`, `art.css`, `catalog.js`, `shop.js`)
+- `art/` (`index.html`, `art.css`, `catalog.js`, `data.js`, `shop.js` and photos)
 
 Art page: `art/` (the previous `art/index.html` address remains valid). Relative links support subdirectory hosting. Open `art/index.html` explicitly when previewing without a web server.
 
@@ -85,15 +85,15 @@ DASE is in soft opening: weekdays and Saturday 09:30–21:30, temporarily closed
 
 ## Art collection
 
-Edit products in `art/catalog.js`. Online orders are disabled with `ordersEnabled: false`. Irem's eight photographed mosaics are marked `in-store`: the catalog shows a 450 TL list price and a 300 TL in-store price, with WhatsApp availability inquiries. Beyza's four watercolours are also `in-store`, with prices available on a visit; do not invent a price. Aysegul's three canvases have `display-only` status: they are not for sale. Their WhatsApp action requests a similar commission, never purchase of the displayed work. Both artists' details link to their Instagram and to the DASE visit section. Add verified stock and payment details before enabling online sales.
+Edit products in `art/catalog.js`. Online orders are disabled with `ordersEnabled: false`. Irem's eight photographed mosaics are marked `in-store`: the catalog shows a 450 TL list price and a 300 TL in-store price, with WhatsApp availability inquiries. Beyza's four watercolours are also `in-store`, with prices available on a visit; do not invent a price. Aysegul's three original canvases have `coming-soon` status while sales details and permissions are prepared. They accept information inquiries and separate commission requests, not purchase requests. Both artists' details link to their Instagram and to the DASE visit section. Add verified stock and payment details before enabling online sales.
 
-Every product opens a detail dialog, including drafts. Missing product photographs are replaced by clearly labelled illustrative drawings. Add `image` for the main photograph and `images` for additional gallery photographs. Fill the Turkish and English `name` and `description` fields and `size` with verified details.
+Only published products appear in collection views, related works and direct links. Unpublished records do not open a dialog. Missing product photographs are replaced by clearly labelled illustrative drawings. Add `image` for the main photograph and `images` for additional gallery photographs. Fill the Turkish and English `name` and `description` fields and `size` with verified details.
 
-For payment links, set the product's `paymentUrl` to the real HTTPS checkout address supplied by your payment provider. The payment button appears only when orders are enabled and the product has available status, a photograph, a name, a positive integer price in kurus and positive integer stock. A payment link is for one product; basket requests go through WhatsApp for a confirmed total. No card details are collected by this site.
+For payment links, set the product's `paymentUrl` to the real HTTPS checkout address supplied by your payment provider. Payment controls additionally require enabled orders and the publication, sale approval, price approval, photograph and positive integer stock/price gates documented in docs/SALES.md. Keep ordersEnabled false for this preparation phase. A payment link is for one product; basket requests go through WhatsApp for a confirmed total. No card details are collected by this site.
 
 The WhatsApp number is configured once in `whatsapp`. Product inquiries include the product code, name and artist. Artist profiles and bilingual biographies are in `artists` in `art/catalog.js`. Each product has an `artistId` (`beyza`, `irem`, or `aysegul`) and a `category` (`watercolor`, `mosaic`, or `canvas`). Profile buttons filter the collection by artist. Commission requests include the artist name and prompts for subject, colours, dimensions and timing; they go to the DASE WhatsApp number.
 
-The catalog contains 15 photographed works: eight mosaics for Irem (M01-M03, M05-M07, M09-M10), four fish-themed watercolours for Beyza (B01-B04), and three exhibition canvases for Aysegul (A01-A03). M04 is an additional photograph in the M03 gallery, not a separate artwork. M08 is not listed. Unused draft entries have been removed. Artwork names describe the images; they are not confirmed artist-given titles. Dimensions and exact materials have not been invented. The original photos are preserved: `presentation: "gallery-wall"` uses CSS wall colours, spacing and shadows for Aysegul's canvases. `photoEdgeColors` supplies matching background tones. The hero collage and profile headers use real artwork photos; small circular images are artist portraits. Instagram links point to `@lartedibeyz`, `@atelier.tue`, and `@lulashel`.
+The catalog contains 15 photographed works: eight mosaics for Irem (M01-M03, M05-M07, M09-M10), four fish-themed watercolours for Beyza (B01-B04), and three coming-soon original canvases for Aysegul (A01-A03). M04 is an additional photograph in the M03 gallery, not a separate artwork. M08 is not listed. Unused draft entries have been removed. Artwork names describe the images; they are not confirmed artist-given titles. Dimensions and exact materials have not been invented. The original photos are preserved: `presentation: "gallery-wall"` uses CSS wall colours, spacing and shadows for Aysegul's canvases. `photoEdgeColors` supplies matching background tones. The hero collage and profile headers use real artwork photos; small circular images are artist portraits. Instagram links point to `@lartedibeyz`, `@atelier.tue`, and `@lulashel`.
 
 Verify that the desktop Art menu, mobile Art link and home page art card open the same page. The Art page logo and Coffee/Books/Visit links should return to the home page.
 
@@ -101,6 +101,19 @@ Verify that the desktop Art menu, mobile Art link and home page art card open th
 
 Development checks require a Node.js version supported by JSDOM: 22.22.2+, 24.15.0+ in their respective release lines, or 26+. Run `npm ci`, then `npm test`. The site itself remains buildless: do not upload `node_modules`, tests or npm files to static hosting unless your host serves directly from the repository.
 
-The ten test groups execute the actual HTML and scripts in JSDOM and check local links/assets, translations, profiles, all 15 product dialogs, artist filtering, related works, gallery error recovery, commissions, basket persistence, stock limits, payment gating, directory URLs and in-store prices/inquiries in both languages. Exhibition canvases and unpriced watercolours remain unavailable for checkout even when orders are enabled. JSDOM does not render layouts; dialog and scroll platform methods are shimmed. The tests do not contact WhatsApp or payment services, validate a merchant account, or charge a payment. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd test` if script execution policy blocks `npm.ps1`. See `CHANGELOG.md` for the latest audit findings and remaining content requirements.
+The eighteen test groups execute the actual HTML and scripts in JSDOM and check local links/assets, translations, profiles, all 15 product dialogs, artist filtering, related works, gallery error recovery, commissions, basket persistence, stock limits, payment gating, directory URLs and in-store prices/inquiries in both languages. Coming-soon/exhibition canvases, reserved/sold works and unpriced watercolours remain unavailable for checkout even when orders are enabled. JSDOM does not render layouts; dialog and scroll platform methods are shimmed. The tests do not contact WhatsApp or payment services, validate a merchant account, or charge a payment. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd test` if script execution policy blocks `npm.ps1`. See `CHANGELOG.md` for the latest audit findings and remaining content requirements.
 
 The all-artists view shows six works total (two per artist), interleaved by artist. Select an artist from their profile or the filters to see all their works: eight for Irem, four for Beyza and three for Aysegul.
+
+
+## Satışa hazırlık / Sales preparation
+
+Sanat bölümünde Seçki, Tüm Eserler ve Satıştaki Eserler görünümleri var. Sanatçılar ve Özel Eser Siparişi bağlantıları ilgili bölümlere gider. Eser bağlantısı örneği: `/art/#work=A01`; mevcut `/art/index.html#work=A01` adresi de çalışır. Bağlantı QR etiketlerinde kullanılabilir; yayınlanmamış eserler açılmaz. Bu sürümde QR görselleri üretilmedi.
+
+The Art section offers Selection, All Artworks and Available Works views, plus Artists and Commission a Work navigation. Each published work has a shareable URL such as `/art/#work=A01`, with legacy index URLs supported. Photos open in an accessible zoom dialog. Only supplied facts, stories and confirmed fulfillment options appear.
+
+Özel sipariş formunda sanatçı seçimi, ölçü, renk, konu, bütçe ve notlar bulunur; ek bilgiler isteğe bağlıdır. Form bir WhatsApp mesajı hazırlar. Müşteri ikinci bağlantıyla WhatsApp’a geçip mesajı kendisi gönderir; form siteye veya veritabanına kaydedilmez. Fiyat, teslim süresi veya rezervasyon otomatik taahhüt edilmez.
+
+Commission briefs support artist, size, colours, subject, budget and notes. Optional details are transferred to a reviewable WhatsApp message. The visitor sends it themselves; no database record, payment or reservation is created.
+
+Merkezi veri sözleşmesi, satış durumları, onay alanları ve gelecekteki Supabase entegrasyon sınırları için [docs/SALES.md](docs/SALES.md) dosyasına bakın. / See [docs/SALES.md](docs/SALES.md) for the public data contract, sale states, approval gates and future Supabase boundaries.

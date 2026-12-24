@@ -6,10 +6,11 @@
   <meta name="description" content="DASE’de sanat: Beyza, İrem ve Ayşegül’den suluboya kartpostallar, mozaikler, tuval resimleri ve kişiye özel resim siparişleri.">
   <title>Sanat — DASE Coffee</title>
   <link rel="icon" href="../assets/favicon.png?v=1" type="image/png">
-  <link rel="stylesheet" href="art.css?v=20261220-photo-tones">
+  <link rel="stylesheet" href="art.css?v=20261225-platform">
   <link rel="stylesheet" href="../assets/warmth.css?v=20261220-address">
-  <script src="catalog.js?v=20261220-photo-tones" defer></script>
-  <script src="shop.js?v=20261220-photo-tones" defer></script>
+  <script src="catalog.js?v=20261225-platform" defer></script>
+  <script src="data.js?v=20261225-platform" defer></script>
+  <script src="shop.js?v=20261225-platform" defer></script>
 </head>
 <body class="art-page">
   <header class="site-header">
@@ -46,7 +47,7 @@
     <aside class="preparation-notice" aria-labelledby="preparation-title">
       <p class="eyebrow"><span class="preparation-signal" aria-hidden="true"></span><span data-copy="preparationLabel">DASE’DE SANAT</span></p>
       <div><h2 id="preparation-title" data-copy="preparationTitle">Üç sanatçı, aynı buluşma noktası.</h2>
-      <p data-copy="preparationCopy">Beyza’nın suluboyalarını, İrem’in mozaiklerini ve Ayşegül’ün tuval çalışmalarını DASE Coffee’de yakından keşfet. Beyza’nın eserlerini dükkânda görüp fiyat alabilir ve satın alabilirsin; İrem’in mozaikleri dükkânda 300 TL. Ayşegül’ün üç tuvali sergileniyor, satılık değil. Daha fazla eser için sanatçıların Instagram hesaplarına, sana özel bir çalışma için bize WhatsApp’tan veya sanatçıya Instagram’dan ulaşabilirsin.</p></div>
+      <p data-copy="preparationCopy">Beyza’nın suluboyalarını, İrem’in mozaiklerini ve Ayşegül’ün tuval çalışmalarını DASE Coffee’de yakından keşfet. Beyza’nın eserlerini dükkânda görüp fiyat alabilir ve satın alabilirsin; İrem’in mozaikleri dükkânda 300 TL. Ayşegül’ün üç orijinal tuvali satışa hazırlanıyor: yakında. Sanatçılarla tanış, eserleri keşfet veya sana özel bir çalışma için fikrini paylaş.</p></div>
     </aside>
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
@@ -62,6 +63,12 @@
       </figure>
     </section>
 
+    <nav class="art-navigation" aria-label="Sanat bölümleri" data-aria="artSections">
+      <a href="#koleksiyon" id="all-works-link" data-copy="allWorks">Tüm Eserler</a>
+      <a href="#koleksiyon" id="available-works-link" data-copy="availableWorks">Satıştaki Eserler</a>
+      <a href="#sanatci" data-copy="artistsNav">Sanatçılar</a>
+      <a href="#ozel-siparis" data-copy="commissionNav">Özel Eser Siparişi</a>
+    </nav>
     <section class="artists-section" id="sanatci" aria-labelledby="artist-heading">
       <div class="section-heading"><div><p class="eyebrow" data-copy="artistLabel">ÜÇ SANATÇI, FARKLI DÜNYALAR</p><h2 id="artist-heading" data-copy="artistsTitle">üretenlerle tanış.</h2></div>
       <p data-copy="artistsIntro">Önce sanatçıyı tanı, sonra eserlerine göz at.</p></div>
@@ -74,6 +81,11 @@
         <p id="collection-note"></p>
       </div>
       <div id="artist-filters" class="artist-filters" role="group" aria-label="Sanatçıya göre eserler"></div>
+      <div id="availability-filters" class="artist-filters" role="group" aria-label="Eser seçkisi" data-aria="workSelection">
+        <button type="button" data-selection="selection" aria-pressed="true" data-copy="selection">Seçki</button>
+        <button type="button" data-selection="all" aria-pressed="false" data-copy="allWorks">Tüm Eserler</button>
+        <button type="button" data-selection="available" aria-pressed="false" data-copy="availableWorks">Satıştaki Eserler</button>
+      </div>
       <p id="collection-context"></p>
       <noscript>Eserleri ve sanatçı profillerini görüntülemek için JavaScript’i açın. Bilgi ve özel resim siparişi için info@dasecoffee.co adresine yazabilirsiniz.</noscript>
       <div class="product-grid" id="products"></div>
@@ -83,7 +95,19 @@
     <section class="artist-section" id="ozel-siparis" aria-labelledby="commission-heading">
       <p class="eyebrow" data-copy="commissionLabel">BİRLİKTE BİR FİKİRDEN BAŞLAYALIM</p>
       <div><h2 id="commission-heading" data-copy="commissionTitle">senin için,<br>sana özel.</h2><p data-copy="commissionIntro">Beyza, İrem ve Ayşegül sipariş üzerine resim yapabilir. Aklındaki konuyu, renkleri ve düşündüğün ölçüyü paylaş; sanatçı, süre ve fiyatı birlikte netleştirelim.</p>
-      <div id="commission-links" class="commission-links"></div><p class="commission-note" data-copy="commissionNote">Talebin DASE’nin WhatsApp hattına iletilir. Uygunluk, teslim süresi ve ödeme ayrıntıları görüşme sonrasında belirlenir.</p></div>
+      <div id="commission-links" class="commission-links"></div>
+      <form id="commission-form" class="commission-form">
+        <label><span data-copy="commissionArtist">Sanatçı</span><select id="commission-artist" name="artist"></select></label>
+        <label><span data-copy="commissionSize">İstenen ölçü (isteğe bağlı)</span><input name="size" maxlength="120"></label>
+        <label><span data-copy="commissionColors">Renk tercihleri (isteğe bağlı)</span><input name="colors" maxlength="240"></label>
+        <label><span data-copy="commissionConcept">Konsept veya konu (isteğe bağlı)</span><input name="concept" maxlength="400"></label>
+        <label><span data-copy="commissionBudget">Tahmini bütçe (isteğe bağlı)</span><input name="budget" maxlength="120"></label>
+        <label class="full-width"><span data-copy="commissionNotes">Ek açıklamalar (isteğe bağlı)</span><textarea name="notes" rows="3" maxlength="1200"></textarea></label>
+        <button class="action" type="submit" data-copy="sendCommission">Talebi WhatsApp’ta hazırla</button>
+        <a id="commission-request" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="openCommission">WhatsApp’ta devam et</a>
+        <p id="commission-feedback" class="commission-note full-width" role="status"></p>
+      </form>
+      <p class="commission-note" data-copy="commissionNote">Talebin DASE’nin WhatsApp hattına iletilir. Uygunluk, teslim süresi ve ödeme ayrıntıları görüşme sonrasında belirlenir.</p></div>
     </section>
   </main>
 
@@ -99,21 +123,29 @@
       <form method="dialog"><button class="close" data-aria="close" aria-label="Kapat">×</button></form>
     </div>
     <div id="product-image"></div>
+    <button id="product-zoom" class="action" type="button" data-copy="zoom">Fotoğrafı büyüt</button>
     <div id="product-gallery" class="gallery-controls" aria-label="Görsel galerisi"></div>
     <p class="visual-note" id="product-visual-note"></p>
     <h2 id="product-title"></h2>
     <p id="product-description"></p>
     <p id="product-size"></p>
+    <p id="product-name-note" class="visual-note" hidden></p>
+    <dl id="product-facts" class="product-facts" hidden></dl>
+    <section id="product-story-section" hidden><h3 data-copy="storyTitle">Eserin hikâyesi</h3><p id="product-story"></p></section>
     <p id="product-price"></p>
+    <p id="product-approved-price" hidden></p>
     <p class="product-artist"><a href="#sanatci" id="product-artist">Sanatçı profili</a></p>
     <div class="product-actions">
     <button id="product-add" class="action primary" type="button" data-copy="add">Sepete ekle</button>
     <a id="product-payment" class="action primary" target="_blank" rel="noopener noreferrer" hidden data-copy="pay">Ödeme linkiyle satın al</a>
     <a id="product-whatsapp" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="askProduct">WhatsApp’tan bilgi al</a>
     <a id="product-instagram" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="moreOnInstagram">Instagram’da diğer çalışmalar</a>
+    <a id="product-commission" class="action" href="#ozel-siparis" hidden data-copy="commissionNav">Özel Eser Siparişi</a>
     <a class="action" href="../index.html#visit" data-copy="visitDase">DASE’de yakından gör</a>
     </div>
     <p class="order-note" id="product-payment-note"></p>
+    <section id="product-delivery" hidden><h3 data-copy="deliveryTitle">Teslim ve eser bilgileri</h3><ul id="product-delivery-options"></ul></section>
+    <div class="share-work"><button id="product-share" class="action" type="button" data-copy="share">Eser bağlantısını paylaş</button><label><span class="sr-only" data-copy="workUrl">Eser bağlantısı</span><input id="product-url" readonly type="url"></label><p id="share-feedback" role="status"></p></div>
     <section class="related-section" aria-labelledby="related-title">
       <h3 id="related-title" data-copy="related">Diğer eserlere göz at</h3>
       <div id="related-products" class="related-products"></div>
@@ -121,6 +153,12 @@
     <button id="browse-collection" class="action" type="button" data-copy="allProducts">Tüm koleksiyonu gör</button>
   </dialog>
 
+  <dialog id="zoom-dialog" aria-labelledby="zoom-title">
+    <div class="dialog-top"><h2 id="zoom-title" data-copy="zoom">Fotoğrafı büyüt</h2><form method="dialog"><button class="close" data-aria="close" aria-label="Kapat">×</button></form></div>
+    <label class="zoom-control"><span data-copy="zoomLevel">Yakınlaştırma</span><input id="zoom-level" type="range" min="100" max="300" step="25" value="100"><output id="zoom-value" for="zoom-level">100%</output></label>
+    <div id="zoom-viewport" tabindex="0"><img id="zoom-image" alt="" hidden></div>
+    <p id="zoom-error" role="status" hidden data-copy="photoUnavailable">Görsel yüklenemedi. Fotoğraf için bize yazabilirsin.</p>
+  </dialog>
   <dialog id="basket-dialog" aria-labelledby="basket-title">
     <div class="dialog-top">
       <h2 id="basket-title" data-copy="basket">Sepet</h2>

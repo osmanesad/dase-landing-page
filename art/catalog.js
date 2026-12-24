@@ -1,4 +1,4 @@
-// Catalog prices are in kurus. display-only works are not for sale.
+// Public catalog snapshot. Prices are in kurus; unknown facts stay null.
 window.DASE_ART = {
   "ordersEnabled": false,
   "whatsapp": "905445072918",
@@ -16,7 +16,8 @@ window.DASE_ART = {
       "bio": {
         "tr": "Beyza’nın balık temalı suluboyaları DASE’de. Dükkânda yakından inceleyebilir, fiyatlarını öğrenip satın alabilirsin. Daha fazla çalışması Instagram’da; özel bir çalışma için bize veya Beyza’ya yazabilirsin.",
         "en": "Beyza’s fish-themed watercolours are at DASE. See them in person, ask for prices and purchase in store. Find more on Instagram, or contact us or Beyza about a commission."
-      }
+      },
+      "commissionAvailable": true
     },
     {
       "id": "irem",
@@ -31,7 +32,8 @@ window.DASE_ART = {
       "bio": {
         "tr": "İrem’in üretimi mozaikten tuvale uzanıyor. Küçük parçalarla kurduğu dünyaların yanında tuval üzerine resimler de yapıyor. Sipariş üzerine resim taleplerini de iletebilirsin.",
         "en": "İrem works in both mosaic and painting on canvas. Alongside the worlds she builds from small pieces, she also welcomes requests for commissioned paintings."
-      }
+      },
+      "commissionAvailable": true
     },
     {
       "id": "aysegul",
@@ -44,9 +46,10 @@ window.DASE_ART = {
         "en": "Canvas · Mixed materials"
       },
       "bio": {
-        "tr": "Ayşegül’ün üç tuvali DASE’nin duvarlarında. Satılık olmayan bu eserleri yakından görmek için uğrayabilirsin. Diğer çalışmaları Instagram’da; benzer bir çalışma için bize veya Ayşegül’e ulaşabilirsin.",
-        "en": "Three of Ayşegül’s canvases hang on DASE’s walls. They are not for sale; visit to see them in person. Find more on Instagram, or contact us or Ayşegül about a similar commission."
-      }
+        "tr": "Ayşegül’ün üç tuvali DASE’nin duvarlarında. Orijinal eserlerin satış bilgileri hazırlanıyor; yakında burada. Eserleri yakından görmek için uğrayabilir, sana özel bir çalışma için bize veya Ayşegül’e ulaşabilirsin.",
+        "en": "Three of Ayşegül’s canvases hang on DASE’s walls. Sales details for the originals are being prepared; coming soon. Visit to see them in person, or contact us or Ayşegül about a commission."
+      },
+      "commissionAvailable": true
     }
   ],
   "products": [
@@ -85,7 +88,36 @@ window.DASE_ART = {
           "#f4e7de",
           "#f5e9df"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M02",
@@ -122,7 +154,36 @@ window.DASE_ART = {
           "#eee1d8",
           "#ede1d8"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M03",
@@ -162,7 +223,36 @@ window.DASE_ART = {
           "#f3e9df",
           "#f4eadf"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M05",
@@ -199,7 +289,36 @@ window.DASE_ART = {
           "#f2e7de",
           "#f3e9dd"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M06",
@@ -236,7 +355,36 @@ window.DASE_ART = {
           "#f2e5da",
           "#f3e7db"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M07",
@@ -273,7 +421,36 @@ window.DASE_ART = {
           "#f2e5dc",
           "#f0e3da"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M09",
@@ -310,7 +487,36 @@ window.DASE_ART = {
           "#efe2d9",
           "#f0e3d9"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "M10",
@@ -347,7 +553,36 @@ window.DASE_ART = {
           "#f0e6dd",
           "#efe5dd"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "B01",
@@ -386,7 +621,36 @@ window.DASE_ART = {
           "#e4ddd5",
           "#dfdace"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "B02",
@@ -425,7 +689,36 @@ window.DASE_ART = {
           "#d8cec2",
           "#d6ccc0"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "B03",
@@ -464,7 +757,36 @@ window.DASE_ART = {
           "#ded6cb",
           "#dbd2c7"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "B04",
@@ -503,20 +825,49 @@ window.DASE_ART = {
           "#ded6cb",
           "#ddd5ca"
         ]
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "A01",
       "artistId": "aysegul",
       "category": "canvas",
-      "status": "display-only",
+      "status": "coming-soon",
       "name": {
         "tr": "Lila ve sarı tonlarda tuval",
         "en": "Canvas in lilac and yellow"
       },
       "description": {
-        "tr": "Ayşegül’ün DASE Coffee’de asılı olan üç tuvalinden biri. Bu eser satılık değildir; yakından incelemek için DASE’yi ziyaret edebilirsin. Benzer çalışmalarını Instagram hesabında görebilir, sana özel bir çalışma talebi için DASE’ye WhatsApp’tan veya Ayşegül’e Instagram’dan ulaşabilirsin.",
-        "en": "One of Ayşegül’s three canvases on display at DASE Coffee. This work is not for sale; visit DASE to see it in person. Explore similar works on her Instagram and contact DASE on WhatsApp or Ayşegül on Instagram to discuss a commission."
+        "tr": "DASE’de görebileceğin bu orijinal eserin satış bilgileri hazırlanıyor.",
+        "en": "Sales details for this original work, on view at DASE, are being prepared."
       },
       "image": "photos/aysegul/aysegul-eser-01.webp",
       "images": [],
@@ -527,20 +878,49 @@ window.DASE_ART = {
       "photoEdgeColors": [
         "#e3dbe1",
         "#c9bec9"
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "A02",
       "artistId": "aysegul",
       "category": "canvas",
-      "status": "display-only",
+      "status": "coming-soon",
       "name": {
         "tr": "Pembe ve yeşil tonlarda tuval",
         "en": "Canvas in pink and green"
       },
       "description": {
-        "tr": "Ayşegül’ün DASE Coffee’de asılı olan üç tuvalinden biri. Bu eser satılık değildir; yakından incelemek için DASE’yi ziyaret edebilirsin. Benzer çalışmalarını Instagram hesabında görebilir, sana özel bir çalışma talebi için DASE’ye WhatsApp’tan veya Ayşegül’e Instagram’dan ulaşabilirsin.",
-        "en": "One of Ayşegül’s three canvases on display at DASE Coffee. This work is not for sale; visit DASE to see it in person. Explore similar works on her Instagram and contact DASE on WhatsApp or Ayşegül on Instagram to discuss a commission."
+        "tr": "DASE’de görebileceğin bu orijinal eserin satış bilgileri hazırlanıyor.",
+        "en": "Sales details for this original work, on view at DASE, are being prepared."
       },
       "image": "photos/aysegul/aysegul-eser-02.webp",
       "images": [],
@@ -551,20 +931,49 @@ window.DASE_ART = {
       "photoEdgeColors": [
         "#e8dcd9",
         "#d3b8be"
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     },
     {
       "id": "A03",
       "artistId": "aysegul",
       "category": "canvas",
-      "status": "display-only",
+      "status": "coming-soon",
       "name": {
         "tr": "Gri ve yeşil tonlarda tuval",
         "en": "Canvas in grey and green"
       },
       "description": {
-        "tr": "Ayşegül’ün DASE Coffee’de asılı olan üç tuvalinden biri. Bu eser satılık değildir; yakından incelemek için DASE’yi ziyaret edebilirsin. Benzer çalışmalarını Instagram hesabında görebilir, sana özel bir çalışma talebi için DASE’ye WhatsApp’tan veya Ayşegül’e Instagram’dan ulaşabilirsin.",
-        "en": "One of Ayşegül’s three canvases on display at DASE Coffee. This work is not for sale; visit DASE to see it in person. Explore similar works on her Instagram and contact DASE on WhatsApp or Ayşegül on Instagram to discuss a commission."
+        "tr": "DASE’de görebileceğin bu orijinal eserin satış bilgileri hazırlanıyor.",
+        "en": "Sales details for this original work, on view at DASE, are being prepared."
       },
       "image": "photos/aysegul/aysegul-eser-03.webp",
       "images": [],
@@ -575,7 +984,37 @@ window.DASE_ART = {
       "photoEdgeColors": [
         "#dce2d9",
         "#b9c5bd"
-      ]
+      ],
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": null,
+      "heightCm": null,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "",
+        "en": ""
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": false,
+      "saleApproved": false,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": null,
+        "securePackaging": null
+      }
     }
-  ]
+  ],
+  "schemaVersion": 2
 };

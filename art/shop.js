@@ -1,4 +1,7 @@
-const { ordersEnabled, whatsapp, products, artists } = window.DASE_ART;
+const { ordersEnabled, whatsapp } = window.DASE_ART;
+const data = window.DASEArtData;
+const products = data.listWorks();
+const artists = data.listArtists();
 const canContact = /^[1-9][0-9]{9,14}$/.test(whatsapp);
 const canOrder = ordersEnabled && /^[1-9][0-9]{9,14}$/.test(whatsapp);
 const copy = {
@@ -109,7 +112,10 @@ function paymentLink(product) {
 }
 
 function openProduct(product) {
+  if (!data.getWork(product?.id)) return;
   activeProduct = product;
+  const url = workUrl(product);
+  if (window.location.hash !== new URL(url).hash) window.history.pushState(null, "", url);
   renderProduct();
   if (!productDialog.open) productDialog.showModal();
   productDialog.scrollTop = 0;
@@ -143,6 +149,7 @@ const basketDialog = byId("basket-dialog");
 const basketKey = "dase-art-basket-v1";
 let activeProduct;
 let selectedArtist = "all";
+let selectedWorks = "selection";
 let language = "tr";
 let labels = copy.tr;
 
@@ -164,7 +171,7 @@ function productName(product) {
 }
 
 function artistFor(product) { return artists.find(artist => artist.id === product.artistId); }
-function localized(value) { return value[language] || value.tr || value.en; }
+function localized(value) { return typeof value === "string" ? value : value?.[language] || value?.tr || value?.en || ""; }
 function commissionLink(artist) {
   return whatsappLink(labels.commissionMessage + (artist?.name || labels.anyArtist) + "\n" + labels.commissionPrompt);
 }
@@ -175,6 +182,7 @@ function scrollToSection(node) {
 function selectArtist(id, navigate = true) {
   const restoreFilterFocus = document.activeElement?.dataset.artistFilter;
   selectedArtist = artists.some(artist => artist.id === id) ? id : "all";
+  if (navigate) selectedWorks = "selection";
   renderCatalog();
   if (navigate) {
     scrollToSection(byId("koleksiyon"));
@@ -188,6 +196,10 @@ function renderArtists() {
   const commissions = byId("commission-links");
   profiles.replaceChildren();
   commissions.replaceChildren();
+  const artistSelect = byId("commission-artist");
+  const previousArtist = artistSelect.value;
+  artistSelect.replaceChildren();
+  artistSelect.append(new Option(labels.anyArtist, ""));
   artists.forEach(artist => {
     const profile = element("article", "artist-profile");
     profile.id = "sanatci-" + artist.id;
@@ -227,7 +239,8 @@ function renderArtists() {
       instagram.setAttribute("aria-label", artist.name + " · Instagram");
       content.append(instagram);
     }
-    if (canContact) {
+    if (canContact && artist.commissionAvailable === true) {
+      artistSelect.append(new Option(artist.name, artist.id));
       const commission = element("a", "artist-commission", labels.commissionLink);
       commission.href = commissionLink(artist);
       commission.target = "_blank";
@@ -244,10 +257,11 @@ function renderArtists() {
     profile.append(visual, content);
     profiles.append(profile);
   });
+  artistSelect.value = [...artistSelect.options].some(option => option.value === previousArtist) ? previousArtist : "";
 }
 
 function purchasable(product) {
-  return canOrder && product?.status === "available" && Number.isSafeInteger(product.stock) &&
+  return canOrder && data.canRequestPurchase(product) && Number.isSafeInteger(product.stock) &&
     product.stock > 0 && Number.isSafeInteger(product.priceKurus) && product.priceKurus > 0 &&
     Boolean(product.image && (product.name.tr || product.name.en));
 }
@@ -255,7 +269,9 @@ function purchasable(product) {
 function productStatus(product) {
   if (product.status === "display-only") return labels.onDisplay;
   if (product.status === "sold" || (product.status === "available" && product.stock === 0)) return labels.sold;
-  if (purchasable(product)) return formatMoney(product.priceKurus);
+  if (product.status === "reserved") return labels.reserved;
+  if (data.canRequestPurchase(product)) return labels.available + " · " + formatMoney(product.priceKurus);
+  if (product.status === "coming-soon" || product.status === "available") return labels.comingSoon;
   return product.image ? labels.coming : labels.photoSoon;
 }
 
@@ -283,7 +299,10 @@ function media(product, lazy = false) {
   if (lazy) photo.loading = "lazy";
   photo.addEventListener("error", () => {
     photo.replaceWith(placeholder);
-    if (wrapper.closest("#product-image")) byId("product-visual-note").textContent = labels.photoUnavailable;
+    if (wrapper.closest("#product-image")) {
+      byId("product-visual-note").textContent = labels.photoUnavailable;
+      byId("product-zoom").disabled = true;
+    }
   }, { once: true });
   photo.src = product.image;
   wrapper.append(photo);
@@ -324,14 +343,20 @@ function renderPrice(node, product) {
 function renderCatalog() {
   const grid = byId("products");
   const artist = artists.find(item => item.id === selectedArtist);
-  const visible = artist ? products.filter(product => product.artistId === artist.id) : mixedCatalog().slice(0, 6);
-  byId("collection-title").textContent = artist ? artist.name + labels.worksSuffix : labels.collection;
-  byId("collection-context").textContent = artist ? localized(artist.medium) : labels.collectionOverview;
+  let visible = artist ? products.filter(product => product.artistId === artist.id) : mixedCatalog();
+  if (selectedWorks === "available") visible = visible.filter(data.isAvailable);
+  else if (selectedWorks === "selection" && !artist) visible = visible.slice(0, 6);
+  byId("collection-title").textContent = artist ? artist.name + labels.worksSuffix : selectedWorks === "available" ? labels.availableWorks : selectedWorks === "all" ? labels.allWorks : labels.collection;
+  byId("collection-context").textContent = selectedWorks === "available" ? labels.availableContext : artist ? localized(artist.medium) : selectedWorks === "all" ? labels.allContext : labels.collectionOverview;
+  for (const button of document.querySelectorAll("[data-selection]")) button.setAttribute("aria-pressed", String(button.dataset.selection === selectedWorks));
+  byId("all-works-link").removeAttribute("aria-current");
+  byId("available-works-link").removeAttribute("aria-current");
+  if (selectedWorks !== "selection") byId(selectedWorks === "all" ? "all-works-link" : "available-works-link").setAttribute("aria-current", "true");
   byId("collection-note").textContent = visible.length && visible.every(product => product.status === "draft") ? labels.coming : "";
   byId("collection-empty").hidden = visible.length > 0;
   grid.hidden = visible.length === 0;
   const inquiry = byId("collection-commission");
-  inquiry.hidden = !canContact;
+  inquiry.hidden = !canContact || artist?.commissionAvailable === false;
   if (canContact) inquiry.href = commissionLink(artist);
   const filters = byId("artist-filters");
   filters.setAttribute("aria-label", labels.filterLabel);
@@ -382,6 +407,9 @@ function renderProduct() {
     const photoEdgeColors = image === product.image ? product.photoEdgeColors : undefined;
     const photoEdgeTones = image === product.image ? product.photoEdgeTones : undefined;
     byId("product-image").replaceChildren(media({ ...product, image, photoEdgeColors, photoEdgeTones }));
+    byId("product-zoom").hidden = !image;
+    byId("product-zoom").disabled = !image;
+    byId("product-zoom").dataset.src = image;
     [...gallery.children].forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
   };
   photos.forEach((src, index) => {
@@ -418,6 +446,7 @@ function renderProduct() {
   contact.removeAttribute("href");
   contact.textContent = displayOnly ? labels.commissionSimilar : inStore ? labels.askAvailability : labels.askProduct;
   if (canContact) contact.href = whatsappLink((displayOnly ? labels.similarInquiry : priceOnVisit ? labels.watercolorInquiry : inStore ? labels.storeInquiry : labels.askMessage) + "\n" + product.id + " · " + productName(product) + "\n" + labels.artistPrefix + (artist?.name || "DASE"));
+  renderWorkDetails(product, artist);
   const instagram = byId("product-instagram");
   instagram.hidden = !artist?.instagram;
   instagram.removeAttribute("href");
@@ -524,6 +553,7 @@ function renderBasket() {
 function setLanguage(next) {
   language = next === "en" ? "en" : "tr";
   labels = copy[language];
+  invalidateCommission();
   document.documentElement.lang = language;
   document.querySelector('meta[name="description"]').content = labels.description;
   for (const node of document.querySelectorAll("[data-copy]")) {
@@ -548,6 +578,7 @@ function setLanguage(next) {
   document.title = (language === "tr" ? "Sanat" : "Art") + " — DASE Coffee";
   byId("product-gallery").setAttribute("aria-label", language === "tr" ? "Görsel galerisi" : "Image gallery");
   if (activeProduct) renderProduct();
+  if (activeProduct && byId("zoom-dialog").open) byId("zoom-image").alt = productName(activeProduct);
 }
 
 byId("product-add").addEventListener("click", () => {
@@ -573,6 +604,201 @@ byId("browse-collection").addEventListener("click", () => {
 for (const button of document.querySelectorAll("[data-lang]")) {
   button.addEventListener("click", () => setLanguage(button.dataset.lang));
 }
+Object.assign(copy.tr, {
+  allWorks: "Tüm Eserler", availableWorks: "Satıştaki Eserler", artistsNav: "Sanatçılar", commissionNav: "Özel Eser Siparişi",
+  artSections: "Sanat bölümleri", workSelection: "Eser seçkisi", selection: "Seçki",
+  allContext: "Tüm sanatçıların yayınlanan eserleri. Satılan eserler de portföyde kalır.",
+  availableContext: "Satışa açık ve dükkândan alınabilen eserler. Güncel uygunluğu DASE ile teyit et.",
+  comingSoon: "Yakında", available: "Satışta", reserved: "Rezerve", sold: "Satıldı",
+  comingSoonNote: "Bu eserin satış bilgileri hazırlanıyor. Henüz satın alma talebi alınmıyor; DASE’de görebilir veya ayrıntılar için bize yazabilirsin.",
+  reservedNote: "Bu eser rezerve. Şu anda satın alma talebi alınmıyor.", soldNote: "Bu eser satıldı; sanatçının portföyünde yer almaya devam ediyor.",
+  purchaseRequest: "Satın alma talebi gönder", purchaseMessage: "Merhaba DASE, bu orijinal eser için satın alma talebi göndermek istiyorum:",
+  requestNote: "Talebin WhatsApp’ta görüşülür. Eserin uygunluğu, ödeme ve teslim ayrıntıları DASE ile teyit edilir; bu işlem rezervasyon veya ödeme oluşturmaz.",
+  approvedPrice: "Onaylanmış satış fiyatı", descriptiveName: "Görseli betimleyen başlık · Sanatçı tarafından onaylanmış eser adı değildir.",
+  year: "Yapım yılı", dimensions: "Ölçüler", technique: "Teknik", materials: "Malzeme", frameStatus: "Çerçeve", signatureStatus: "İmza", authenticityCertificate: "Özgünlük belgesi",
+  framed: "Çerçeveli", unframed: "Çerçevesiz", signed: "İmzalı", unsigned: "İmzasız", certificateYes: "Mevcut", certificateNo: "Yok", storyTitle: "Eserin hikâyesi",
+  deliveryTitle: "Teslim ve eser bilgileri", pickup: "DASE’den teslim", istanbulDelivery: "İstanbul içi teslimat", turkeyShipping: "Türkiye geneli kargo", securePackaging: "Güvenli paketleme",
+  deliveryNote: "Uygunluk ve teslim ayrıntıları görüşme sırasında teyit edilir.",
+  share: "Eser bağlantısını paylaş", workUrl: "Eser bağlantısı", shared: "Eser bağlantısı kopyalandı.", shareFallback: "Bağlantıyı alttaki alandan kopyalayabilirsin.",
+  zoom: "Fotoğrafı büyüt", zoomLevel: "Yakınlaştırma",
+  commissionArtist: "Sanatçı", commissionSize: "İstenen ölçü (isteğe bağlı)", commissionColors: "Renk tercihleri (isteğe bağlı)",
+  commissionConcept: "Konsept veya konu (isteğe bağlı)", commissionBudget: "Tahmini bütçe (isteğe bağlı)", commissionNotes: "Ek açıklamalar (isteğe bağlı)",
+  sendCommission: "Talebi WhatsApp’ta hazırla", openCommission: "WhatsApp’ta devam et", commissionReady: "Talebin hazır. WhatsApp’ta devam ederek inceleyip gönderebilirsin. Kesin fiyat ve teslim süresi görüşmede belirlenir.",
+  contactUnavailable: "İletişim şu anda kullanılamıyor. info@dasecoffee.co adresine yazabilirsin.",
+  preparationCopy: "Beyza’nın suluboyalarını, İrem’in mozaiklerini ve Ayşegül’ün tuval çalışmalarını DASE Coffee’de yakından keşfet. Beyza’nın eserlerini dükkânda görüp fiyat alabilir ve satın alabilirsin; İrem’in mozaikleri dükkânda 300 TL. Ayşegül’ün üç orijinal tuvali satışa hazırlanıyor: yakında. Sanatçılarla tanış, eserleri keşfet veya sana özel bir çalışma için fikrini paylaş."
+});
+Object.assign(copy.en, {
+  allWorks: "All Artworks", availableWorks: "Available Works", artistsNav: "Artists", commissionNav: "Commission a Work",
+  artSections: "Art sections", workSelection: "Artwork selection", selection: "Selection",
+  allContext: "Published works from all artists. Sold works remain in their portfolios.",
+  availableContext: "Works available to request or purchase in store. Confirm current availability with DASE.",
+  comingSoon: "Coming Soon", available: "Available", reserved: "Reserved", sold: "Sold",
+  comingSoonNote: "Sales details for this work are being prepared. Purchase requests are not open yet; see it at DASE or contact us for information.",
+  reservedNote: "This work is reserved. Purchase requests are not available at this time.", soldNote: "This work has been sold and remains in the artist’s portfolio.",
+  purchaseRequest: "Request to purchase", purchaseMessage: "Hello DASE, I would like to request the purchase of this original artwork:",
+  requestNote: "Discuss your request on WhatsApp. Confirm availability, payment and delivery with DASE; this action does not create a reservation or payment.",
+  approvedPrice: "Approved sale price", descriptiveName: "Descriptive heading · Not an artist-confirmed artwork title.",
+  year: "Year", dimensions: "Dimensions", technique: "Technique", materials: "Materials", frameStatus: "Frame", signatureStatus: "Signature", authenticityCertificate: "Certificate of authenticity",
+  framed: "Framed", unframed: "Unframed", signed: "Signed", unsigned: "Unsigned", certificateYes: "Included", certificateNo: "Not included", storyTitle: "The story behind the work",
+  deliveryTitle: "Delivery and artwork details", pickup: "Collection from DASE", istanbulDelivery: "Delivery within Istanbul", turkeyShipping: "Shipping across Türkiye", securePackaging: "Secure packaging",
+  deliveryNote: "Availability and delivery details are confirmed during your inquiry.",
+  share: "Share artwork link", workUrl: "Artwork link", shared: "Artwork link copied.", shareFallback: "You can copy the link from the field below.",
+  zoom: "Enlarge photograph", zoomLevel: "Zoom",
+  commissionArtist: "Artist", commissionSize: "Preferred size (optional)", commissionColors: "Colour preferences (optional)",
+  commissionConcept: "Concept or subject (optional)", commissionBudget: "Estimated budget (optional)", commissionNotes: "Additional notes (optional)",
+  sendCommission: "Prepare request for WhatsApp", openCommission: "Continue on WhatsApp", commissionReady: "Your request is ready. Continue on WhatsApp to review and send it. Final price and timing are agreed in conversation.",
+  contactUnavailable: "Contact is currently unavailable. Email info@dasecoffee.co.",
+  preparationCopy: "Discover Beyza’s watercolours, İrem’s mosaics and Ayşegül’s canvases at DASE Coffee. View Beyza’s works, ask for prices and purchase in store; İrem’s mosaics are 300 TL in store. Ayşegül’s three original canvases are being prepared for sale: coming soon. Meet the artists, explore their works or share an idea for a commission."
+});
+
+function workUrl(work) {
+  const url = new URL("./", window.location.href);
+  url.hash = "work=" + encodeURIComponent(work.id);
+  return url.href;
+}
+function renderWorkDetails(work, artist) {
+  const nameNote = byId("product-name-note");
+  nameNote.textContent = labels.descriptiveName;
+  nameNote.hidden = work.nameConfirmed === true;
+  const facts = byId("product-facts");
+  facts.replaceChildren();
+  const addFact = (name, value) => { if (value) facts.append(element("dt", "", name), element("dd", "", value)); };
+  if (Number.isInteger(work.year) && work.year > 0) addFact(labels.year, work.year);
+  if (Number.isFinite(work.widthCm) && work.widthCm > 0 && Number.isFinite(work.heightCm) && work.heightCm > 0) addFact(labels.dimensions, work.widthCm + " × " + work.heightCm + " cm");
+  addFact(labels.technique, localized(work.technique));
+  addFact(labels.materials, localized(work.materials));
+  addFact(labels.frameStatus, work.frameStatus === "framed" ? labels.framed : work.frameStatus === "unframed" ? labels.unframed : "");
+  addFact(labels.signatureStatus, work.signatureStatus === "signed" ? labels.signed : work.signatureStatus === "unsigned" ? labels.unsigned : "");
+  if (typeof work.authenticityCertificate === "boolean") addFact(labels.authenticityCertificate, work.authenticityCertificate ? labels.certificateYes : labels.certificateNo);
+  facts.hidden = !facts.children.length;
+  byId("product-story").textContent = localized(work.story);
+  byId("product-story-section").hidden = !byId("product-story").textContent;
+  const approvedPrice = byId("product-approved-price");
+  approvedPrice.hidden = !data.canRequestPurchase(work);
+  approvedPrice.textContent = data.canRequestPurchase(work) ? labels.approvedPrice + " · " + formatMoney(work.priceKurus) : "";
+  if (data.canRequestPurchase(work)) byId("product-price").textContent = labels.available;
+  const contact = byId("product-whatsapp");
+  const note = byId("product-payment-note");
+  const requestReady = data.canRequestPurchase(work);
+  if (work.status !== "in-store") {
+    // A price alone never enables a purchase request.
+    contact.textContent = labels.askProduct;
+    contact.hidden = !canContact;
+    contact.removeAttribute("href");
+    let message = [labels.askMessage, work.id + " · " + productName(work), labels.artistPrefix + (artist?.name || "DASE"), workUrl(work)].join("\n");
+    if (requestReady) {
+      contact.textContent = labels.purchaseRequest;
+      message = [labels.purchaseMessage, productName(work), labels.artistPrefix + (artist?.name || "DASE"), work.id, labels.approvedPrice + " · " + formatMoney(work.priceKurus), workUrl(work)].join("\n");
+      if (!purchasable(work)) note.textContent = labels.requestNote;
+    } else if (work.status === "reserved" || work.status === "sold" || (work.stock === 0 && work.status === "available")) {
+      contact.hidden = true;
+      note.textContent = work.status === "reserved" ? labels.reservedNote : labels.soldNote;
+    } else if (work.status === "display-only") {
+      contact.textContent = labels.commissionSimilar;
+      message = [labels.similarInquiry, work.id + " · " + productName(work), labels.artistPrefix + (artist?.name || "DASE"), workUrl(work)].join("\n");
+    } else note.textContent = labels.comingSoonNote;
+    if (!contact.hidden) contact.href = whatsappLink(message);
+  }
+  const commission = byId("product-commission");
+  commission.hidden = !canContact || work.commissionAvailable !== true || artist?.commissionAvailable !== true;
+  if (work.status === "display-only" && commission.hidden) { contact.hidden = true; contact.removeAttribute("href"); }
+  const delivery = byId("product-delivery-options");
+  delivery.replaceChildren();
+  for (const key of ["pickup", "istanbulDelivery", "turkeyShipping", "securePackaging"]) {
+    if (work.fulfillment?.[key] === true) delivery.append(element("li", "", labels[key]));
+  }
+  byId("product-delivery").hidden = !delivery.children.length;
+  if (delivery.children.length) delivery.append(element("li", "", labels.deliveryNote));
+  byId("product-url").value = workUrl(work);
+  byId("share-feedback").textContent = "";
+}
+
+function chooseWorks(selection, navigate = false) {
+  selectedWorks = selection;
+  renderCatalog();
+  if (navigate) { scrollToSection(byId("koleksiyon")); byId("collection-title").focus({ preventScroll: true }); }
+}
+for (const button of document.querySelectorAll("[data-selection]")) button.addEventListener("click", () => chooseWorks(button.dataset.selection));
+for (const [id, selection] of [["all-works-link", "all"], ["available-works-link", "available"]]) {
+  byId(id).addEventListener("click", event => { event.preventDefault(); selectedArtist = "all"; chooseWorks(selection, true); });
+}
+byId("product-share").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(workUrl(activeProduct));
+    byId("share-feedback").textContent = labels.shared;
+  } catch {
+    byId("product-url").focus(); byId("product-url").select();
+    byId("share-feedback").textContent = labels.shareFallback;
+  }
+});
+byId("product-commission").addEventListener("click", event => {
+  event.preventDefault();
+  const artist = artistFor(activeProduct);
+  productDialog.close();
+  byId("commission-artist").value = artist?.id || "";
+  invalidateCommission();
+  scrollToSection(byId("ozel-siparis"));
+  byId("commission-artist").focus({ preventScroll: true });
+});
+function invalidateCommission() {
+  byId("commission-request").hidden = true;
+  byId("commission-request").removeAttribute("href");
+  byId("commission-feedback").textContent = "";
+}
+byId("commission-form").addEventListener("input", invalidateCommission);
+byId("commission-form").addEventListener("change", invalidateCommission);
+byId("commission-form").addEventListener("submit", event => {
+  event.preventDefault();
+  if (!canContact) { byId("commission-feedback").textContent = labels.contactUnavailable; return; }
+  const form = event.currentTarget;
+  const artist = artists.find(item => item.id === form.elements.artist.value && item.commissionAvailable === true);
+  const message = [labels.commissionMessage + (artist?.name || labels.anyArtist)];
+  for (const [name, label] of [["size", "commissionSize"], ["colors", "commissionColors"], ["concept", "commissionConcept"], ["budget", "commissionBudget"], ["notes", "commissionNotes"]]) {
+    const input = form.elements[name];
+    const value = input.value.trim().slice(0, input.maxLength);
+    if (value) message.push(labels[label] + ": " + value);
+  }
+  message.push(labels.commissionNote);
+  byId("commission-request").href = whatsappLink(message.join("\n"));
+  byId("commission-request").hidden = false;
+  byId("commission-feedback").textContent = labels.commissionReady;
+});
+const zoomDialog = byId("zoom-dialog");
+byId("product-zoom").addEventListener("click", () => {
+  if (byId("product-zoom").disabled) return;
+  const image = byId("zoom-image");
+  image.alt = productName(activeProduct);
+  image.hidden = false;
+  byId("zoom-error").hidden = true;
+  image.src = byId("product-zoom").dataset.src;
+  byId("zoom-level").value = "100";
+  image.style.width = "100%";
+  byId("zoom-value").textContent = "100%";
+  zoomDialog.showModal();
+  byId("zoom-viewport").scrollTo?.(0, 0);
+});
+byId("zoom-level").addEventListener("input", event => {
+  byId("zoom-image").style.width = event.target.value + "%";
+  byId("zoom-value").textContent = event.target.value + "%";
+});
+byId("zoom-image").addEventListener("error", () => { byId("zoom-image").hidden = true; byId("zoom-error").hidden = false; });
+productDialog.addEventListener("close", () => {
+  if (zoomDialog.open) zoomDialog.close();
+  if (window.location.hash.startsWith("#work=")) {
+    const url = new URL(window.location.href); url.hash = "";
+    window.history.replaceState(null, "", url);
+  }
+});
+function openWorkFromUrl() {
+  let id;
+  try { id = decodeURIComponent(window.location.hash.replace(/^#work=/, "")); } catch { return; }
+  const work = window.location.hash.startsWith("#work=") && data.getWork(id);
+  if (work) openProduct(work);
+  else if (productDialog.open) productDialog.close();
+}
+window.addEventListener("hashchange", openWorkFromUrl);
+window.addEventListener("popstate", openWorkFromUrl);
+
 let savedLanguage;
 try {
   savedLanguage = localStorage.getItem("dase-language");
@@ -581,3 +807,4 @@ try {
 }
 restoreBasket();
 setLanguage(savedLanguage);
+openWorkFromUrl();
