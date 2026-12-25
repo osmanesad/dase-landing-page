@@ -8,7 +8,7 @@
   const words = {
     tr: {
       navWorkshops:'WORKSHOP',calendarNav:'Workshop takvimi',partnerNav:'Bizimle workshop yap',soon:'YAKINDA',
-      handmadeTitle:'El emeğiyle gelen bir sürpriz.',handmadeCopy:'Handmade ürünler geliştiren yeni bir sanatçı DASE’ye katılıyor. İsmini ve seçkisini yakında paylaşacağız.',
+      handmadeTitle:'El emeğiyle yeni bir hikâye.',handmadeCopy:'Yeni sanatçımız ve handmade seçkisiyle yakında tanışacağız.',
       workshopsEyebrow:'DASE’DE BİRLİKTE ÜRETELİM',workshopsTitle:'atölyede buluşalım.',workshopsIntro:'Beyza ve İrem’in workshop programı yakında. Sana uyan günü şimdiden paylaşabilirsin.',
       programmeSoon:'Workshop programı yakında',thisMonth:'Bu ay',confirmedLegend:'Duyurulan workshop',requestLegend:'Tercih edilen gün',
       calendarNote:'Takvimde gün seçmek rezervasyon değildir. Gün ve saat DASE ile görüşülerek netleşir.',
@@ -29,7 +29,7 @@
     },
     en: {
       navWorkshops:'WORKSHOPS',calendarNav:'Workshop calendar',partnerNav:'Host a workshop with us',soon:'COMING SOON',
-      handmadeTitle:'A handmade surprise is on its way.',handmadeCopy:'A new artist making handmade products is joining DASE. We will introduce the maker and collection soon.',
+      handmadeTitle:'A new story, made by hand.',handmadeCopy:'Meet our new artist and handmade collection soon.',
       workshopsEyebrow:'LET’S MAKE SOMETHING AT DASE',workshopsTitle:'meet at the workshop.',workshopsIntro:'Beyza and İrem’s workshop programme is coming soon. Share a day that would suit you.',
       programmeSoon:'Workshop programme coming soon',thisMonth:'This month',confirmedLegend:'Announced workshop',requestLegend:'Preferred day',
       calendarNote:'Choosing a date does not reserve it. DASE confirms the date and time with you.',

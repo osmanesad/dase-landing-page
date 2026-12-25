@@ -1,5 +1,11 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Dengeli DASE sanat görünümü
+
+- Sanat sekmeleri ortak krem, kâğıt, koyu yeşil ve turuncu paletine bağlandı; form zeminleri, çizgiler, yardımcı metinler ve içerik genişliği eşitlendi.
+- Sanatçı kartları aynı hizada tutuldu; profillerin arkasındaki dekor azaltıldı. Yeni sanatçı duyurusu kısa, ince çizgiyle ayrılan, kartlarla hizalı bir satıra dönüştürüldü.
+- Türkçe/İngilizce, 320–1440 piksel aralığında 12 tarayıcı senaryosu ve 30 uygulama testi geçti.
+
 ## 26 Aralık 2026 — Sanatçı kartlarında büyük eserler
 
 - Dar, 190 piksel yüksekliğindeki eser şeritleri yerine kart genişliğine göre boyutlanan büyük görseller kullanıldı. Fotoğraflardaki çevre zemini azaltılırken eserlerin bütünü korundu.

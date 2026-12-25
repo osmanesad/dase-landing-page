@@ -30,6 +30,12 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     const preview=await page.locator('.artist-featured').first().boundingBox();
     assert(preview.height>200 && preview.width/preview.height<1.3,'Artist artwork must fill the card instead of a narrow strip');
     assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));
+    const proportions=await page.evaluate(()=>{
+      const grid=document.querySelector('.artist-profiles').getBoundingClientRect();
+      const notice=document.querySelector('.handmade-teaser').getBoundingClientRect();
+      return {aligned:Math.abs(grid.left-notice.left)<2&&Math.abs(grid.right-notice.right)<2,noticeHeight:notice.height};
+    });
+    assert(proportions.aligned && proportions.noticeHeight<170,'New artist announcement must stay aligned and secondary');
     if([390,1440].includes(width))await page.screenshot({path:path.join(out,`artists-${width}-${lang}.png`),fullPage:true});
     assert(!(await page.locator('body').textContent()).includes('Ayşegül'));
     await page.locator('#sanatci-beyza .artist-workshop').click();
@@ -87,6 +93,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
       await page.locator('#workshop-basvuru').screenshot({path:path.join(out,`proposal-${width}-${lang}.png`)});
     }
     checks.push({width,lang,calendar:true,dateRequest:true,emailDraft:true,keyboard:true,overflow:false});
+    await page.locator('.art-navigation a[href="#ozel-siparis"]').click();
+    assert(await page.locator('#commission-form').isVisible());
+    assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));
+    if([390,1440].includes(width))await page.screenshot({path:path.join(out,`commission-${width}-${lang}.png`),fullPage:true});
   }
   await page.goto('https://dase.test/art/#work=A01');assert(await page.locator('#product-dialog').evaluate(element=>!element.open));
   await page.locator('.art-navigation a[href="#workshops"]').click();
