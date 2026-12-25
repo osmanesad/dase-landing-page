@@ -22,6 +22,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     await page.locator(`[data-lang="${lang}"]`).click();
     assert.equal(await page.locator('.artist-profile').count(),2);
     assert.equal(await page.locator('.product-card').count(),4);
+    assert.equal(await page.locator('[role=tabpanel]:visible').count(),1);
+    assert(await page.locator('#koleksiyon').isVisible());
+    assert(await page.locator('#sanatci').isHidden());
+    if([390,1440].includes(width))await page.screenshot({path:path.join(out,`tabs-${width}-${lang}.png`),fullPage:true});
+    await page.locator('.art-navigation a[href="#sanatci"]').click();
     assert(!(await page.locator('body').textContent()).includes('Ayşegül'));
     await page.locator('#sanatci-beyza .artist-workshop').click();
     assert.equal(await page.locator('#workshop-interest-artist').inputValue(),'beyza');
@@ -51,6 +56,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert((await page.locator('#interest-review [data-draft-text]').inputValue()).includes('Beyza'));
     await interest.locator('[name=notes]').fill('Changed preference');assert(await page.locator('#interest-review').isHidden());
     const form=page.locator('#workshop-partner-form');
+    await page.locator('.art-navigation a[href="#workshop-basvuru"]').click();
     const title='Test – Çömlek ve üretim, İstanbul';
     await form.locator('[name=name]').fill('Test Host');await form.locator('[name=email]').fill('host@example.test');
     await form.locator('[name=social]').fill('@testartist');await form.locator('[name=title]').fill(title);
@@ -71,12 +77,15 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert(!overflow,`horizontal overflow at ${width} ${lang}`);
     assert(await page.evaluate(()=>Object.keys(localStorage).every(key=>!JSON.stringify(localStorage.getItem(key)).includes('host@example.test'))));
     if([390,1440].includes(width)) {
+      await page.locator('.art-navigation a[href="#workshops"]').click();
       await page.locator('#workshops').screenshot({path:path.join(out,`calendar-${width}-${lang}.png`)});
+      await page.locator('.art-navigation a[href="#workshop-basvuru"]').click();
       await page.locator('#workshop-basvuru').screenshot({path:path.join(out,`proposal-${width}-${lang}.png`)});
     }
     checks.push({width,lang,calendar:true,dateRequest:true,emailDraft:true,keyboard:true,overflow:false});
   }
   await page.goto('https://dase.test/art/#work=A01');assert(await page.locator('#product-dialog').evaluate(element=>!element.open));
+  await page.locator('.art-navigation a[href="#workshops"]').click();
   await page.evaluate(()=>{
     const date=document.querySelector('.calendar-day:not(:disabled)').dataset.date;
     window.DASE_WORKSHOPS.events=[{id:'approved-test',artistId:'irem',date,time:'14:00',status:'confirmed',title:{tr:'Test workshop',en:'Test workshop'}}];

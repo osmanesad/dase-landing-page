@@ -6,13 +6,14 @@
   <meta name="description" content="DASE’de Beyza ve İrem’den özgün eserler. Yeni üreticiler ve workshoplar yakında.">
   <title>Sanat — DASE Coffee</title>
   <link rel="icon" href="../assets/favicon.png?v=1" type="image/png">
-  <link rel="stylesheet" href="art.css?v=20261226-workshops">
-  <link rel="stylesheet" href="../assets/warmth.css?v=20261226-workshops">
-  <script src="catalog.js?v=20261226-workshops" defer></script>
-  <script src="data.js?v=20261226-workshops" defer></script>
-  <script src="shop.js?v=20261226-workshops" defer></script>
-  <script src="workshop-data.js?v=20261226-workshops" defer></script>
-  <script src="workshops.js?v=20261226-workshops" defer></script>
+  <link rel="stylesheet" href="art.css?v=20261226-tabs">
+  <link rel="stylesheet" href="../assets/warmth.css?v=20261226-tabs">
+  <script src="catalog.js?v=20261226-tabs" defer></script>
+  <script src="data.js?v=20261226-tabs" defer></script>
+  <script src="shop.js?v=20261226-tabs" defer></script>
+  <script src="workshop-data.js?v=20261226-tabs" defer></script>
+  <script src="workshops.js?v=20261226-tabs" defer></script>
+  <script src="sections.js?v=20261226-tabs" defer></script>
 </head>
 <body class="art-page">
   <header class="site-header">
@@ -37,42 +38,13 @@
   </header>
 
   <main>
-    <aside class="soft-opening" aria-labelledby="welcome-title">
-      <div>
-        <p class="welcome-label" id="welcome-title" data-copy="welcomeLabel">SOFT OPENING · KAPIMIZ AÇIK</p>
-        <p class="welcome-copy" data-copy="welcomeCopy">Soft opening dönemindeyiz. Bir kahveye gel, fikrini paylaş.</p>
-      </div>
-      <div class="welcome-hours">
-        <p><span data-copy="welcomeDays">Hafta içi ve cumartesi</span> <strong>09:30–21:30</strong> · <span data-copy="welcomeSunday">Pazar şimdilik kapalı.</span></p>
-        <a href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer" data-copy="hoursUpdates">Güncel saatler Instagram’da ↗</a>
-      </div>
-    </aside>
-    <aside class="preparation-notice" aria-labelledby="preparation-title">
-      <p class="eyebrow"><span class="preparation-signal" aria-hidden="true"></span><span data-copy="preparationLabel">DASE’DE SANAT</span></p>
-      <div><h2 id="preparation-title" data-copy="preparationTitle">Sanat, el emeği ve yeni buluşmalar.</h2>
-      <p data-copy="preparationCopy">Beyza’nın suluboyaları ve İrem’in mozaikleri DASE’de. İrem’in mozaikleri dükkânda 300 TL. Handmade seçkimiz ve workshop takvimimiz yakında.</p></div>
-    </aside>
-    <section class="hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span><span>DASE COFFEE / ART</span></p>
-        <h1 id="title" data-copy="headline">bir kahve.<br>biraz sanat.</h1>
-        <p class="intro" data-copy="intro">Beyza’nın suluboyaları ve İrem’in mozaikleri. DASE’de yakından keşfet.</p>
-        <div class="hero-links"><a class="action primary" href="#sanatci" data-copy="meetArtists">Sanatçıları keşfet</a>
-        <a class="action" href="#ozel-siparis" data-copy="commissionLink">Sana özel bir resim</a></div>
-      </div>
-      <figure class="hero-art">
-        <div class="studio-collage real-collage" aria-hidden="true"><img class="hero-watercolor" src="photos/beyza/b01.jpg" alt="" width="1289" height="1268"><img class="hero-mosaic" src="photos/irem/m01.jpg" alt=""></div>
-        <figcaption data-copy="illustration">Beyza · İrem — DASE’den bir seçki</figcaption>
-      </figure>
-    </section>
-
+    <header class="art-intro"><h1 id="title" data-tabcopy="heading">DASE’de sanat.</h1><p data-tabcopy="intro">Beyza’nın suluboyaları, İrem’in mozaikleri.</p></header>
     <nav class="art-navigation" aria-label="Sanat bölümleri" data-aria="artSections">
-      <a href="#koleksiyon" id="all-works-link" data-copy="allWorks">Tüm Eserler</a>
-      <a href="#koleksiyon" id="available-works-link" data-copy="availableWorks">Satıştaki Eserler</a>
+      <a href="#koleksiyon" id="all-works-link" data-tabcopy="works">Eserler</a>
       <a href="#sanatci" data-copy="artistsNav">Sanatçılar</a>
-      <a href="#ozel-siparis" data-copy="commissionNav">Özel Eser Siparişi</a>
       <a href="#workshops" data-wcopy="calendarNav">Workshop takvimi</a>
-      <a href="#workshop-basvuru" data-wcopy="partnerNav">Bizimle workshop yap</a>
+      <a href="#workshop-basvuru" data-tabcopy="host">Workshop yap</a>
+      <a href="#ozel-siparis" data-tabcopy="commission">Özel eser</a>
     </nav>
     <section class="artists-section" id="sanatci" aria-labelledby="artist-heading">
       <div class="section-heading"><div><p class="eyebrow" data-copy="artistLabel">İKİ SANATÇI, FARKLI DÜNYALAR</p><h2 id="artist-heading" data-copy="artistsTitle">üretenlerle tanış.</h2></div>
@@ -82,6 +54,7 @@
     </section>
 
     <section class="collection" id="koleksiyon" aria-labelledby="collection-title">
+      <a href="#koleksiyon" id="available-works-link" hidden data-copy="availableWorks">Satıştaki Eserler</a>
       <div class="section-heading">
         <h2 id="collection-title" tabindex="-1">eserleri keşfet.</h2>
         <p id="collection-note"></p>

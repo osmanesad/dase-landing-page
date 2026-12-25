@@ -61,7 +61,7 @@ npm ci
 npm test
 ```
 
-Windows PowerShell yürütme politikası engellerse `npm.cmd ci` ve `npm.cmd test` kullanın. Yirmi dokuz test grubu; bağlantıları, çevirileri, 12 eseri, filtreleri, galeriyi, WhatsApp mesajlarını, depolama hatalarını, sepet/stok sınırlarını ve ödeme kurallarını kontrol eder. JSDOM yerleşim çizmez; pencere ve kaydırma API’leri test ortamında taklit edilir. Gerçek tarayıcı kontrolünün kapsamı [denetim raporunda](docs/AUDIT.md) açıklanır.
+Windows PowerShell yürütme politikası engellerse `npm.cmd ci` ve `npm.cmd test` kullanın. Otuz test grubu; bağlantıları, çevirileri, 12 eseri, filtreleri, galeriyi, WhatsApp mesajlarını, depolama hatalarını, sepet/stok sınırlarını ve ödeme kurallarını kontrol eder. JSDOM yerleşim çizmez; pencere ve kaydırma API’leri test ortamında taklit edilir. Gerçek tarayıcı kontrolünün kapsamı [denetim raporunda](docs/AUDIT.md) açıklanır.
 
 ### İçerik yönetimi
 
@@ -127,7 +127,7 @@ Verify that the desktop Art menu, mobile Art link and home page art card open th
 
 Development checks require a Node.js version supported by JSDOM: 22.22.2+, 24.15.0+ in their respective release lines, or 26+. Run `npm ci`, then `npm test`. The site itself remains buildless: do not upload `node_modules`, tests or npm files to static hosting unless your host serves directly from the repository.
 
-The twenty-nine test groups execute the actual HTML and scripts in JSDOM and check local links/assets, translations, profiles, all 12 product dialogs, artist filtering, related works, gallery error recovery, commissions, basket persistence, stock limits, payment gating, directory URLs and in-store prices/inquiries in both languages. Coming-soon/exhibition canvases, reserved/sold works and unpriced watercolours remain unavailable for checkout even when orders are enabled. JSDOM does not render layouts; dialog and scroll platform methods are shimmed. The tests do not contact WhatsApp or payment services, validate a merchant account, or charge a payment. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd test` if script execution policy blocks `npm.ps1`. See `CHANGELOG.md` for the latest audit findings and remaining content requirements.
+The thirty test groups execute the actual HTML and scripts in JSDOM and check local links/assets, translations, profiles, all 12 product dialogs, artist filtering, related works, gallery error recovery, commissions, basket persistence, stock limits, payment gating, directory URLs and in-store prices/inquiries in both languages. Coming-soon/exhibition canvases, reserved/sold works and unpriced watercolours remain unavailable for checkout even when orders are enabled. JSDOM does not render layouts; dialog and scroll platform methods are shimmed. The tests do not contact WhatsApp or payment services, validate a merchant account, or charge a payment. On Windows PowerShell, use `npm.cmd ci` and `npm.cmd test` if script execution policy blocks `npm.ps1`. See `CHANGELOG.md` for the latest audit findings and remaining content requirements.
 
 The all-artists selection shows four works, two per active artist. Filters expose all eight mosaics for İrem or four watercolours for Beyza; the available view preserves existing sale states.
 

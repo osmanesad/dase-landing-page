@@ -180,6 +180,7 @@ function commissionLink(artist) {
   return whatsappLink(labels.commissionMessage + (artist?.name || labels.anyArtist) + "\n" + labels.commissionPrompt);
 }
 function scrollToSection(node) {
+  window.daseShowArtSection?.(node);
   const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
 }
@@ -627,8 +628,8 @@ byId("product-artist").addEventListener("click", (event) => {
   const artist = artistFor(activeProduct);
   const profile = artist ? byId("sanatci-" + artist.id) : byId("sanatci");
   profile.setAttribute("tabindex", "-1");
-  profile.focus({ preventScroll: true });
   scrollToSection(profile);
+  profile.focus({ preventScroll: true });
 });
 byId("browse-collection").addEventListener("click", () => {
   productDialog.close();
@@ -790,7 +791,10 @@ function chooseWorks(selection, navigate = false) {
 }
 for (const button of document.querySelectorAll("[data-selection]")) button.addEventListener("click", () => chooseWorks(button.dataset.selection));
 for (const [id, selection] of [["all-works-link", "all"], ["available-works-link", "available"]]) {
-  byId(id).addEventListener("click", event => { event.preventDefault(); selectedArtist = "all"; chooseWorks(selection, true); });
+  byId(id).addEventListener("click", event => {
+    if (event.currentTarget.getAttribute("role") === "tab") return;
+    event.preventDefault(); selectedArtist = "all"; chooseWorks(selection, true);
+  });
 }
 byId("product-share").addEventListener("click", async () => {
   try {

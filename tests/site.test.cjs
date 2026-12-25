@@ -33,6 +33,7 @@ function page(file, options = {}) {
     if(options.configureWorkshops)options.configureWorkshops(w.DASE_WORKSHOPS);
     w.TextEncoder=TextEncoder;
     w.eval(read('art/workshops.js'));
+    w.eval(read('art/sections.js'));
   } else {
     for (const script of w.document.querySelectorAll('script:not([src]):not([type="application/ld+json"])')) w.eval(script.textContent);
   }
@@ -44,6 +45,24 @@ const available = p => Object.assign(p, {
   image: 'photos/test.webp', images: ['photos/detail.webp', 'photos/test.webp'],
   priceKurus: 45000, stock: 2, priceApproved: true, saleApproved: true,
   publicationStatus: 'published', paymentUrl: 'https://checkout.example.test/item'
+});
+
+test('art tabs: one panel, keyboard navigation, URL entry and form state survive language changes', () => {
+  const {w,d,errors}=page('art/index.html',{url:'https://example.test/art/#workshop-basvuru'});
+  const visible=()=>[...d.querySelectorAll('[role=tabpanel]')].filter(panel=>!panel.hidden);
+  assert.equal(visible().length,1);assert.equal(visible()[0].id,'workshop-basvuru');
+  d.querySelector('#workshop-partner-form [name=name]').value='Draft host';
+  click(d,'.art-navigation a[href="#sanatci"]');
+  assert.equal(visible()[0].id,'sanatci');
+  const tab=d.querySelector('.art-navigation [aria-selected=true]');
+  tab.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
+  assert.equal(visible()[0].id,'workshops');
+  click(d,'[data-lang="en"]');
+  assert.equal(visible().length,1);assert.equal(visible()[0].id,'workshops');
+  assert.equal(d.querySelector('#all-works-link').textContent,'Artworks');
+  click(d,'.art-navigation a[href="#workshop-basvuru"]');
+  assert.equal(d.querySelector('#workshop-partner-form [name=name]').value,'Draft host');
+  assert.equal(errors.length,0);w.close();
 });
 
 test('workshops: empty programme, month navigation and date preferences never imply a reservation', () => {
@@ -215,10 +234,10 @@ test('home: all three Art entry points, translations and malformed saved languag
 test('art: profiles, 12 products, filtering, all dialogs, recommendations and profile return', () => {
   const { dom, w, d, errors } = page('art/index.html');
   assert.equal(d.querySelectorAll('.artist-profile').length, 2);
-  assert(d.querySelector('.preparation-notice').textContent.includes('300 TL'));
+  assert.equal(d.querySelector('.preparation-notice'), null);
   assert.equal(w.DASE_ART.ordersEnabled, false);
   const initial = new JSDOM(read('art/index.html')).window.document;
-  assert(initial.querySelector('.preparation-notice').textContent.includes('workshop'));
+  assert(initial.querySelector('.art-navigation').textContent.includes('Workshop'));
   const instagramProfiles = { beyza: 'lartedibeyz', irem: 'atelier.tue' };
   for (const [id, handle] of Object.entries(instagramProfiles)) {
     const link = d.querySelector(`#sanatci-${id} .artist-instagram`);
@@ -273,6 +292,7 @@ test('art: profiles, 12 products, filtering, all dialogs, recommendations and pr
     assert(!d.querySelector('#product-dialog').open);
     assert.equal(d.activeElement.id, 'sanatci-' + artist.id);
   }
+  click(d, '#all-works-link');
   const filter = d.querySelector('[data-artist-filter="beyza"]');
   filter.focus(); filter.click();
   assert.equal(d.activeElement.dataset.artistFilter, 'beyza');
@@ -284,7 +304,7 @@ test('art: profiles, 12 products, filtering, all dialogs, recommendations and pr
   }
   for (const lang of ['en', 'tr']) {
     click(d, `[data-lang="${lang}"]`);
-    assert(d.querySelector('#preparation-title').textContent.includes(lang === 'en' ? 'Art, handmade' : 'Sanat, el emeği'));
+    assert(d.querySelector('#title').textContent.includes(lang === 'en' ? 'Art at DASE' : 'DASE’de sanat'));
     for (const node of d.querySelectorAll('[data-copy]')) assert(node.textContent.trim(), node.dataset.copy);
     assert.equal(d.documentElement.lang, lang);
   }

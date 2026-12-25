@@ -75,7 +75,7 @@ Online satış açılırsa fiyat ve stok sunucuda yeniden doğrulanmalı; rezerv
 
 ## Test ve yayın
 
-29 Node/JSDOM grubu sanat, workshop, ana sayfa ve kitap akışlarını, 445 statik detayın URL/meta/stok bilgilerini, detay penceresini, dil/kapak geri dönüşlerini kontrol eder. Beş Python testi kamusal alan projeksiyonu, ISBN baskı eşleşmesi, Pera aktarımının künye koruması ve geçersiz stok aktarımının reddini kontrol eder.
+30 Node/JSDOM grubu sanat, sekmeler, workshop, ana sayfa ve kitap akışlarını, 445 statik detayın URL/meta/stok bilgilerini, detay penceresini, dil/kapak geri dönüşlerini kontrol eder. Beş Python testi kamusal alan projeksiyonu, ISBN baskı eşleşmesi, Pera aktarımının künye koruması ve geçersiz stok aktarımının reddini kontrol eder.
 
 `tests/books.browser.cjs`, Playwright ile gerçek Chrome’da TR/EN, 320/360/390/600/768/1024/1440/1920 piksel katalog, detay, filtre, sıralama, klavye ve JavaScript kapalı detay senaryolarını kontrol eder. Playwright 1.66.1 yerel `.audit-tools/node_modules/playwright` altında mevcuttur; `DASE_PLAYWRIGHT_PATH` bu dizine ayarlanabilir. Ekran görüntüleri ve rapor `.audit-tools/books/` içindedir. JSDOM gerçek yerleşim kontrolü değildir.
 

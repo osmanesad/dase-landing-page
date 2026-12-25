@@ -1,5 +1,7 @@
 # Sanatçılar ve workshoplar
 
+Sanat sayfası Eserler, Sanatçılar, Workshop takvimi, Workshop yap ve Özel eser sekmelerinden oluşur. Yalnızca seçilen bölüm görünür; sekme değişimleri form taslaklarını ve eser filtrelerini korur. Bölüm bağlantıları, geri/ileri gezinme ve klavyede ok tuşları desteklenir. Büyük karşılama ve kolaj alanları kaldırılmıştır.
+
 Güncel sanatçılar **Beyza ve İrem**. Kamuya açık `art/catalog.js` içinde 12 eser vardır: İrem’in 8 mozaiği ve Beyza’nın 4 suluboyası. Mevcut fiyatlar ve satıldı durumları korunur. Ayşegül’ün profili ve A01–A05 kayıtları aktif katalogdan çıkarılmıştır; önceki eser bağlantıları pencere açmaz, eski sepet kayıtları işleme alınmaz. Fotoğraf arşivi silinmemiştir; sayfalar bu dosyaları istemez. Yeni handmade sanatçısının kimliği, ürünleri, fiyatları ve tarihi verilmediği için yalnızca bir “yakında” alanı bulunur.
 
 ## Takvim

@@ -456,3 +456,54 @@ img[src*="photos/aysegul/"]:is([src*="-04-eser-"], [src*="-05-eser-"]) {
 @media(max-width:420px){.workshop-form{grid-template-columns:1fr}.calendar-top{flex-wrap:wrap}.calendar-top h3{min-width:100px}.calendar-top #calendar-today{width:100%;min-height:36px}.calendar-row{gap:3px}.calendar-day{min-height:44px;font-size:14px}.calendar-weekday{font-size:10px}.calendar-legend{font-size:10px;gap:10px}.calendar-top button{min-width:36px}.workshop-makers{display:grid;grid-template-columns:1fr 1fr}}
 .artist-workshop{display:inline-flex;align-items:center;min-height:44px;font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-top:8px}
 .calendar-day.is-preferred{background:#ed794825;border-color:var(--orange);color:var(--ink)}.calendar-day.is-preferred.has-workshop::after{background:var(--green)}
+/* Compact section switcher: only the chosen content occupies the page. */
+.art-page [hidden]{display:none!important}
+.art-intro{padding:26px var(--pad) 18px;display:flex;gap:12px 28px;align-items:baseline;flex-wrap:wrap}
+.art-intro h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.055em;line-height:1.1;margin:0;font-weight:600}
+.art-intro p{margin:0;font-size:14px;line-height:1.5}
+.art-navigation{gap:4px 22px;padding:0 var(--pad);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.art-navigation a{flex:none;white-space:nowrap;min-height:48px;padding:8px 0;border-bottom:3px solid transparent;font-size:14px;text-decoration:none}
+.art-navigation a[aria-selected=true]{border-bottom-color:var(--green);color:var(--green);font-weight:700}
+.art-navigation a:hover{text-decoration:none;border-bottom-color:var(--orange)}
+.art-page :is(.collection,.artists-section,.workshops-section,.workshop-partner-section,.artist-section){padding:24px var(--pad) 30px;min-height:0}
+.art-page .section-heading{gap:10px;margin-bottom:18px}
+.art-page .section-heading h2{font-size:clamp(26px,3vw,38px)}
+.art-page .section-heading .eyebrow{display:none}
+.art-page .section-heading>p,.art-page .section-heading>div+p{font-size:13px;line-height:1.5;max-width:390px}
+.art-page .artist-filters{margin:12px 0;gap:8px}
+.art-page .artist-filters button{padding:8px 12px;font-size:13px}
+.art-page #collection-context{font-size:12px;margin:10px 0 16px}
+.art-page .artist-profiles{gap:16px}
+.art-page .artist-profile-copy{padding:18px}
+.art-page .artist-profile h3{font-size:28px}
+.art-page .artist-profile .eyebrow{min-height:0;margin-bottom:8px;font-size:12px}
+.art-page .artist-identity{margin-bottom:10px}
+.art-page .artist-avatar{width:52px;height:52px}
+.art-page .artist-bio{font-size:14px;line-height:1.6;margin:0 0 12px}
+.art-page .handmade-teaser{padding:16px;margin-top:16px;gap:12px;grid-template-columns:auto 1fr}
+.art-page .handmade-teaser h3{font-size:20px;margin-bottom:4px}
+.art-page .handmade-teaser p:last-child{font-size:13px;line-height:1.5}
+.art-page .workshop-makers{margin-bottom:16px;gap:12px 24px}
+.art-page .workshop-calendar{padding:16px}
+.art-page .workshop-layout{gap:24px}
+.art-page .workshop-interest h3{font-size:24px;margin-bottom:8px}
+.art-page .workshop-interest>p{margin:0 0 14px;font-size:13px;line-height:1.5}
+.art-page .workshop-form{gap:12px}
+.art-page .workshop-note{line-height:1.5;margin-top:10px}
+.art-page .workshop-partner-section h2,.art-page .artist-section h2{font-size:clamp(28px,3.5vw,42px);margin:0 0 12px}
+.art-page .workshop-partner-section>div>p:not(.eyebrow),.art-page .artist-section p:not(.eyebrow){font-size:14px;line-height:1.6}
+.art-page .workshop-partner-section>div>.eyebrow,.art-page .artist-section>.eyebrow{display:none}
+.art-page .artist-section{grid-template-columns:1fr}
+.art-page footer{padding-top:24px;padding-bottom:24px}
+@media(max-width:760px){
+ .art-intro{padding-top:20px;padding-bottom:14px;gap:8px}
+ .art-intro p{font-size:13px}
+ .art-navigation{gap:0 18px;flex-wrap:wrap;overflow-x:visible}
+ .art-navigation a{font-size:13px}
+ .art-page .section-heading{gap:8px}
+ .art-page .workshop-makers{display:flex}
+ .art-page .workshop-makers p{flex:none;min-width:0;flex-direction:row;gap:8px}
+ .art-page .workshop-makers span{font-size:11px}
+ .art-page .workshop-layout,.art-page .workshop-partner-section{gap:20px}
+ .art-page .handmade-teaser{grid-template-columns:1fr;gap:6px}
+}

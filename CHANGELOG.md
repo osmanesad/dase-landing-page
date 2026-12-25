@@ -1,5 +1,11 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Kompakt sanat sekmeleri
+
+- Uzun, arka arkaya bölümler yerine Eserler, Sanatçılar, Workshop takvimi, Workshop yap ve Özel eser sekmeleri eklendi; yalnızca seçilen içerik görünür.
+- Büyük karşılama, duyuru ve kolaj kaldırıldı; başlıklar, kart aralıkları ve bölüm boşlukları küçültüldü. Mobilde bütün sekmeler görünür.
+- Bölüm bağlantıları, geri/ileri gezinme, klavye kullanımı, form taslakları ve eser filtreleri korundu. 30 uygulama testi ve 12 tarayıcı senaryosu geçti.
+
 ## 26 Aralık 2026 — Sanatçı seçkisi ve workshoplar
 
 - Ayşegül ve A01–A05 aktif katalogdan çıkarıldı; sanatçılar Beyza ve İrem, aktif eser sayısı 12. Mevcut fiyatlar/satıldı durumları korundu. Eski eser URL’leri ve sepetleri işlem oluşturmaz.
