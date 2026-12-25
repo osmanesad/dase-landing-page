@@ -8,23 +8,24 @@
   <link rel="canonical" href="https://dasecoffee.co/books/">
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="books.css">
+  <link rel="stylesheet" href="../assets/warmth.css">
   <script defer src="inventory.js"></script>
   <script defer src="metadata.js"></script>
   <script defer src="data.js"></script>
   <script defer src="books.js"></script>
 </head>
-<body>
+<body class="books-page">
   <header>
     <a href="../" class="brand">dase <small>coffee</small></a>
     <nav class="site-nav" aria-label="Ana menü">
       <a href="../" data-nav="home">Ana sayfa</a><a href="../#coffee" data-nav="coffee">Kahve</a>
       <a href="./" data-nav="books" aria-current="page">Kitaplar</a><a href="../art/" data-nav="art">Sanat</a><a href="../#visit" id="visit">Ziyaret</a>
     </nav>
-    <button id="language" type="button">EN</button>
+    <div class="lang" role="group" aria-label="Dil seçimi"><button id="language-tr" type="button" data-books-lang="tr" aria-pressed="true">TR</button><span aria-hidden="true">/</span><button id="language" type="button" data-books-lang="en" aria-pressed="false">EN</button></div>
   </header>
   <main>
     <section class="catalog-intro">
-      <h1>kitaplar<span>.</span></h1>
+      <div class="intro-heading"><p class="eyebrow">DASE COFFEE / BOOKS</p><h1>kitaplar<span>.</span></h1></div>
       <div><strong id="notice">Satış şimdilik yalnızca dükkânda.</strong><br><small id="date"></small></div>
     </section>
     <form id="filters" role="search" aria-label="Kitap filtreleri">
@@ -46,16 +47,19 @@
     <div id="shelf"></div>
     <nav id="pagination" class="pagination" aria-label="Kitap sayfaları"></nav>
   </main>
+  <footer class="site-footer"><a class="brand" href="../">dase <small>coffee</small></a><nav class="footer-nav" aria-label="DASE"><a href="../" data-nav="home">Ana sayfa</a><a href="../art/" data-nav="art">Sanat</a><a href="../#visit" data-nav="visit">Ziyaret</a></nav></footer>
   <template>
     <article>
       <a class="book-link">
       <div class="cover"><span></span></div>
+      <div class="book-copy">
       <small class="category"></small>
       <h2></h2>
       <div class="author"></div>
       <div class="publisher"></div>
       <small class="isbn"></small>
       <footer><strong></strong><span></span></footer>
+      </div>
       </a>
     </article>
   </template>

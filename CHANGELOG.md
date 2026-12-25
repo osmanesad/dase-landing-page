@@ -1,5 +1,10 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Kitap bölümünde ortak DASE kimliği
+
+- Kitap kataloğu ve ISBN sayfaları mevcut `warmth.css` temasına bağlandı; renkler, Manrope ağırlıkları ve yardımcı metin stilleri ana sayfa/sanat bölümüyle eşleştirildi.
+- Ortalanmış büyük harf menü, TR/EN dil seçimi, ortak başlık düzeni, krem kart metin zemini ve DASE içi bağlantılı koyu alt alan eklendi. Kapak zeminleri, numaralı sayfalar ve detay penceresi korundu.
+
 ## 26 Aralık 2026 — Kapak zemini
 
 - Kullanıcı tercihiyle liste kapaklarına orijinal DASE görünümündeki sıcak gri zemin, ince çerçeve ve hafif gölge geri eklendi. Kapaklar kırpılmadan ortalanır; mobilde dikey oran korunur.

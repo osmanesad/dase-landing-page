@@ -180,10 +180,10 @@
     document.documentElement.lang = en ? 'en' : 'tr';
     document.title = en ? 'Books · DASE Coffee' : 'Kitaplar · DASE Coffee';
     document.querySelector('h1').firstChild.data = en ? 'books' : 'kitaplar';
-    get('language').textContent = en ? 'TR' : 'EN';
+    for(const button of document.querySelectorAll('[data-books-lang]')) button.setAttribute('aria-pressed',String(button.dataset.booksLang===(en?'en':'tr')));
     get('notice').textContent = en ? 'Available in store only.' : 'Satış şimdilik yalnızca dükkânda.';
     get('visit').textContent = en ? 'Visit' : 'Ziyaret';
-    for(const a of document.querySelectorAll('[data-nav]')) a.textContent = (en ? {home:'Home',coffee:'Coffee',books:'Books',art:'Art'} : {home:'Ana sayfa',coffee:'Kahve',books:'Kitaplar',art:'Sanat'})[a.dataset.nav];
+    for(const a of document.querySelectorAll('[data-nav]')) a.textContent = (en ? {home:'Home',coffee:'Coffee',books:'Books',art:'Art',visit:'Visit'} : {home:'Ana sayfa',coffee:'Kahve',books:'Kitaplar',art:'Sanat',visit:'Ziyaret'})[a.dataset.nav];
     get('filter-jump').textContent=en?'Back to filters ↑':'Filtrelere dön ↑';
     get('date').textContent = (en ? 'Stock as of ' : 'Stok tarihi ') + new Date(updated+'T12:00').toLocaleDateString(en?'en-GB':'tr-TR',{dateStyle:'long'});
     get('only').textContent = en ? 'In stock' : 'Stoktakiler';
@@ -215,8 +215,8 @@
     const number=Number(params.get('page'));currentPage=Number.isSafeInteger(number)&&number>0?number:1;
     filter(false,false);
   }
-  get('language').onclick = () => {
-    en = !en;
+  for(const button of document.querySelectorAll('[data-books-lang]')) button.onclick = () => {
+    en = button.dataset.booksLang==='en';
     try { localStorage.setItem('dase-language',en?'en':'tr'); } catch {}
     render();
   };

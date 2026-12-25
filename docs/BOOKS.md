@@ -2,6 +2,8 @@
 
 ## Gezinme ve görünüm
 
+Kitap bölümü ana sayfa ve sanat bölümüyle aynı `assets/warmth.css` temasını kullanır. Manrope değişken font ağırlıkları, sıcak krem/yeşil/turuncu renkler, ortalı büyük harf menü, TR/EN dil seçimi, ince kart çizgileri ve koyu alt alan bu ortak kimliği izler. Kitap kapağının zeminli sunumu ve sıkı katalog düzeni korunur.
+
 Katalog 24 kitaplık numaralı sayfalara ayrılır. Kitap kartları, sanat bölümündeki gibi yerel bir `dialog` penceresi açar; liste yeniden yüklenmez. Kapatma düğmesi, Escape, pencere dışına tıklama ve tarayıcı geri hareketi desteklenir. Kapanınca klavye odağı karta döner; sayfa, filtreler ve kaydırma korunur. `/books/?page=2#book=ISBN` doğrudan aynı pencereyi açabilir. Bağımsız ISBN sayfaları paylaşım, indeksleme ve JavaScript olmadan erişim için korunur; normal kart tıklaması bu sayfalara gitmez.
 
 Sayfa, arama, kategori, yayınevi, sıralama ve stok filtreleri URL’de tutulur; yenileme ve tarayıcı geri/ileri gezinmesi çalışır. Yeni filtre ilk sayfaya döner; dil değişimi sayfayı korur. “Daha fazla” veya sonsuz kaydırma yoktur.

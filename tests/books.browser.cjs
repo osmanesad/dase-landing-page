@@ -25,7 +25,7 @@ const assert = require('node:assert/strict');
     await page.goto('https://catalog.test/books/');
     await page.evaluate(()=>document.fonts.ready);
     for (const lang of ['tr','en']) {
-      if (await page.locator('html').getAttribute('lang') !== lang) await page.locator('#language').click();
+      if (await page.locator('html').getAttribute('lang') !== lang) await page.locator(`[data-books-lang="${lang}"]`).click();
       assert.equal(await page.locator('article').count(),24);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`catalog overflow ${width} ${lang}`);
       await page.locator('#publisher').selectOption('Can Sanat Yayınları');
