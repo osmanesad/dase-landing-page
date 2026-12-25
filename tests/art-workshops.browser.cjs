@@ -27,6 +27,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert(await page.locator('#sanatci').isHidden());
     if([390,1440].includes(width))await page.screenshot({path:path.join(out,`tabs-${width}-${lang}.png`),fullPage:true});
     await page.locator('.art-navigation a[href="#sanatci"]').click();
+    const preview=await page.locator('.artist-featured').first().boundingBox();
+    assert(preview.height>200 && preview.width/preview.height<1.3,'Artist artwork must fill the card instead of a narrow strip');
+    assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));
+    if([390,1440].includes(width))await page.screenshot({path:path.join(out,`artists-${width}-${lang}.png`),fullPage:true});
     assert(!(await page.locator('body').textContent()).includes('Ayşegül'));
     await page.locator('#sanatci-beyza .artist-workshop').click();
     assert.equal(await page.locator('#workshop-interest-artist').inputValue(),'beyza');

@@ -1,5 +1,10 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Sanatçı kartlarında büyük eserler
+
+- Dar, 190 piksel yüksekliğindeki eser şeritleri yerine kart genişliğine göre boyutlanan büyük görseller kullanıldı. Fotoğraflardaki çevre zemini azaltılırken eserlerin bütünü korundu.
+- Sanatçı kartlarının toplam genişliği sınırlandı; metin ve bağlantılar daha sıkı, iki sütunlu düzene alındı. 12 mobil/masaüstü tarayıcı senaryosu geçti.
+
 ## 26 Aralık 2026 — Kompakt sanat sekmeleri
 
 - Uzun, arka arkaya bölümler yerine Eserler, Sanatçılar, Workshop takvimi, Workshop yap ve Özel eser sekmeleri eklendi; yalnızca seçilen içerik görünür.
