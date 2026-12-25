@@ -30,7 +30,7 @@ function page(file, options = {}) {
     w.eval(read('art/data.js'));
     w.eval(read('art/shop.js'));
   } else {
-    for (const script of w.document.querySelectorAll('script:not([src])')) w.eval(script.textContent);
+    for (const script of w.document.querySelectorAll('script:not([src]):not([type="application/ld+json"])')) w.eval(script.textContent);
   }
   return { dom, w, d: w.document, errors };
 }
@@ -633,8 +633,15 @@ test('books: public fields, search, categories, stock and language', () => {
     if (b.cover) assert(fs.existsSync(path.join(root, 'books', b.cover)));
   }
   assert.equal(d.querySelectorAll('article').length, Math.min(24, books.length));
-  click(d, '#more');
-  assert.equal(d.querySelectorAll('article').length, Math.min(48, books.length));
+  const firstIsbn = d.querySelector('.isbn').textContent;
+  click(d, '#pagination a[href="?page=2"]');
+  assert.equal(d.querySelectorAll('article').length, Math.min(24, books.length));
+  assert.notEqual(d.querySelector('.isbn').textContent,firstIsbn);
+  assert.equal(new URL(w.location.href).searchParams.get('page'),'2');
+  assert.equal(d.querySelector('#pagination [aria-current]').textContent,'2');
+  click(d, '#pagination a[href="?page=19"]');
+  assert.equal(d.querySelectorAll('article').length,13);
+  assert(d.querySelector('#page-summary').textContent.includes('433–445'));
   const query = d.querySelector('#query');
   const update = () => query.dispatchEvent(new w.Event('input', { bubbles: true }));
   query.value = '978-975-07-1853-3';
@@ -657,4 +664,131 @@ test('books: public fields, search, categories, stock and language', () => {
   assert.equal(d.querySelector('#count').textContent, books.filter(b => b.stock).length + ' books');
   assert.deepEqual(errors, []);
   w.close();
+});
+
+function booksPage(options = {}) {
+  const result = page('books/index.html', options);
+  for (const file of ['inventory.js','metadata.js','data.js','books.js']) result.w.eval(read('books/' + file));
+  return result;
+}
+
+test('books: modal opens over the current list and preserves page, filters and focus', async () => {
+  const {w,d,errors}=booksPage({url:'https://example.test/books/?page=2#book=9789750718533'});
+  const dialog=d.getElementById('book-dialog');
+  assert(dialog.open);
+  assert.equal(d.getElementById('book-title').textContent,'1984');
+  assert.equal(d.querySelector('#pagination [aria-current]').textContent,'2');
+  click(d,'#book-close');
+  assert(!dialog.open);assert.equal(w.location.hash,'');
+  const query=d.getElementById('query');query.value='9789750718533';query.dispatchEvent(new w.Event('input',{bubbles:true}));
+  const link=d.querySelector('.book-link');link.focus();link.click();
+  assert(dialog.open);assert.equal(d.activeElement.id,'book-title');
+  assert.equal(w.location.pathname,'/books/');
+  assert.equal(d.querySelectorAll('article').length,1);
+  assert.equal(dialog.querySelectorAll('a').length,0);
+  d.getElementById('book-image').dispatchEvent(new w.Event('error'));
+  assert(!d.getElementById('book-cover-fallback').hidden);
+  const back=new Promise(resolve=>w.addEventListener('popstate',resolve,{once:true}));
+  dialog.dispatchEvent(new w.Event('cancel',{cancelable:true}));
+  await back;
+  assert(!dialog.open);assert.equal(d.activeElement,link);
+  assert.equal(query.value,'9789750718533');
+  assert.equal(w.location.hash,'');
+  assert(!d.body.classList.contains('book-modal-open'));
+  assert.equal(errors.length,0);w.close();
+});
+
+test('books: publisher and price sorts combine with search and stock, reset preserves language', async () => {
+  const {w,d,errors} = booksPage();
+  const input = id => d.getElementById(id);
+  const update = () => input('query').dispatchEvent(new w.Event('input',{bubbles:true}));
+  input('publisher').value = 'Can Sanat Yayınları';
+  input('sort').value = 'price-desc';
+  update();
+  const cards = [...d.querySelectorAll('article')];
+  const byIsbn = isbn => w.DASE_BOOKS.books.find(b => b.isbn === isbn);
+  const displayed = cards.map(c => byIsbn(c.querySelector('.isbn').textContent.replace('ISBN ','')));
+  assert(displayed.every(b => b.publisher === 'Can Sanat Yayınları'));
+  assert(displayed.every((b,i) => !i || displayed[i - 1].price >= b.price));
+  input('sort').value = 'price-asc'; update();
+  const first = byIsbn(d.querySelector('.isbn').textContent.replace('ISBN ',''));
+  assert.equal(first.price, Math.min(...displayed.map(b=>b.price), ...w.DASE_BOOKS.books.filter(b=>b.publisher===input('publisher').value).map(b=>b.price)));
+  click(d,'#language');
+  assert.equal(input('publisher').value,'Can Sanat Yayınları');
+  assert.equal(input('sort').value,'price-asc');
+  click(d,'#clear'); await new Promise(r=>queueMicrotask(r));
+  assert.equal(input('publisher').value,'');
+  assert.equal(input('sort').value,'title');
+  assert.equal(d.documentElement.lang,'en');
+  assert.equal(errors.length,0); w.close();
+});
+
+test('books: arrival dates require actual receipt, public projection excludes management fields', () => {
+  const {w,d} = booksPage({storageBlocked:true});
+  const recent = w.DASEBookData.recent;
+  const now = new Date('2026-12-26T12:00:00Z');
+  assert(recent({addedAt:'2026-12-25'},now));
+  for (const addedAt of [undefined,'invalid','2026-11-01','2026-12-27','2026-02-31']) assert(!recent({addedAt},now));
+  assert.equal(w.DASEBookData.ordersEnabled,false);
+  w.DASE_BOOKS.books[0].purchasePrice = 12;
+  w.DASE_BOOK_METADATA[w.DASE_BOOKS.books[0].isbn] = {privateNotes:'hidden',price:1,stock:900};
+  w.eval(read('books/data.js'));
+  assert(!('purchasePrice' in w.DASEBookData.books[0]));
+  assert(!('privateNotes' in w.DASEBookData.books[0]));
+  assert.equal(w.DASEBookData.books[0].price,w.DASE_BOOKS.books[0].price);
+  click(d,'#arrivals'); assert(!d.querySelector('#arrival-note').hidden);
+  click(d,'#language'); assert.equal(d.documentElement.lang,'en');
+  w.close();
+});
+
+test('books: all ISBN URLs contain server-readable metadata, correct stock and safe relative assets', () => {
+  const {w} = booksPage();
+  for (const b of w.DASE_BOOKS.books) {
+    const file = 'books/' + b.isbn + '/index.html';
+    const dom = new JSDOM(read(file),{url:'https://dasecoffee.co/' + file});
+    const d = dom.window.document;
+    assert.equal(d.querySelector('h1').textContent,b.title);
+    assert.equal(d.querySelector('link[rel=canonical]').href,'https://dasecoffee.co/books/' + b.isbn + '/');
+    const schema = JSON.parse(d.querySelector('script[type="application/ld+json"]').textContent);
+    assert.equal(schema.isbn,b.isbn);
+    assert.equal(schema.offers.price,b.price);
+    assert.equal(schema.offers.priceCurrency,'TRY');
+    assert.equal(schema.offers.availability,'https://schema.org/' + (b.stock?'InStock':'OutOfStock'));
+    const published = w.DASEBookData.books.find(item=>item.isbn===b.isbn);
+    assert(published.cover, 'Every book has a verified cover');
+    if (published.descriptionExcerpt) {
+      assert(published.descriptionExcerpt.split(/\s+/).length<=25);
+      assert(published.sources.includes(published.excerptSource));
+    }
+    assert(!d.querySelector('[data-checkout],form'));
+    for(const a of d.querySelectorAll('a[href]')) assert.equal(new URL(a.href).hostname,'dasecoffee.co');
+    assert.equal(d.querySelectorAll('.site-nav a').length,5);
+    for (const node of d.querySelectorAll('[src],link[rel=stylesheet],link[rel=icon]')) {
+      const value = node.getAttribute('src') || node.getAttribute('href');
+      assert(fs.existsSync(path.resolve(root,path.dirname(file),value)),value);
+    }
+    dom.window.close();
+  }
+  w.close();
+});
+
+test('books: detail translation and missing-cover fallback work without storage', () => {
+  const {w:catalog} = booksPage();
+  const b = catalog.DASEBookData.books.find(b=>b.cover);
+  const {w,d,errors} = page('books/' + b.isbn + '/index.html',{storageBlocked:true});
+  for (const file of ['inventory.js','metadata.js','data.js','detail.js']) w.eval(read('books/' + file));
+  assert(d.querySelector('#detail-notice').textContent.includes('DASE'));
+  click(d,'#language');
+  assert.equal(d.documentElement.lang,'en');
+  assert(d.querySelector('#detail-notice').textContent.includes('in store'));
+  d.querySelector('#detail-image').dispatchEvent(new w.Event('error'));
+  assert(!d.querySelector('#cover-fallback').hidden);
+  assert(d.querySelector('#detail-image').hidden);
+  d.querySelector('#detail-image').hidden = false;
+  d.querySelector('#cover-fallback').hidden = true;
+  Object.defineProperty(d.querySelector('#detail-image'),'complete',{get:()=>true});
+  Object.defineProperty(d.querySelector('#detail-image'),'naturalWidth',{get:()=>0});
+  w.eval(read('books/detail.js'));
+  assert(!d.querySelector('#cover-fallback').hidden,'failure before deferred script must recover');
+  assert.equal(errors.length,0); w.close(); catalog.close();
 });

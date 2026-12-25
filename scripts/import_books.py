@@ -5,13 +5,13 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from openpyxl import load_workbook
 
 TARGET = Path(__file__).resolve().parents[1] / "books/inventory.js"
 PREFIX = "window.DASE_BOOKS = "
 
 
 def build(source, updated, metadata):
+    from openpyxl import load_workbook
     rows = load_workbook(source, read_only=True, data_only=True)["Products"].values
     header = list(next(rows))
     indices = [header.index(name) for name in
@@ -38,6 +38,13 @@ def build(source, updated, metadata):
                            cover=info.get("cover", ""))
     if not books:
         raise ValueError("Kitap bulunamadı")
+    # First appearance in an export is not proof of a physical receipt date.
+    details_path = TARGET.with_name('metadata.json')
+    details = json.loads(details_path.read_text(encoding='utf8')) if details_path.exists() else {}
+    for isbn in books:
+        if isbn not in metadata:
+            details.setdefault(isbn, {}).setdefault('firstSeenAt', updated)
+    details_path.write_text(json.dumps(details, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     payload = dict(updated=date.fromisoformat(updated).isoformat(), books=list(books.values()))
     TARGET.write_text(PREFIX + json.dumps(payload, ensure_ascii=False, indent=2) + ";\n", encoding="utf8")
     print(len(books), "kitap,", sum(b["stock"] > 0 for b in books.values()), "stokta")
@@ -48,3 +55,5 @@ def build(source, updated, metadata):
 if __name__ == "__main__":
     existing = json.loads(TARGET.read_text(encoding="utf8")[len(PREFIX):].rstrip(";\n"))
     build(sys.argv[1], sys.argv[2], {b["isbn"]: b for b in existing["books"]})
+    from build_books import build as build_pages
+    build_pages()

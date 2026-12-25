@@ -1,0 +1,304 @@
+{
+  "9789758065158": {
+    "language": "tr",
+    "omitFields": [
+      "pageCount"
+    ],
+    "sources": [
+      "https://nobelkitap.com/kitap/18-yuzyil-bogazici-ressamlari-1"
+    ],
+    "coverCandidate": {
+      "url": "https://cdn.nobelkitap.com/7f5cf95f-d717-4249-a773-0027ea60765f-medium.webp",
+      "source": "https://nobelkitap.com/kitap/18-yuzyil-bogazici-ressamlari-1",
+      "approved": true
+    },
+    "cover": "covers/9789758065158.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9789464666298": {
+    "pageCount": 208,
+    "language": "en",
+    "sources": [
+      "https://pejibooks.com/ara-guler-a-play-of-light-and-shadow"
+    ],
+    "description": {
+      "tr": "Ara Güler’in fotoğraflarını ve çalışmaları üzerine metinleri bir araya getiren monografi. Amsterdam’daki Foam’da 2023 yılında düzenlenen aynı adlı sergi için hazırlanmıştır.",
+      "en": "A monograph bringing together photographs by Ara Güler and texts about his work. Published to accompany the 2023 exhibition of the same name at Foam in Amsterdam."
+    },
+    "coverCandidate": {
+      "url": "https://zyayin.tsoftstatic.com/ara-guler-a-play-of-light-and-shadow-fotograf-hannibal-books-8371-21-B.jpg",
+      "source": "https://pejibooks.com/ara-guler-a-play-of-light-and-shadow",
+      "approved": true
+    },
+    "cover": "covers/9789464666298.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786254293900": {
+    "pageCount": 232,
+    "language": "tr",
+    "sources": [
+      "https://www.hepegitim.com/ayasli-ile-kiracilari-9786254293900",
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786254293900"
+    ],
+    "description": {
+      "tr": "Ankara’da aynı apartmanı paylaşan Ayaşlı ve kiracılarının gündelik ilişkileri üzerinden, Cumhuriyet’in ilk yıllarındaki toplumsal değişime bakan bir roman.",
+      "en": "A novel about Ayaşlı and the tenants sharing an apartment in Ankara, exploring social change in the early years of the Turkish Republic through their everyday relationships."
+    },
+    "cover": "covers/9786254293900.webp",
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786254293900.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786254293900",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9781836431473": {
+    "pageCount": 416,
+    "language": "en",
+    "sources": [
+      "https://guardianbookshop.com/fruit-fly-9781836431473/"
+    ],
+    "coverCandidate": {
+      "url": "https://cdn11.bigcommerce.com/s-wd2hegc1u5/products/823686/images/1117328/9781836431473__32048.1790920523.386.513.jpg?c=1",
+      "source": "https://guardianbookshop.com/fruit-fly-9781836431473/",
+      "approved": true
+    },
+    "cover": "covers/9781836431473.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9781035021048": {
+    "pageCount": 224,
+    "language": "en",
+    "sources": [
+      "https://www.theportobellobookshop.com/9781035021048"
+    ],
+    "description": {
+      "tr": "Gwendoline Riley’nin arkadaşlık, aile ve şehirde yaşama deneyimi etrafında şekillenen romanı.",
+      "en": "Gwendoline Riley’s novel about friendship, family and the experience of living and working in a city."
+    },
+    "coverCandidate": {
+      "url": "https://cdn.theportobellobookshop.com/img/9781035021048.jpg?1798235937",
+      "source": "https://www.theportobellobookshop.com/9781035021048",
+      "approved": true
+    },
+    "cover": "covers/9781035021048.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9780008725297": {
+    "language": "en",
+    "omitFields": [
+      "pageCount"
+    ],
+    "sources": [
+      "https://www.abebooks.com/9780008725297/Vivisectors-Exaiie-PB-Missouri-Williams-0008725292/plp",
+      "https://www.bibliotheek.nl/catalogus/titel.461436000.html/the-vivisectors/"
+    ],
+    "description": {
+      "tr": "Doğanın kapladığı, çözülmekte olan bir üniversite kentinde geçen roman; içine kapanık bir lisansüstü öğrencisinin akademik çevresi ve beklenmedik bir yakınlaşması etrafında ilerler.",
+      "en": "Set in a deteriorating university city overtaken by nature, this novel follows a reclusive graduate student’s academic world and an unexpected relationship."
+    },
+    "coverCandidate": {
+      "url": "https://pictures.abebooks.com/isbn/9780008725297-us.jpg",
+      "source": "https://www.abebooks.com/9780008725297/Vivisectors-Exaiie-PB-Missouri-Williams-0008725292/plp",
+      "approved": true
+    },
+    "cover": "covers/9780008725297.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9783836532136": {
+    "pageCount": 96,
+    "language": "en",
+    "sources": [
+      "https://www.eurobuch.de/buch/isbn/9783836532136.html",
+      "https://www.abebooks.com/servlet/SearchResults?isbn=9783836532136&sts=t"
+    ],
+    "description": {
+      "tr": "Michael Bockemühl, Rembrandt’ın resim, desen ve gravürleri üzerinden sanatçının ışık kullanımını ve figür anlayışını inceliyor.",
+      "en": "Michael Bockemühl examines Rembrandt’s paintings, drawings and etchings, with attention to the artist’s handling of light and the human figure."
+    },
+    "coverCandidate": {
+      "url": "https://pictures.abebooks.com/isbn/9783836532136-us._SL300_.jpg",
+      "source": "https://www.abebooks.com/servlet/SearchResults?isbn=9783836532136&sts=t",
+      "approved": true
+    },
+    "cover": "covers/9783836532136.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9783836560146": {
+    "pageCount": 96,
+    "language": "en",
+    "sources": [
+      "https://www.eurobuch.de/buch/isbn/9783836560146.html",
+      "https://www.abebooks.com/servlet/SearchResults?isbn=9783836560146&sts=t"
+    ],
+    "description": {
+      "tr": "Bauhaus okulunun 1919–1933 arasındaki tarihine giriş. Magdalena Droste, sanat, tasarım ve mimarlığı buluşturan okulun fikirlerini ve modernizme katkısını ele alıyor.",
+      "en": "An introduction to the Bauhaus school between 1919 and 1933. Magdalena Droste explores its ideas linking art, design and architecture, and its contribution to modernism."
+    },
+    "coverCandidate": {
+      "url": "https://pictures.abebooks.com/isbn/9783836560146-us._SL300_.jpg",
+      "source": "https://www.abebooks.com/servlet/SearchResults?isbn=9783836560146&sts=t",
+      "approved": true
+    },
+    "cover": "covers/9783836560146.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9783836599795": {
+    "pageCount": 192,
+    "language": "en",
+    "sources": [
+      "https://www.eurobuch.ch/buch/isbn/9783836599795.html",
+      "https://www.abebooks.com/servlet/SearchResults?isbn=9783836599795&sts=t"
+    ],
+    "description": {
+      "tr": "Tarot kartlarını görsel kültür ve sanat tarihi içinde ele alan, Library of Esoterica dizisinden bir derleme. Farklı dönemlerden kartlar ve sanat eserleri üzerinden simgeleri inceler.",
+      "en": "A volume in the Library of Esoterica series that approaches tarot through visual culture and art history, examining symbolism across cards and artworks from different periods."
+    },
+    "coverCandidate": {
+      "url": "https://pictures.abebooks.com/isbn/9783836599795-us._SL300_.jpg",
+      "source": "https://www.abebooks.com/servlet/SearchResults?isbn=9783836599795&sts=t",
+      "approved": true
+    },
+    "cover": "covers/9783836599795.webp",
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786055524913": {
+    "language": "tr",
+    "omitFields": [
+      "pageCount"
+    ],
+    "sources": [
+      "https://dunyadakitap.com/products/bir-sanatci-gibi-araklayin",
+      "https://www.kitapsec.com/Products/Bir-Sanatci-Gibi-Araklayin-Butik-Yayinlari-138119.html",
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786055524913"
+    ],
+    "description": {
+      "tr": "Austin Kleon’dan yaratıcı çalışma alışkanlıkları üzerine on öneri. Başkalarının işlerinden öğrenmeyi, kişisel projeler geliştirmeyi ve üretimi paylaşmayı ele alır.",
+      "en": "Austin Kleon offers ten approaches to creative work, including learning from other people’s work, developing personal projects and sharing what you make."
+    },
+    "cover": "covers/9786055524913.webp",
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/9786055524913.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786055524913",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9789750718533": {
+    "description": {
+      "tr": "George Orwell’in romanı, Parti’nin gündelik yaşamı ve düşünceyi denetlediği bir toplumda bireyin özgürlüğünü sorgular. Bu Can Yayınları baskısı Celâl Üster çevirisidir.",
+      "en": "George Orwell’s novel examines individual freedom in a society where the Party controls daily life and thought. This Can Yayınları edition is translated into Turkish by Celâl Üster."
+    },
+    "sources": [
+      "https://openlibrary.org/books/OL46545044M/1984"
+    ]
+  },
+  "9789753633161": {
+    "cover": "covers/9789753633161.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9789753633161"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9789753633161.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9789753633161",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9789750754579": {
+    "cover": "covers/9789750754579.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9789750754579"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9789750754579.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9789750754579",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786256774230": {
+    "cover": "covers/9786256774230.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786256774230"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786256774230.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786256774230",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786258036220": {
+    "cover": "covers/9786258036220.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786258036220"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786258036220.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786258036220",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786052656181": {
+    "cover": "covers/9786052656181.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786052656181"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786052656181.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786052656181",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786053600640": {
+    "cover": "covers/9786053600640.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786053600640"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786053600640.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786053600640",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786052652596": {
+    "cover": "covers/9786052652596.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786052652596"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786052652596.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786052652596",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786254182228": {
+    "cover": "covers/9786254182228.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786254182228"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786254182228.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786254182228",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  },
+  "9786051924434": {
+    "cover": "covers/9786051924434.webp",
+    "sources": [
+      "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786051924434"
+    ],
+    "coverCandidate": {
+      "url": "https://boradagitim.com/Icerik/Gorsel/Urun/Bora/9786051924434.jpg",
+      "source": "https://boradagitim.com/Istem/Urun/Detay.aspx?Barcode=9786051924434",
+      "approved": true
+    },
+    "coverReviewedAt": "2026-12-26"
+  }
+}

@@ -3,3 +3,9 @@ node_modules/
 .github-publish/
 sunucu-guncel/
 sunucu-guncel.zip
+__pycache__/
+*.pyc
+*.tmp
+.env
+.env.*
+!.env.example

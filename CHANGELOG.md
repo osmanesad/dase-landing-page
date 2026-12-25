@@ -1,5 +1,31 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Kapak zemini
+
+- Kullanıcı tercihiyle liste kapaklarına orijinal DASE görünümündeki sıcak gri zemin, ince çerçeve ve hafif gölge geri eklendi. Kapaklar kırpılmadan ortalanır; mobilde dikey oran korunur.
+
+## 26 Aralık 2026 — Kitap detay penceresi
+
+- Normal kitap kartı tıklaması, ayrı sayfa yerine liste üzerinde detay penceresi açar. Sayfa/filtre/kaydırma ve kapanışta klavye odağı korunur.
+- Escape, kapatma düğmesi, pencere dışı tıklama, doğrudan kitap hash bağlantısı ve tarayıcı geri/ileri gezinmesi desteklenir. Dış bağlantı ve ödeme eklenmedi.
+
+## 26 Aralık 2026 — Kitap gezinmesi ve sıkı yerleşim
+
+- Daha fazla düğmesi yerine 24 kitaplık numaralı sayfalar; URL üzerinden filtre/sayfa koruma ve detaydan aynı listeye dönüş eklendi.
+- Kitap kataloğu ve 445 detay sayfasına DASE içi beş bağlantılı üst menü eklendi; dış site bağlantıları kaldırıldı.
+- Kapakların renkli zeminleri, gölgeleri ve çerçeveleri kaldırıldı. Liste daha sıkı, detay görseli ve boşluklar daha küçük; fiyat ve stok üstte.
+
+## 26 Aralık 2026 — Kitap detayları ve katalog
+
+- Mevcut renkler, Manrope tipografisi ve minimal kitap rafı korundu; mobil filtreler ve klavye odakları düzenlendi.
+- 445 kitap için kalıcı `/books/ISBN/` detayları, statik meta/OG etiketleri, Book/Product JSON-LD ve kitap sitemap’i oluşturuldu. Detaylar JavaScript kapalıyken okunur ve yalnızca ilgili kitabın verisini yükler.
+- Yayınevi filtresi, fiyat sıralamaları, alfabetik sıralama ve doğrulanmış son 30 günlük geliş tarihi filtresi eklendi. Başlangıç kataloğu yeni gelen olarak işaretlenmedi.
+- Eksik 19 kapak ISBN, başlık ve yazarla kontrol edilerek WebP olarak eklendi; önceki kapaklar korunuyor. Yeni görseller yapay zekâyla üretilmedi.
+- ISBN baskı eşleşmeli Open Library/Bora künye taraması, kaynak önbelleği, kalıcı düzeltmeler ve en fazla 25 kelimelik kaynaklı baskı alıntıları eklendi. Çelişkili/bilinmeyen alanlar uydurulmadı. Google Books kota hatası verdi.
+- Pera aktarımı zenginleştirmeleri koruyup detayları yeniler. Sunucu tarafı ortak stok projeksiyonu okuyucusu ve salt okunur RLS inceleme sorguları hazırlandı. `dase-house-os` tablo erişimi parola doğrulama hatası verdiğinden canlı ortak stok/RLS doğrulaması bekliyor; veritabanı değiştirilmedi.
+- 24 Node grubu ve 5 Python testi geçti. Chrome’da iki dil ve sekiz genişlikte 16 katalog/detay senaryosu, klavye ve JavaScript kapalı detay kontrolü yapıldı. Kapsam: `docs/BOOKS.md`.
+- Sepet/ödeme etkinleştirilmedi; hosting dağıtımı yapılmadı.
+
 ## 25 Aralık 2026 — Metinler ve Sanat yerleşimi / Copy and Art layout
 
 - Tasarım kimliği korunarak yalnızca soluk turuncu canlandırıldı; mevcut çizimler ve renk düzeni korundu. / Brightened the muted orange while retaining the existing identity, illustrations and colour scheme.

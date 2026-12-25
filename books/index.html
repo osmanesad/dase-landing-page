@@ -4,34 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Kitaplar · DASE Coffee</title>
+  <meta name="description" content="DASE Coffee kitap seçkisi: edebiyat, sanat ve İstanbul kitaplarını keşfet. Güncel fiyat ve mağaza stoklarını incele.">
+  <link rel="canonical" href="https://dasecoffee.co/books/">
   <link rel="icon" href="../assets/favicon.png">
   <link rel="stylesheet" href="books.css">
   <script defer src="inventory.js"></script>
+  <script defer src="metadata.js"></script>
+  <script defer src="data.js"></script>
   <script defer src="books.js"></script>
 </head>
 <body>
   <header>
     <a href="../" class="brand">dase <small>coffee</small></a>
-    <a href="../#visit" id="visit">DÜKKÂNA GEL ↗</a>
+    <nav class="site-nav" aria-label="Ana menü">
+      <a href="../" data-nav="home">Ana sayfa</a><a href="../#coffee" data-nav="coffee">Kahve</a>
+      <a href="./" data-nav="books" aria-current="page">Kitaplar</a><a href="../art/" data-nav="art">Sanat</a><a href="../#visit" id="visit">Ziyaret</a>
+    </nav>
     <button id="language" type="button">EN</button>
   </header>
   <main>
-    <section>
+    <section class="catalog-intro">
       <h1>kitaplar<span>.</span></h1>
       <div><strong id="notice">Satış şimdilik yalnızca dükkânda.</strong><br><small id="date"></small></div>
     </section>
-    <form role="search">
+    <form id="filters" role="search" aria-label="Kitap filtreleri">
       <input type="search" id="query" placeholder="Kitap, yazar, yayınevi veya barkod" aria-label="Katalogda ara">
       <select id="category" aria-label="Kategori"></select>
+      <select id="publisher" aria-label="Yayınevi"></select>
+      <select id="sort" aria-label="Sıralama">
+        <option value="title">Kitap adı · A–Z</option>
+        <option value="price-asc">Fiyat · artan</option>
+        <option value="price-desc">Fiyat · azalan</option>
+      </select>
       <label><input type="checkbox" id="stock"> <span id="only">Stoktakiler</span></label>
+      <label><input type="checkbox" id="arrivals"> <span id="new-label">Yeni gelenler</span></label>
       <button type="reset" id="clear">Temizle</button>
     </form>
-    <p id="count" role="status"></p>
+    <p id="count" role="status" tabindex="-1"></p>
+    <p id="arrival-note" hidden></p>
+    <div class="results-heading"><span id="page-summary"></span><a href="#filters" id="filter-jump">Filtrelere dön ↑</a></div>
     <div id="shelf"></div>
-    <button id="more">Daha fazla göster ↓</button>
+    <nav id="pagination" class="pagination" aria-label="Kitap sayfaları"></nav>
   </main>
   <template>
     <article>
+      <a class="book-link">
       <div class="cover"><span></span></div>
       <small class="category"></small>
       <h2></h2>
@@ -39,7 +56,22 @@
       <div class="publisher"></div>
       <small class="isbn"></small>
       <footer><strong></strong><span></span></footer>
+      </a>
     </article>
   </template>
+  <dialog id="book-dialog" aria-labelledby="book-title">
+    <button type="button" id="book-close" class="dialog-close" aria-label="Kapat">×</button>
+    <div class="book-detail">
+      <div class="detail-cover"><img id="book-image" alt="" hidden><p id="book-cover-fallback" hidden></p></div>
+      <div class="detail-info">
+        <h2 id="book-title" tabindex="-1"></h2><p id="book-author" class="detail-author"></p>
+        <div class="detail-purchase"><p id="book-price" class="detail-price"></p><p id="book-stock" class="detail-stock"></p></div>
+        <p id="book-description" class="detail-description" hidden></p>
+        <small id="book-excerpt-note" hidden></small>
+        <dl id="book-facts"></dl>
+        <small id="book-date"></small><p id="book-notice" class="detail-notice"></p>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

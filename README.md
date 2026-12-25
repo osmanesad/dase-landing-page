@@ -8,6 +8,12 @@ A bilingual website for DASE Coffee in Beyoğlu, Istanbul.
 
 ## Türkçe
 
+### Kitap kataloğu ve detay sayfaları
+
+`/books/` kataloğunda yayınevi, kategori, stok ve yeni gelenler filtreleri; alfabetik ve fiyat sıralaması bulunur. Kartlar `/books/ISBN/` detaylarına gider. Büyük kapak, mevcut künye, doğrulanmış açıklama veya kaynaklı kısa alıntı, satış fiyatı ve stok gösterilir. 19 eksik kapak ISBN ile eşleştirilip görsel olarak kontrol edildi. Satış yalnızca dükkândadır.
+
+Stok/künye değişikliğinden sonra `python scripts/build_books.py` çalıştırılmalıdır; Pera aktarım komutu bunu otomatik yapar. Kalıcı veri kaynakları, meta bilgiler, sitemap, testler ve Supabase ortak stok bağlantısının erişim nedeniyle bekleyen kısmı [docs/BOOKS.md](docs/BOOKS.md) içinde açıklanır. Supabase bağlantısı henüz etkin değildir.
+
 ### Kitap stoklarını güncelleme
 
 Python 3 ve openpyxl ile tam Pera dışa aktarımını proje kökünden işleyin. İkinci parametre stok tarihidir.
@@ -16,7 +22,7 @@ Python 3 ve openpyxl ile tam Pera dışa aktarımını proje kökünden işleyin
 python3 scripts/import_books.py "/dosya/yolu/ürünler.xlsx" 2026-12-25
 ```
 
-Bu işlem `books/inventory.js` içindeki listeyi değiştirir. Yalnızca Kitap kategorisini alır, Kitap/Sahaf ve Oksijen Gazete satırlarını atlar. Aynı barkod için yazar, yayınevi, kategori ve kapak korunur. Yeni barkodlarda bu alanları dosyaya ekleyin. Kapak yolu `covers/ISBN.webp` biçimindedir. Excel dosyasını sunucuya yüklemeyin.
+Bu işlem `books/inventory.js` içindeki listeyi değiştirir ve ISBN detay sayfalarını yeniden oluşturur. Yalnızca Kitap kategorisini alır, Kitap/Sahaf ve Oksijen Gazete satırlarını atlar. Aynı barkod için yazar, yayınevi, kategori ve kapak korunur; künye zenginleştirmeleri ayrı dosyalarda saklanır. Yeni barkodlarda bu alanları dosyaya ekleyin. Kapak yolu `covers/ISBN.webp` biçimindedir. Excel dosyasını sunucuya yüklemeyin.
 
 İlk aktarımda DASE Raf Asistanı ve Başarı listeleri barkodla eşleştirildi. Eksikler Kitapsepeti ve yayıncı kayıtlarıyla tamamlandı. Kapaklar Kitapsepeti, Penguin ve Open Library kaynaklarından alındı.
 
