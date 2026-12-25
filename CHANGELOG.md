@@ -1,5 +1,14 @@
 # Değişiklikler ve denetim
 
+## 25 Aralık 2026 — Metinler ve Sanat yerleşimi / Copy and Art layout
+
+- Tasarım kimliği korunarak yalnızca soluk turuncu canlandırıldı; mevcut çizimler ve renk düzeni korundu. / Brightened the muted orange while retaining the existing identity, illustrations and colour scheme.
+- Uzun açıklamalar ve sanatçı biyografileri Türkçe/İngilizce kısaltıldı; ana başlıklar, eser verileri, fiyatlar ve satış koşulları korundu. / Shortened TR/EN descriptions and biographies while preserving main headings, artwork data, prices and sale conditions.
+- Tablet sanatçı adlarının bölünmesi, düğme hizaları, sabit biyografi boşlukları, mobil menü ve kart görsel payları düzeltildi. / Fixed fragmented tablet artist names, button alignment, fixed biography gaps, mobile navigation and artwork spacing.
+- Kaydırma payı gerçek üst menü yüksekliğini izliyor; özel sipariş başlığı, form alanları ve mobil eser önerileri düzenlendi. / Scroll offsets follow the actual header height; corrected commission heading alignment, form sizing and mobile recommendations.
+- 18 test geçti; iki dilde 14 genişlikte yerleşim ve Chrome etkileşimleri kontrol edildi. Ayrıntılar: `docs/AUDIT.md`. / All 18 tests passed; checked layout in two languages at 14 widths and interactions in Chrome. See the audit report.
+- Ayşegül’ün eserleri Yakında, online ödeme kapalı; canlı hosting dağıtımı yapılmadı. / Ayşegül’s works remain coming soon, online payment disabled; no live hosting deployment.
+
 ## 25 Aralık 2026 — Sanat satışına hazırlık / Art sales preparation
 
 - Ayşegül A01–A03 gerçek fotoğraflarıyla `coming-soon` durumuna alındı. Beyza ve İrem’in koşulları korundu. / Moved Ayşegül A01–A03 to coming soon with original photos; retained Beyza/İrem’s conditions.

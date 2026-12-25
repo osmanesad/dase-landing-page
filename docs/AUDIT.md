@@ -2,6 +2,23 @@
 
 **Tarih / Date:** 25 Aralık / December 2026
 
+## Sanat sayfası ölçü ve hizalama kontrolü / Art layout audit
+
+Sanat sayfası TR/EN olarak 320, 360, 390, 600, 700, 701, 768, 880, 881, 900, 1024, 1280, 1440 ve 1920 piksel genişliklerinde kontrol edildi. Mevcut renkler, çizimler, eser fotoğrafları ve satış koşulları korundu.
+
+- 701–900 piksel aralığında sanatçı adlarının 2–3 satıra parçalanması giderildi; portre/ad ölçüleri kart genişliğine uyarlandı.
+- Sabit 144/220 piksel biyografi boşlukları kaldırıldı. Yan yana kartlarda düğmeler artık aynı hizada.
+- 320 piksel Türkçe üst menünün fazladan satıra taşması giderildi. Dil ve özel sipariş bağlantılarının dokunma alanları iyileştirildi.
+- Bölüme kaydırma boşluğu gerçek üst menü yüksekliğini izliyor.
+- Kart metin zemini kart yüksekliğini dolduruyor; tuval görsellerinin kart içi payları daha dengeli. Fotoğraflar kırpılmadan gösteriliyor ve dosyalar değiştirilmedi.
+- Özel sipariş bölümünün küçük başlığı formun ortasında kalmıyor. Form alanları 16 piksel yazı ve en az 48 piksel yüksekliğe getirildi.
+- Dar eser pencerelerinde ilgili eserler iki sütun gösteriliyor.
+- 18 test grubu geçti. 28 dil/genişlik senaryosunda sayfa taşması, sanatçı adı bölünmesi veya JavaScript hatası saptanmadı. Galeri, yakınlaştırma, eser bağlantıları ve WhatsApp talepleri ayrıca Chrome’da doğrulandı.
+
+Bu düzenlemeler yerel kaynaklarda ve sunucu yükleme paketinde hazırlandı; canlı hosting dağıtımı yapılmadı.
+
+In both languages, 14 widths from 320 to 1920px were checked. Fixed fragmented tablet artist names, mismatched button positions, fixed biography gaps, narrow-screen header wrapping, sticky-header scroll offsets, card backgrounds, canvas spacing, commission-section alignment and small-screen related-work proportions. Form text is 16px with 48px minimum field height. All 18 tests passed; the 28 layout combinations showed no page overflow, fragmented artist names or JavaScript errors. Chrome interaction checks also passed. Original visuals and sale conditions remain unchanged; live hosting was not deployed.
+
 ## Türkçe
 
 - `npm test`: mevcut 10 grup korunarak 8 yeni grup eklendi; 18 test grubunun tamamı geçti.

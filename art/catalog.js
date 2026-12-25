@@ -14,8 +14,8 @@ window.DASE_ART = {
         "en": "Watercolour · Works on paper"
       },
       "bio": {
-        "tr": "Beyza’nın balık temalı suluboyaları DASE’de. Dükkânda yakından inceleyebilir, fiyatlarını öğrenip satın alabilirsin. Daha fazla çalışması Instagram’da; özel bir çalışma için bize veya Beyza’ya yazabilirsin.",
-        "en": "Beyza’s fish-themed watercolours are at DASE. See them in person, ask for prices and purchase in store. Find more on Instagram, or contact us or Beyza about a commission."
+        "tr": "Beyza’nın balık temalı suluboyalarını DASE’de görebilir, fiyatını öğrenip satın alabilirsin. Özel bir çalışma için bize yaz.",
+        "en": "See Beyza’s fish-themed watercolours at DASE. Visit for prices and purchases, or ask us about a commission."
       },
       "commissionAvailable": true
     },
@@ -30,8 +30,8 @@ window.DASE_ART = {
         "en": "Mosaic · Canvas"
       },
       "bio": {
-        "tr": "İrem’in üretimi mozaikten tuvale uzanıyor. Küçük parçalarla kurduğu dünyaların yanında tuval üzerine resimler de yapıyor. Sipariş üzerine resim taleplerini de iletebilirsin.",
-        "en": "İrem works in both mosaic and painting on canvas. Alongside the worlds she builds from small pieces, she also welcomes requests for commissioned paintings."
+        "tr": "İrem mozaik ve tuval üzerine çalışıyor. Mozaiklerini DASE’de görebilir, özel resim taleplerini bize iletebilirsin.",
+        "en": "İrem works in mosaic and painting on canvas. See her mosaics at DASE or contact us about a commissioned painting."
       },
       "commissionAvailable": true
     },
@@ -46,8 +46,8 @@ window.DASE_ART = {
         "en": "Canvas · Mixed materials"
       },
       "bio": {
-        "tr": "Ayşegül’ün üç tuvali DASE’nin duvarlarında. Orijinal eserlerin satış bilgileri hazırlanıyor; yakında burada. Eserleri yakından görmek için uğrayabilir, sana özel bir çalışma için bize veya Ayşegül’e ulaşabilirsin.",
-        "en": "Three of Ayşegül’s canvases hang on DASE’s walls. Sales details for the originals are being prepared; coming soon. Visit to see them in person, or contact us or Ayşegül about a commission."
+        "tr": "Ayşegül’ün üç tuvali DASE’de sergileniyor. Satış bilgileri yakında. Sana özel bir çalışma için bize yaz.",
+        "en": "Three of Ayşegül’s canvases are on view at DASE. Sales details coming soon. Contact us about a commission."
       },
       "commissionAvailable": true
     }

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DASE’de sanat: Beyza, İrem ve Ayşegül’den suluboya kartpostallar, mozaikler, tuval resimleri ve kişiye özel resim siparişleri.">
+  <meta name="description" content="DASE’de sanat: özgün eserler, üç sanatçı ve sana özel çalışmalar.">
   <title>Sanat — DASE Coffee</title>
   <link rel="icon" href="../assets/favicon.png?v=1" type="image/png">
-  <link rel="stylesheet" href="art.css?v=20261225-platform">
-  <link rel="stylesheet" href="../assets/warmth.css?v=20261220-address">
-  <script src="catalog.js?v=20261225-platform" defer></script>
+  <link rel="stylesheet" href="art.css?v=20261225-proportions">
+  <link rel="stylesheet" href="../assets/warmth.css?v=20261225-orange">
+  <script src="catalog.js?v=20261225-copy" defer></script>
   <script src="data.js?v=20261225-platform" defer></script>
-  <script src="shop.js?v=20261225-platform" defer></script>
+  <script src="shop.js?v=20261225-proportions" defer></script>
 </head>
 <body class="art-page">
   <header class="site-header">
@@ -37,23 +37,23 @@
     <aside class="soft-opening" aria-labelledby="welcome-title">
       <div>
         <p class="welcome-label" id="welcome-title" data-copy="welcomeLabel">SOFT OPENING · KAPIMIZ AÇIK</p>
-        <p class="welcome-copy" data-copy="welcomeCopy">İlk günlerimizdeyiz; ritmimizi birlikte buluyoruz. Her şeyi denediğimiz bu soft opening döneminde, geri bildirimlerinle DASE’yi güzelleştiriyoruz. Bir kahveye bekleriz.</p>
+        <p class="welcome-copy" data-copy="welcomeCopy">Soft opening dönemindeyiz. Bir kahveye gel, fikrini paylaş.</p>
       </div>
       <div class="welcome-hours">
         <p><span data-copy="welcomeDays">Hafta içi ve cumartesi</span> <strong>09:30–21:30</strong> · <span data-copy="welcomeSunday">Pazar şimdilik kapalı.</span></p>
-        <a href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer" data-copy="hoursUpdates">Saatlerdeki güncellemeler için Instagram’dayız ↗</a>
+        <a href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer" data-copy="hoursUpdates">Güncel saatler Instagram’da ↗</a>
       </div>
     </aside>
     <aside class="preparation-notice" aria-labelledby="preparation-title">
       <p class="eyebrow"><span class="preparation-signal" aria-hidden="true"></span><span data-copy="preparationLabel">DASE’DE SANAT</span></p>
       <div><h2 id="preparation-title" data-copy="preparationTitle">Üç sanatçı, aynı buluşma noktası.</h2>
-      <p data-copy="preparationCopy">Beyza’nın suluboyalarını, İrem’in mozaiklerini ve Ayşegül’ün tuval çalışmalarını DASE Coffee’de yakından keşfet. Beyza’nın eserlerini dükkânda görüp fiyat alabilir ve satın alabilirsin; İrem’in mozaikleri dükkânda 300 TL. Ayşegül’ün üç orijinal tuvali satışa hazırlanıyor: yakında. Sanatçılarla tanış, eserleri keşfet veya sana özel bir çalışma için fikrini paylaş.</p></div>
+      <p data-copy="preparationCopy">Beyza’nın suluboyaları dükkânda; fiyat için uğra. İrem’in mozaikleri DASE’de 300 TL. Ayşegül’ün üç tuvali satışa hazırlanıyor: yakında.</p></div>
     </aside>
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="dot"></span><span>DASE COFFEE / ART</span></p>
         <h1 id="title" data-copy="headline">bir kahve.<br>biraz sanat.</h1>
-        <p class="intro" data-copy="intro">Kâğıtta, parçalarda, tuvalde. Beyza, İrem ve Ayşegül’ün dünyalarına DASE’de yer açıyoruz.</p>
+        <p class="intro" data-copy="intro">Beyza, İrem ve Ayşegül’den özgün eserler. DASE’de yakından keşfet.</p>
         <div class="hero-links"><a class="action primary" href="#sanatci" data-copy="meetArtists">Sanatçıları keşfet</a>
         <a class="action" href="#ozel-siparis" data-copy="commissionLink">Sana özel bir resim</a></div>
       </div>
@@ -71,7 +71,7 @@
     </nav>
     <section class="artists-section" id="sanatci" aria-labelledby="artist-heading">
       <div class="section-heading"><div><p class="eyebrow" data-copy="artistLabel">ÜÇ SANATÇI, FARKLI DÜNYALAR</p><h2 id="artist-heading" data-copy="artistsTitle">üretenlerle tanış.</h2></div>
-      <p data-copy="artistsIntro">Önce sanatçıyı tanı, sonra eserlerine göz at.</p></div>
+      <p data-copy="artistsIntro">Sanatçıyı tanı. Eserlerini keşfet.</p></div>
       <div id="artist-profiles" class="artist-profiles"></div>
     </section>
 
@@ -89,25 +89,25 @@
       <p id="collection-context"></p>
       <noscript>Eserleri ve sanatçı profillerini görüntülemek için JavaScript’i açın. Bilgi ve özel resim siparişi için info@dasecoffee.co adresine yazabilirsiniz.</noscript>
       <div class="product-grid" id="products"></div>
-      <div id="collection-empty" class="collection-empty" hidden><p data-copy="emptyWorks">Bu sanatçının eserleri yakında burada. Bu sırada özel bir resim için fikrini paylaşabilirsin.</p></div>
+      <div id="collection-empty" class="collection-empty" hidden><p data-copy="emptyWorks">Bu seçkide henüz eser yok. Diğer sanatçılara göz at.</p></div>
       <a id="collection-commission" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="commissionLink">Sana özel bir resim</a>
     </section>
     <section class="artist-section" id="ozel-siparis" aria-labelledby="commission-heading">
       <p class="eyebrow" data-copy="commissionLabel">BİRLİKTE BİR FİKİRDEN BAŞLAYALIM</p>
-      <div><h2 id="commission-heading" data-copy="commissionTitle">senin için,<br>sana özel.</h2><p data-copy="commissionIntro">Beyza, İrem ve Ayşegül sipariş üzerine resim yapabilir. Aklındaki konuyu, renkleri ve düşündüğün ölçüyü paylaş; sanatçı, süre ve fiyatı birlikte netleştirelim.</p>
+      <div><h2 id="commission-heading" data-copy="commissionTitle">senin için,<br>sana özel.</h2><p data-copy="commissionIntro">Ölçüyü, renkleri ve aklındaki fikri paylaş. Sana özel bir eser için birlikte planlayalım.</p>
       <div id="commission-links" class="commission-links"></div>
       <form id="commission-form" class="commission-form">
         <label><span data-copy="commissionArtist">Sanatçı</span><select id="commission-artist" name="artist"></select></label>
-        <label><span data-copy="commissionSize">İstenen ölçü (isteğe bağlı)</span><input name="size" maxlength="120"></label>
-        <label><span data-copy="commissionColors">Renk tercihleri (isteğe bağlı)</span><input name="colors" maxlength="240"></label>
-        <label><span data-copy="commissionConcept">Konsept veya konu (isteğe bağlı)</span><input name="concept" maxlength="400"></label>
-        <label><span data-copy="commissionBudget">Tahmini bütçe (isteğe bağlı)</span><input name="budget" maxlength="120"></label>
+        <label><span data-copy="commissionSize">Ölçü (isteğe bağlı)</span><input name="size" maxlength="120"></label>
+        <label><span data-copy="commissionColors">Renkler (isteğe bağlı)</span><input name="colors" maxlength="240"></label>
+        <label><span data-copy="commissionConcept">Konu (isteğe bağlı)</span><input name="concept" maxlength="400"></label>
+        <label><span data-copy="commissionBudget">Bütçe (isteğe bağlı)</span><input name="budget" maxlength="120"></label>
         <label class="full-width"><span data-copy="commissionNotes">Ek açıklamalar (isteğe bağlı)</span><textarea name="notes" rows="3" maxlength="1200"></textarea></label>
-        <button class="action" type="submit" data-copy="sendCommission">Talebi WhatsApp’ta hazırla</button>
+        <button class="action" type="submit" data-copy="sendCommission">WhatsApp mesajını hazırla</button>
         <a id="commission-request" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="openCommission">WhatsApp’ta devam et</a>
         <p id="commission-feedback" class="commission-note full-width" role="status"></p>
       </form>
-      <p class="commission-note" data-copy="commissionNote">Talebin DASE’nin WhatsApp hattına iletilir. Uygunluk, teslim süresi ve ödeme ayrıntıları görüşme sonrasında belirlenir.</p></div>
+      <p class="commission-note" data-copy="commissionNote">Fiyat ve teslim süresi görüşme sonrasında netleşir.</p></div>
     </section>
   </main>
 

@@ -1,5 +1,5 @@
 /* Shared paper tones and quiet botanical impressions. */
-:root { --paper: #f6f1e7; --paper-2: #ece5d8; --ink: #25261f; --green: #3e5344; --orange: #df9b70; }
+:root { --paper: #f6f1e7; --paper-2: #ece5d8; --ink: #25261f; --green: #3e5344; --orange: #ed7948; }
 body { background-color: var(--paper); }
 :is(.home-page .hero-main, .home-page .manifesto-right, .home-page #visit, .art-page .hero-copy, .art-page .artists-section, .art-page .collection) {
   position: relative;
@@ -21,7 +21,7 @@ body { background-color: var(--paper); }
 .home-page #visit::before { background-position: left -75px bottom -90px; background-size: 430px auto; }
 .home-page .cards { background: #faf6edb8; }
 .home-page .visit-panel { background: #fffbf2d9; border-color: #7c8d6945; box-shadow: 0 12px 36px #51412a08; gap: 20px; }
-.home-page .orb { background: #dea17b; opacity: .77; }
+.home-page .orb { background: var(--orange); opacity: .9; }
 .art-page .hero-copy::before { background-position: right -100px bottom -100px; opacity: .1; }
 .art-page .artists-section::before { background-position: left -100px top 0; }
 .art-page .collection::before { background-position: right -80px top 0; background-size: 440px auto; }

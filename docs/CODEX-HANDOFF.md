@@ -1,5 +1,13 @@
 # DASE Coffee — Codex devam notu
 
+## Son metin ve yerleşim düzeltmeleri
+
+Bu notun temel satış altyapısından sonra kullanıcı mevcut kimliğin korunmasını özellikle istedi. Geniş tema değişikliği geri alındı; yeni illüstrasyon veya renkli kart tasarımı kullanılmıyor. Yalnızca ortak temadaki soluk turuncu `#ed7948` ile canlandırıldı. Ana başlıklar korunarak TR/EN uzun açıklamalar ve biyografiler kısaltıldı.
+
+Sanat sayfasında tablet isim bölünmeleri, düğme hizaları, gereksiz biyografi boşlukları, mobil menü, kart görsel payları, form ölçüleri ve küçük ekran eser önerileri düzeltildi. Kaydırma payı `ResizeObserver` ile gerçek üst menü yüksekliğini izliyor. 18 test ve iki dilde 14 genişlik kontrolü geçti. Ayrıntılar `docs/AUDIT.md` içinde. Eser fotoğrafları, fiyatlar ve satış durumları korunuyor; canlı hosting dağıtımı yapılmadı.
+
+Aşağıdaki `5786079` referansı satış altyapısının temel commit’idir; devam ederken `main` dalının güncel halini kullan.
+
 Bu belge, başka bir bilgisayardaki Codex oturumunun çalışmaya devam edebilmesi için hazırlanmıştır. Son uygulama çalışması sanat bölümünü orijinal eser satışına ve kişiye özel siparişlere hazırladı. **Satış henüz açılmadı.**
 
 ## Depo ve referans sürüm
