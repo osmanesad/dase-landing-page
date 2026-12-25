@@ -1,11 +1,10 @@
 # Değişiklikler ve denetim
 
-## 26 Aralık 2026 — Bütün sayfalarda ortak DASE düzeni
+## 26 Aralık 2026 — Son genel tasarım katmanını geri alma
 
-- Ana sayfa, kitaplar, sanat ve 445 ISBN sayfası aynı statik üst menüye, dil alanına, mobil menü davranışına ve alt alana bağlandı. Ortak işaretleme `scripts/site_shell.py`, ortak son stil `assets/site.css` içinde tutulur.
-- İçerik genişlikleri, kenar boşlukları, başlıklar, kart çizgileri ve renkler eşitlendi. Ana sayfanın dev blokları küçültüldü; sanat seçkisinin dört eseri masaüstünde tek sıraya alındı. Satış kapalıyken sanat sepeti gizlenir.
-- Sayfalama, filtreler, sanat sekmeleri, detay pencereleri, workshop taslakları ve sayfalar arasında dil seçimi korundu. Tasarım kaynağı ve kontroller `docs/DESIGN.md` içinde açıklanır.
-- 30 uygulama ve 5 veri testi; 14 sayfalar arası, 16 kitap ve 12 sanat/workshop tarayıcı senaryosu başarılı.
+- Kullanıcının özgün DASE görünümüne dönme isteğiyle ana sayfayı küçülten, menü/alt alanı değiştiren ve bütün sayfalara yeni ölçüler uygulayan son genel düzenleme geri alındı.
+- Ana sayfanın önceki tipografisi, açılışı, turuncu vurgusu ve alt alanı geri geldi. Kitap verileri, sayfalama, detay pencereleri, sanat sekmeleri, Beyza/İrem seçkisi ve workshop işlevleri korundu.
+- Canlı adresler normal tarayıcı erişiminde doğrulama ekranında kaldı; canlı görünüm doğrulanmış gibi sunulmadı. Geri dönüş Git geçmişindeki önceki kaynaklara dayanır; ana sayfa stili yerel sunucu kopyasıyla karşılaştırıldı (yalnızca mevcut dar ekran menü düzeltmesi farklıdır).
 
 ## 26 Aralık 2026 — Dengeli DASE sanat görünümü
 

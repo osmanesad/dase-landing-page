@@ -146,18 +146,26 @@
     }
   </style>
   <link rel="stylesheet" href="assets/warmth.css?v=20261225-orange" />
-  <link rel="stylesheet" href="assets/site.css?v=20261226-unified">
 </head>
 <body class="home-page">
-  <header class="dase-header site-header">
-<a class="brand" href="#top">dase <small>coffee</small></a>
-<nav class="site-nav" aria-label="Ana menü"><a href="#coffee" data-i18n="navCoffee">KAHVE</a>
-<a href="books/" data-i18n="navBooks">KİTAPLAR</a>
-<a href="art/" data-i18n="navArt">SANAT</a>
-<a href="art/#workshops" data-i18n="navWorkshops">WORKSHOP</a>
-<a href="#visit" data-i18n="navVisit">ZİYARET</a></nav>
-<div class="header-actions"><div class="lang" role="group" aria-label="Dil seçimi"><button type="button" data-lang="tr" aria-pressed="true">TR</button><span aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
-</header>
+  <header>
+    <a class="brand" href="#top">dase <small>coffee</small></a>
+    <nav class="mono" aria-label="Ana menü">
+      <a href="#about" data-i18n="navAbout">HAKKIMIZDA</a>
+      <a href="#coffee" data-i18n="navCoffee">KAHVE</a>
+      <a href="books/" data-i18n="navBooks">KİTAPLAR</a>
+      <a href="art/" data-i18n="navArt">SANAT</a>
+      <a href="art/#workshops" data-i18n="navWorkshops">WORKSHOP</a>
+      <a href="#visit" data-i18n="navVisit">ZİYARET</a>
+    </nav>
+    <div class="lang mono" aria-label="Dil seçimi">
+      <a class="mobile-art" href="books/" data-i18n="navBooks">KİTAPLAR</a>
+      <a class="mobile-art" href="art/" data-i18n="navArt">SANAT</a>
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <span class="lang-separator" aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
 
   <main id="top">
     <aside class="soft-opening" aria-labelledby="welcome-title">
@@ -238,13 +246,13 @@
     </section>
   </main>
 
-  <footer class="dase-footer site-footer">
-<a class="brand" href="#top">dase <small>coffee</small></a>
-<address class="street-address">Kuloğlu Mahallesi,<br>Hacıoğlu Sokak No: 1B<br>Beyoğlu/İstanbul</address>
-<div class="footer-contact"><nav class="footer-nav" aria-label="DASE"><a href="books/" data-i18n="navBooks">KİTAPLAR</a>
-<a href="art/" data-i18n="navArt">SANAT</a>
-<a href="#visit" data-i18n="navVisit">ZİYARET</a></nav><a href="mailto:info@dasecoffee.co">info@dasecoffee.co</a></div>
-</footer>
+  <footer>
+    <div class="footer-top">
+      <div class="footer-word">dase<br>coffee</div>
+      <div class="footer-links"><a href="https://www.instagram.com/dasecoffee.co/" target="_blank" rel="noopener noreferrer">INSTAGRAM <span class='arrow-icon' aria-hidden='true'></span></a><a href="mailto:info@dasecoffee.co" data-i18n="mailLink">E-POSTA <span class='arrow-icon' aria-hidden='true'></span></a><a href="#top" data-i18n="backTop">BAŞA DÖN <span class='arrow-icon arrow-up' aria-hidden='true'></span></a></div>
+    </div>
+    <div class="footer-bottom mono"><span>© 2026 DASE COFFEE</span><span data-i18n="footerTags">KAHVE · KİTAPLAR · SANAT</span><span data-i18n="footerLocation">BEYOĞLU, İSTANBUL</span></div>
+  </footer>
   <script>
     let tickerPaused = false;
     function updateTickerControl(lang) {

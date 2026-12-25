@@ -4,8 +4,6 @@ Beyoğlu, İstanbul’daki DASE Coffee’nin Türkçe ve İngilizce web sitesi.
 
 A bilingual website for DASE Coffee in Beyoğlu, Istanbul.
 
-Ana sayfa, kitaplar, sanat ve ISBN sayfaları ortak menü, alt alan ve `assets/site.css` düzenini kullanır. Ortak kaynaklar, üretim komutları ve sayfalar arası tarayıcı kontrolleri: [Tasarım düzeni](docs/DESIGN.md).
-
 [Türkçe](#türkçe) · [English](#english) · [Denetim / Audit](docs/AUDIT.md) · [Değişiklikler / Changelog](CHANGELOG.md)
 
 ## Türkçe

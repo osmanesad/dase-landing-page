@@ -621,7 +621,6 @@ byId("product-add").addEventListener("click", () => {
   byId("announcement").textContent = productName(activeProduct) + " · " + labels.added;
   productDialog.close();
 });
-byId("basket-open").hidden = !canOrder;
 byId("basket-open").addEventListener("click", () => basketDialog.showModal());
 byId("product-artist").addEventListener("click", (event) => {
   event.preventDefault();

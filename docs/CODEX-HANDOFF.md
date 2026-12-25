@@ -1,7 +1,5 @@
 # DASE Coffee — Codex devam notu
 
-> **Son ortak düzen:** Ana sayfa, kitaplar, sanat ve 445 ISBN sayfasında menü/alt alan `scripts/site_shell.py`, son stil `assets/site.css` üzerinden ortaktır. Ayrı sayfalara farklı üst menüler veya büyük başlık ölçekleri eklemeyin. Üretim ve kontrol adımları: [DESIGN.md](DESIGN.md). Aşağıdaki eski yerleşim notları bu ortak düzeni geçersiz kılmaz.
-
 > **26 Aralık 2026 güncellemesi:** Bu belgenin aşağısındaki Ayşegül / A01–A05 bölümleri tarihsel nottur. Ayşegül artık aktif katalogda değildir. Güncel sanatçılar Beyza ve İrem; 12 eser, handmade “yakında” alanı ve e-posta taslaklı workshop takvimi/başvuru akışı vardır. Güncel sözleşme ve yayın adımları: [WORKSHOPS.md](WORKSHOPS.md). Onaylı workshop tarihi henüz yoktur.
 
 ## Son metin ve yerleşim düzeltmeleri

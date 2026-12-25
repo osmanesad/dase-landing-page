@@ -6,10 +6,6 @@ import json
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
-try:
-    from site_shell import header, footer, VERSION
-except ModuleNotFoundError:
-    from scripts.site_shell import header, footer, VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOKS = ROOT / 'books'
@@ -113,12 +109,13 @@ def build():
 {f'<meta property="og:image" content="{ORIGIN}/books/{e(cover)}">' if cover else ''}
 <link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../books.css">
 <link rel="stylesheet" href="../../assets/warmth.css">
-<link rel="stylesheet" href="../../assets/site.css?v={VERSION}">
 <script type="application/ld+json">{safe_json(schema)}</script>
 <script>window.DASE_BOOKS={safe_json(page_inventory)};window.DASE_BOOK_METADATA={safe_json(page_metadata)};</script>
-<script defer src="../data.js"></script><script defer src="../detail.js?v={VERSION}"></script>
+<script defer src="../data.js"></script><script defer src="../detail.js"></script>
 </head><body class="books-page" data-isbn="{isbn}">
-{header('../../','books','books')}
+<header><a href="../../" class="brand">dase <small>coffee</small></a>
+<nav class="site-nav" aria-label="Ana menü"><a href="../../" data-nav="home">Ana sayfa</a><a href="../../#coffee" data-nav="coffee">Kahve</a><a href="../" data-nav="books" aria-current="page">Kitaplar</a><a href="../../art/" data-nav="art">Sanat</a><a href="../../#visit" id="visit">Ziyaret</a></nav>
+<div class="lang" role="group" aria-label="Dil seçimi"><button id="language-tr" type="button" data-books-lang="tr" aria-pressed="true">TR</button><span aria-hidden="true">/</span><button id="language" type="button" data-books-lang="en" aria-pressed="false">EN</button></div></header>
 <main class="detail-main"><nav class="detail-nav" aria-label="Kitap kataloğu"><a href="../" id="back">← Kitaplara dön</a></nav>
 <div class="book-detail"><div class="detail-cover">{image}{fallback}</div>
 <div class="detail-info"><h1>{e(title)}</h1><p class="detail-author">{e(book['author'])}</p>
@@ -128,7 +125,7 @@ def build():
 <dl>{details}</dl>
 <small id="detail-date">Stok tarihi {e(inventory['updated'])}</small>
 <p id="detail-notice" class="detail-notice">Bu kitabı DASE’de inceleyebilir ve satın alabilirsin.</p></div></div></main>
-{footer('../../','books')}
+<footer class="site-footer"><a class="brand" href="../../">dase <small>coffee</small></a><nav class="footer-nav" aria-label="DASE"><a href="../../" data-nav="home">Ana sayfa</a><a href="../../art/" data-nav="art">Sanat</a><a href="../../#visit" data-nav="visit">Ziyaret</a></nav></footer>
 </body></html>'''
         folder = BOOKS / isbn
         folder.mkdir(exist_ok=True)

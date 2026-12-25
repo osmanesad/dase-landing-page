@@ -795,15 +795,11 @@ test('books: all ISBN URLs contain server-readable metadata, correct stock and s
       assert(published.sources.includes(published.excerptSource));
     }
     assert(!d.querySelector('[data-checkout],form'));
-    for(const a of d.querySelectorAll('a[href]')) {
-      const url=new URL(a.href);
-      if(url.protocol==='mailto:')assert.equal(url.pathname,'info@dasecoffee.co');
-      else assert.equal(url.hostname,'dasecoffee.co');
-    }
+    for(const a of d.querySelectorAll('a[href]')) assert.equal(new URL(a.href).hostname,'dasecoffee.co');
     assert.equal(d.querySelectorAll('.site-nav a').length,5);
     for (const node of d.querySelectorAll('[src],link[rel=stylesheet],link[rel=icon]')) {
       const value = node.getAttribute('src') || node.getAttribute('href');
-      assert(fs.existsSync(path.resolve(root,path.dirname(file),value.split('?')[0])),value);
+      assert(fs.existsSync(path.resolve(root,path.dirname(file),value)),value);
     }
     dom.window.close();
   }

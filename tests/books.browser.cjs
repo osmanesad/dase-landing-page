@@ -74,7 +74,7 @@ const assert = require('node:assert/strict');
       assert.equal(await page.locator('#query').inputValue(),'9789750718533');
       await page.locator('#clear').click();
       assert.equal(await page.locator('.site-nav a').count(),5);
-      assert(await page.locator('a[href]').evaluateAll(links=>links.every(a=>a.origin===location.origin||a.href==='mailto:info@dasecoffee.co')));
+      assert(await page.locator('a[href]').evaluateAll(links=>links.every(a=>a.origin===location.origin)));
       if ([390,1440].includes(width)) {
         await page.evaluate(async()=>{
           const images=[...document.images];images.forEach(i=>i.loading='eager');
