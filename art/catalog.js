@@ -200,7 +200,7 @@ window.DASE_ART = {
       ],
       "artistId": "irem",
       "category": "mosaic",
-      "status": "in-store",
+      "status": "sold",
       "description": {
         "tr": "İrem’in mozaik seçkisinden.",
         "en": "From İrem’s mosaic collection."
@@ -266,7 +266,7 @@ window.DASE_ART = {
       ],
       "artistId": "irem",
       "category": "mosaic",
-      "status": "in-store",
+      "status": "sold",
       "description": {
         "tr": "İrem’in mozaik seçkisinden.",
         "en": "From İrem’s mosaic collection."
@@ -398,7 +398,7 @@ window.DASE_ART = {
       ],
       "artistId": "irem",
       "category": "mosaic",
-      "status": "in-store",
+      "status": "sold",
       "description": {
         "tr": "İrem’in mozaik seçkisinden.",
         "en": "From İrem’s mosaic collection."
@@ -530,7 +530,7 @@ window.DASE_ART = {
       ],
       "artistId": "irem",
       "category": "mosaic",
-      "status": "in-store",
+      "status": "sold",
       "description": {
         "tr": "İrem’in mozaik seçkisinden.",
         "en": "From İrem’s mosaic collection."

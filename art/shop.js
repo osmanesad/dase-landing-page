@@ -283,6 +283,11 @@ function productStatus(product) {
 
 function media(product, lazy = false) {
   const wrapper = element("div", "product-media");
+  if (product.status === "sold") {
+    const badge = element("strong", "sold-badge", labels.sold.toLocaleUpperCase(language));
+    badge.setAttribute("aria-hidden", "true");
+    wrapper.append(badge);
+  }
   const placeholder = element("span", "image-error", labels.photoUnavailable);
   if (!product.image) {
     wrapper.append(illustration(product));
@@ -332,6 +337,7 @@ function mixedCatalog() {
 }
 
 function renderPrice(node, product) {
+  node.classList.toggle("sold-price", product.status === "sold");
   if (data.canOffer(product) && data.canRequestPurchase(product)) {
     node.replaceChildren(
       element("strong", "sale-price", labels.salePrice + " · " + formatMoney(product.priceKurus))

@@ -8,9 +8,21 @@ A bilingual website for DASE Coffee in Beyoğlu, Istanbul.
 
 ## Türkçe
 
+### Kitap stoklarını güncelleme
+
+Python 3 ve openpyxl ile tam Pera dışa aktarımını proje kökünden işleyin. İkinci parametre stok tarihidir.
+
+```sh
+python3 scripts/import_books.py "/dosya/yolu/ürünler.xlsx" 2026-12-25
+```
+
+Bu işlem `books/inventory.js` içindeki listeyi değiştirir. Yalnızca Kitap kategorisini alır, Kitap/Sahaf ve Oksijen Gazete satırlarını atlar. Aynı barkod için yazar, yayınevi, kategori ve kapak korunur. Yeni barkodlarda bu alanları dosyaya ekleyin. Kapak yolu `covers/ISBN.webp` biçimindedir. Excel dosyasını sunucuya yüklemeyin.
+
+İlk aktarımda DASE Raf Asistanı ve Başarı listeleri barkodla eşleştirildi. Eksikler Kitapsepeti ve yayıncı kayıtlarıyla tamamlandı. Kapaklar Kitapsepeti, Penguin ve Open Library kaynaklarından alındı.
+
 ### Proje hakkında
 
-DASE’nin kahve, kitap ve sanat dünyasını bir araya getiren, derleme gerektirmeyen statik web sitesi. Ana sayfa ve ayrı Sanat sayfası Türkçe/İngilizce dil seçimini, mobil ekranları ve klavyeyle kullanımı destekler. Kahve ve kitap bölümleri hazırlanıyor; Sanat sayfasında gerçek eser fotoğrafları, sanatçı profilleri, filtreler, detay pencereleri, fotoğraf galerileri ve ilgili eserler bulunur.
+DASE’nin kahve, kitap ve sanat dünyasını bir araya getiren, derleme gerektirmeyen statik web sitesi. Ana sayfa ve ayrı Sanat sayfası Türkçe/İngilizce dil seçimini, mobil ekranları ve klavyeyle kullanımı destekler. Kitap kataloğu `/books/` altında. Satış yalnızca dükkânda. Kahve bölümü hazırlanıyor. Sanat sayfasında gerçek eser fotoğrafları, sanatçı profilleri, filtreler, detay pencereleri, fotoğraf galerileri ve ilgili eserler bulunur.
 
 ### Güncel içerik
 
@@ -48,7 +60,7 @@ Online satış açılmadan önce fiyat, stok ve ödeme sağlayıcı bilgileri do
 
 ### Sunucuya yükleme
 
-`index.html`, `styles.css`, `assets/` ve `art/` klasörlerini aynı dizin yapısıyla yükleyin. `.git`, `node_modules`, testler ve geliştirme dosyaları statik sunucu yüklemesine dahil edilmez. GitHub’a gönderim, canlı hosting dağıtımının doğrulandığı anlamına gelmez.
+`index.html`, `styles.css`, `assets/`, `books/` ve `art/` klasörlerini aynı dizin yapısıyla yükleyin. `.git`, `node_modules`, testler ve geliştirme dosyaları statik sunucu yüklemesine dahil edilmez. GitHub’a gönderim, canlı hosting dağıtımının doğrulandığı anlamına gelmez.
 
 Yerel `sunucu-guncel/` ve ZIP dosyası ayrı yükleme kopyalarıdır. `.github-publish/` ayrı Git gönderim klasörüdür; GitHub kaynaklarıyla karıştırılmamalıdır.
 
@@ -58,7 +70,7 @@ Fotoğraflar, eserler ve marka varlıkları için bu depoda yeniden kullanım li
 
 ### Overview
 
-A responsive static website with Turkish/English language switching, visit information, artist profiles, artwork filters, detail dialogs, photo galleries and WhatsApp inquiries. The coffee and books sections are being prepared. The site lists the address as Kuloğlu Mahallesi, Hacıoğlu Sokak No: 1B, Beyoğlu/İstanbul.
+A responsive static website with Turkish/English language switching, visit information, artist profiles, artwork filters, detail dialogs, photo galleries and WhatsApp inquiries. The books catalog at `/books/` is for in-store sales only. The coffee section is being prepared. The site lists the address as Kuloğlu Mahallesi, Hacıoğlu Sokak No: 1B, Beyoğlu/İstanbul.
 
 Automated checks run in GitHub Actions on every push and pull request. See [the audit report](docs/AUDIT.md) for the current verification scope. This repository grants no reuse license for photographs, artworks or brand assets; the Manrope font license is included in `assets/fonts/manrope/OFL.txt`.
 
@@ -71,6 +83,7 @@ Upload these files and folders together, preserving their structure:
 - `index.html`
 - `styles.css`
 - `assets/` (images and fonts)
+- `books/` (including local covers and inventory)
 - `art/` (`index.html`, `art.css`, `catalog.js`, `data.js`, `shop.js` and photos)
 
 Art page: `art/` (the previous `art/index.html` address remains valid). Relative links support subdirectory hosting. Open `art/index.html` explicitly when previewing without a web server.
@@ -95,7 +108,7 @@ The WhatsApp number is configured once in `whatsapp`. Product inquiries include 
 
 The catalog contains 17 photographed works: eight mosaics for Irem (M01-M03, M05-M07, M09-M10), four fish-themed watercolours for Beyza (B01-B04), and five originals for Aysegul (A01-A05). M04 is an additional photograph in the M03 gallery, not a separate artwork. M08 is not listed. Unused draft entries have been removed. Except for Beyza’s works, artwork names describe the images; they are not confirmed artist-given titles. Dimensions and exact materials have not been invented. The five new galleries use 29 original JPEGs. The hero collage and profile headers use real artwork photos; small circular images are artist portraits. Instagram links point to `@lartedibeyz`, `@atelier.tue`, and `@lulashel`.
 
-Verify that the desktop Art menu, mobile Art link and home page art card open the same page. The Art page logo and Coffee/Books/Visit links should return to the home page.
+Verify that the desktop Art menu, mobile Art link and home page art card open the same page. The Art page logo and Coffee/Visit links should return to the home page. Books opens the catalog.
 
 ## Verification
 

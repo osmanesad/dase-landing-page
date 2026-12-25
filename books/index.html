@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kitaplar · DASE Coffee</title>
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="books.css">
+  <script defer src="inventory.js"></script>
+  <script defer src="books.js"></script>
+</head>
+<body>
+  <header>
+    <a href="../" class="brand">dase <small>coffee</small></a>
+    <a href="../#visit" id="visit">DÜKKÂNA GEL ↗</a>
+    <button id="language" type="button">EN</button>
+  </header>
+  <main>
+    <section>
+      <h1>kitaplar<span>.</span></h1>
+      <div><strong id="notice">Satış şimdilik yalnızca dükkânda.</strong><br><small id="date"></small></div>
+    </section>
+    <form role="search">
+      <input type="search" id="query" placeholder="Kitap, yazar, yayınevi veya barkod" aria-label="Katalogda ara">
+      <select id="category" aria-label="Kategori"></select>
+      <label><input type="checkbox" id="stock"> <span id="only">Stoktakiler</span></label>
+      <button type="reset" id="clear">Temizle</button>
+    </form>
+    <p id="count" role="status"></p>
+    <div id="shelf"></div>
+    <button id="more">Daha fazla göster ↓</button>
+  </main>
+  <template>
+    <article>
+      <div class="cover"><span></span></div>
+      <small class="category"></small>
+      <h2></h2>
+      <div class="author"></div>
+      <div class="publisher"></div>
+      <small class="isbn"></small>
+      <footer><strong></strong><span></span></footer>
+    </article>
+  </template>
+</body>
+</html>

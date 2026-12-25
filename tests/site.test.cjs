@@ -80,8 +80,9 @@ test('home: all three Art entry points, translations and malformed saved languag
     const { dom, d, errors } = page('index.html', { saved });
     assert.equal(d.documentElement.lang, saved === 'en' ? 'en' : 'tr');
     assert.equal(d.querySelectorAll('a[href="art/"]').length, 3);
-    for (const id of ['coffee', 'books']) {
-      const card = d.getElementById(id);
+    assert.equal(d.querySelectorAll('a[href="books/"]').length, 3);
+    {
+      const card = d.getElementById('coffee');
       assert.equal(card.tagName, 'ARTICLE');
       assert(card.querySelector('.pending-signal'));
       assert(card.querySelector('.pending-copy').textContent.trim());
@@ -158,9 +159,15 @@ test('art: profiles, 17 products, filtering, all dialogs, recommendations and pr
       assert(d.querySelector('#product-description').textContent.trim());
       assert(d.querySelector('#product-payment').hidden);
       assert(d.querySelector('#product-add').hidden);
-      const message = new URL(d.querySelector('#product-whatsapp').href).searchParams.get('text');
-      assert(message.includes(artist.name));
-      assert(message.includes(d.querySelector('#product-code').textContent));
+      const contact = d.querySelector('#product-whatsapp');
+      const code = d.querySelector('#product-code').textContent;
+      if (w.DASEArtData.getWork(code).status === 'sold') {
+        assert(contact.hidden && !contact.hasAttribute('href'));
+      } else {
+        const message = new URL(contact.href).searchParams.get('text');
+        assert(message.includes(artist.name));
+        assert(message.includes(code));
+      }
       const current = d.querySelector('#product-title').textContent;
       click(d, '#related-products button');
       assert.notEqual(d.querySelector('#product-title').textContent, current);
@@ -288,10 +295,22 @@ test('in-store mosaics: actual photos, bilingual prices and availability inquiri
     click(d, `[data-lang="${language}"]`);
     click(d, '[data-artist-filter="irem"]');
     for (const product of mosaics) {
-      assert.equal(product.status, 'in-store');
       assert(fs.existsSync(path.join(root, 'art', product.image)), product.image);
       click(d, `[data-product-id="${product.id}"] button`);
       const price = d.querySelector('#product-price');
+      const card = d.querySelector('[data-product-id="' + product.id + '"]');
+      if (['M03', 'M05', 'M07', 'M10'].includes(product.id)) {
+        const label = language === 'tr' ? 'SATILDI' : 'SOLD';
+        assert.equal(card.querySelector('.sold-badge').textContent, label);
+        assert.equal(d.querySelector('#product-image .sold-badge').textContent, label);
+        assert(price.classList.contains('sold-price'));
+        assert(d.querySelector('#product-whatsapp').hidden);
+        assert(!w.DASEArtData.isAvailable(product));
+        continue;
+      }
+      assert.equal(product.status, 'in-store');
+      assert(!card.querySelector('.sold-badge'));
+      assert(!price.classList.contains('sold-price'));
       assert(price.querySelector('s').textContent.includes('450'));
       assert(price.querySelector('.store-price').textContent.includes('300'));
       assert(d.querySelector('#product-add').hidden);
@@ -397,7 +416,7 @@ test('all/available collections preserve artist filters and sold portfolios; unp
   assert(d.querySelector('[data-product-id="A01"]'));
   assert(!d.querySelector('[data-product-id="A02"]'));
   click(d, '[data-selection="available"]');
-  assert.equal(d.querySelectorAll('.product-card').length, 15);
+  assert.equal(d.querySelectorAll('.product-card').length, 11);
   assert(!d.querySelector('[data-product-id="A01"]'));
   click(d, '[data-artist-filter="aysegul"]');
   assert.equal(d.querySelectorAll('.product-card').length, 3);
@@ -599,4 +618,43 @@ test('Ayşegül: fixed prices and manually reviewed offers in both languages', (
   }
   assert.equal(errors.length, 0);
   dom.window.close();
+});
+
+test('books: public fields, search, categories, stock and language', () => {
+  const { w, d, errors } = page('books/index.html');
+  w.eval(read('books/inventory.js'));
+  w.eval(read('books/books.js'));
+  const { books } = w.DASE_BOOKS;
+  assert.equal(new Set(books.map(b => b.isbn)).size, books.length);
+  for (const b of books) {
+    assert.deepEqual(Object.keys(b).sort(), ['author','category','cover','isbn','price','publisher','stock','title']);
+    assert.match(b.isbn, /^\d{13}$/);
+    assert(b.price > 0 && Number.isInteger(b.stock) && b.stock >= 0);
+    if (b.cover) assert(fs.existsSync(path.join(root, 'books', b.cover)));
+  }
+  assert.equal(d.querySelectorAll('article').length, Math.min(24, books.length));
+  click(d, '#more');
+  assert.equal(d.querySelectorAll('article').length, Math.min(48, books.length));
+  const query = d.querySelector('#query');
+  const update = () => query.dispatchEvent(new w.Event('input', { bubbles: true }));
+  query.value = '978-975-07-1853-3';
+  update();
+  assert.equal(d.querySelector('h2').textContent, '1984');
+  query.value = 'orwell 1984';
+  update();
+  assert.equal(d.querySelector('.author').textContent, 'George Orwell');
+  const category = d.querySelector('#category');
+  category.value = 'Şiir';
+  update();
+  assert.equal(d.querySelector('article'), null);
+  query.value = '';
+  update();
+  assert.equal(d.querySelector('.category').textContent, 'Şiir');
+  click(d, '#language');
+  assert.equal(d.querySelector('.category').textContent, 'Poetry');
+  category.value = '';
+  click(d, '#stock');
+  assert.equal(d.querySelector('#count').textContent, books.filter(b => b.stock).length + ' books');
+  assert.deepEqual(errors, []);
+  w.close();
 });

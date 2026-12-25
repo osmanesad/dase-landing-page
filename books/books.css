@@ -1,0 +1,48 @@
+@font-face{font-family:Manrope;src:url(../assets/fonts/manrope/Manrope-VariableFont_wght.ttf) format("truetype");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f2efe7;color:#11110f;font:16px Manrope,Arial,sans-serif;--line:1px solid #11110f40}
+header,main{padding:0 clamp(16px,4vw,70px)}
+header,section,form,label,footer{display:flex;align-items:center;gap:16px}
+header{height:70px;border-bottom:var(--line);font:12px monospace}
+a,button{color:inherit;text-underline-offset:4px}
+.brand{font:600 24px Manrope;letter-spacing:-.05em;margin-right:auto;text-decoration:none}
+.brand small{font-size:10px;letter-spacing:.06em;vertical-align:middle}
+section,footer{justify-content:space-between;flex-wrap:wrap}
+section{padding:5vw 0;align-items:end}
+h1{margin:0;font-size:clamp(64px,10vw,154px);line-height:1;letter-spacing:-.08em}
+h1 span{color:#e9834d}
+button,input,select{font:inherit;background:transparent;border:none;color:inherit;cursor:pointer}
+button{text-decoration:underline;padding:10px 0}
+form{padding:16px 0;border-block:var(--line);flex-wrap:wrap;font-size:14px}
+input[type=search],select{border:var(--line);padding:14px;max-width:100%;min-width:0}
+input[type=search]{flex:1 1 300px;cursor:text}
+label{gap:5px}
+input{accent-color:#344c40}
+#count,small,footer span{font:12px/1.5 monospace}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:36px 2vw;padding-bottom:36px}
+article{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.cover{background:#e7e2d8;aspect-ratio:1.1;display:grid;place-items:center;position:relative;margin-bottom:14px}
+.cover span,.cover img{height:80%;position:absolute;box-shadow:3px 5px 9px #0002}
+.cover span{width:52%;background:#344c40;color:white;padding:10% 6%;font-weight:700;overflow:hidden;border-left:5px solid #0002}
+article:nth-child(3n) .cover span{background:#a24225}
+article:nth-child(3n+2) .cover span{background:#333544}
+.cover img{max-width:90%;object-fit:contain}
+.category{color:#344c40}
+h2{font-size:21px;letter-spacing:-.04em;margin:6px 0}
+.publisher,.isbn,#date{color:#585750}
+.publisher{font-size:14px}
+.isbn{margin:6px 0 15px}
+footer{border-top:var(--line);padding-top:10px;margin-top:auto;gap:4px}
+.sold{color:#9c3516}
+#more{display:block;margin:0 auto 50px;background:#344c40;color:white;padding:16px 32px;text-decoration:none}
+[hidden]{display:none!important}
+@media(max-width:600px){
+  #shelf{grid-template-columns:repeat(2,1fr);gap:28px 12px}
+  h2{font-size:17px}
+  article{font-size:14px}
+  .cover{aspect-ratio:.8}
+  .cover span{width:72%;font-size:13px}
+  select,input[type=search]{width:100%;font-size:16px}
+  section{padding:36px 0}
+  header{gap:10px;font-size:11px}
+}

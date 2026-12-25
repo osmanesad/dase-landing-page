@@ -130,7 +130,7 @@
       .section-head{margin-bottom:46px}
     }
     @media(max-width:600px){
-      header{padding:14px 20px}.brand{font-size:22px}main{padding-top:58px}
+      .mobile-art{margin-right:6px}.lang{font-size:10px}header{padding:14px 16px}.brand{font-size:22px}main{padding-top:58px}
       .hero-main{min-height:68vh;padding-top:55px;padding-bottom:28px}
       h1{font-size:clamp(78px,24vw,140px);letter-spacing:-.09em}
       .hero-bottom{grid-template-columns:1fr;gap:16px}
@@ -153,11 +153,12 @@
     <nav class="mono" aria-label="Ana menü">
       <a href="#about" data-i18n="navAbout">HAKKIMIZDA</a>
       <a href="#coffee" data-i18n="navCoffee">KAHVE</a>
-      <a href="#books" data-i18n="navBooks">KİTAPLAR</a>
+      <a href="books/" data-i18n="navBooks">KİTAPLAR</a>
       <a href="art/" data-i18n="navArt">SANAT</a>
       <a href="#visit" data-i18n="navVisit">ZİYARET</a>
     </nav>
     <div class="lang mono" aria-label="Dil seçimi">
+      <a class="mobile-art" href="books/" data-i18n="navBooks">KİTAPLAR</a>
       <a class="mobile-art" href="art/" data-i18n="navArt">SANAT</a>
       <button type="button" data-lang="tr" aria-pressed="true">TR</button>
       <span class="lang-separator" aria-hidden="true">/</span>
@@ -203,7 +204,7 @@
       </div>
       <div class="cards">
         <article class="card" id="coffee"><span class="card-no">01.1</span><div><h3 data-i18n="coffeeTitle">kahve</h3><p data-i18n="coffeeCopy">Espresso, V60 ve özenle seçilmiş çekirdekler.</p></div><div class="card-pending"><span class="pending-label"><span class="pending-signal" aria-hidden="true"></span><span data-i18n="preparing">HAZIRLANIYOR</span></span><p class="pending-copy" data-i18n="coffeePreparing">Menü ve çekirdek detayları yakında.</p></div></article>
-        <article class="card" id="books"><span class="card-no">01.2</span><div><h3 data-i18n="booksTitle">kitaplar</h3><p data-i18n="booksCopy">Edebiyat, sanat ve tasarımdan bir seçki.</p></div><div class="card-pending"><span class="pending-label"><span class="pending-signal" aria-hidden="true"></span><span data-i18n="preparing">HAZIRLANIYOR</span></span><p class="pending-copy" data-i18n="booksPreparing">Raflardan öneriler yakında.</p></div></article>
+        <a class="card" id="books" href="books/"><span class="card-no">01.2</span><div><h3 data-i18n="booksTitle">kitaplar</h3><p data-i18n="booksCopy">Rafları keşfet. Satış şimdilik yalnızca dükkânda.</p></div><span class="arrow-icon" aria-hidden="true"></span></a>
         <a class="card" id="art" href="art/"><span class="card-no">01.3</span><div><h3 data-i18n="artTitle">sanat</h3><p data-i18n="artCopy">Beyza’nın suluboyaları, İrem’in mozaikleri, Ayşegül’ün soyut çalışmaları.</p></div><span class='arrow-icon' aria-hidden='true'></span></a>
       </div>
     </section>
@@ -270,7 +271,7 @@
         title: "DASE Coffee — Beyoğlu, İstanbul",
         description: "DASE Coffee — Beyoğlu, İstanbul'da kahve, kitap ve sanat.",
         navAbout: "HAKKIMIZDA", navCoffee: "KAHVE", navBooks: "KİTAPLAR", navArt: "SANAT", navVisit: "ZİYARET",
-        preparing: "HAZIRLANIYOR", coffeePreparing: "Menü ve çekirdek detayları yakında.", booksPreparing: "Raflardan öneriler yakında.",
+        preparing: "HAZIRLANIYOR", coffeePreparing: "Menü ve çekirdek detayları yakında.",
         heroEyebrow: "BEYOĞLU, İSTANBUL · KAHVE, KİTAP, SANAT",
         heroCopy: "Kahve içmek, kitap karıştırmak ve biraz daha kalmak için.",
         heroMeta: "KAHVE / KİTAP / SANAT<br>ATÖLYELER / OBJELER / İNSANLAR",
@@ -279,7 +280,7 @@
         ticker: "<span class='ticker-group'>KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · </span><span class='ticker-group' aria-hidden='true'>KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · KAHVE · KİTAPLAR · SANAT · BEYOĞLU · </span>",
         aboutLabel: "01 / DASE COFFEE", aboutTitle: "Tek bir şey olmaya çalışmıyoruz.",
         coffeeTitle: "kahve", coffeeCopy: "Espresso, V60 ve özenle seçilmiş çekirdekler.",
-        booksTitle: "kitaplar", booksCopy: "Edebiyat, sanat ve tasarımdan bir seçki.",
+        booksTitle: "kitaplar", booksCopy: "Rafları keşfet. Satış şimdilik yalnızca dükkânda.",
         artTitle: "sanat", artCopy: "Beyza’nın suluboyaları, İrem’in mozaikleri, Ayşegül’ün soyut çalışmaları.",
         noteLabel: "02 / BİR NOT", noteTitle: "Bir yere sadece kahve içmek için gitmeyiz.",
         stayLonger: "biraz<br>daha<br>kal.", manifestoCopy: "Bir kitaba dal, bir eseri keşfet. Burada acele yok.",
@@ -292,7 +293,7 @@
         title: "DASE Coffee — Beyoğlu, Istanbul",
         description: "DASE Coffee — coffee, books and art in Beyoğlu, Istanbul.",
         navAbout: "ABOUT", navCoffee: "COFFEE", navBooks: "BOOKS", navArt: "ART", navVisit: "VISIT",
-        preparing: "COMING SOON", coffeePreparing: "Menu and bean details coming soon.", booksPreparing: "Recommendations from our shelves, coming soon.",
+        preparing: "COMING SOON", coffeePreparing: "Menu and bean details coming soon.",
         heroEyebrow: "BEYOĞLU, ISTANBUL · COFFEE, BOOKS, ART",
         heroCopy: "A place for coffee, browsing books and staying a little longer.",
         heroMeta: "COFFEE / BOOKS / ART<br>WORKSHOPS / OBJECTS / PEOPLE",
@@ -301,7 +302,7 @@
         ticker: "<span class='ticker-group'>COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · </span><span class='ticker-group' aria-hidden='true'>COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · COFFEE · BOOKS · ART · BEYOĞLU · </span>",
         aboutLabel: "01 / DASE COFFEE", aboutTitle: "We are not trying to be just one thing.",
         coffeeTitle: "coffee", coffeeCopy: "Espresso, V60 and carefully selected beans.",
-        booksTitle: "books", booksCopy: "A selection of literature, art and design.",
+        booksTitle: "books", booksCopy: "Explore our shelves. Available in store only.",
         artTitle: "art", artCopy: "Watercolours by Beyza, mosaics by İrem and abstract works by Ayşegül.",
         noteLabel: "02 / A NOTE", noteTitle: "We do not go somewhere just to drink coffee.",
         stayLonger: "stay<br>a little<br>longer.", manifestoCopy: "Get lost in a book. Discover a work of art. There’s no rush.",

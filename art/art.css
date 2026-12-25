@@ -406,3 +406,29 @@ img[src*="photos/aysegul/"]:is([src*="-04-eser-"], [src*="-05-eser-"]) {
 }
 .sale-price { display: block; font-size: 1.05em; color: var(--ink); }
 .product-actions #work-offer { width: 100%; min-width: 0; margin: 0; }
+
+/* Keep the artwork visible and the sale status legible on any photograph. */
+.product-media:has(.sold-badge) { position: relative; }
+.sold-badge {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 0;
+  pointer-events: none;
+  padding: 9px 15px;
+  background: #922f20;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .105em;
+  line-height: 1.2;
+  box-shadow: 0 2px 6px #25171033;
+}
+.product-card .sold-badge ~ img { filter: saturate(.48); }
+.product-body > p.sold-price, #product-price.sold-price {
+  color: #922f20;
+  font-weight: 800;
+  font-size: 16px;
+}
+#product-image .sold-badge { font-size: clamp(16px, 3vw, 21px); padding: 12px 20px; }
+:is(.related-card, .artist-featured) .sold-badge { top: 6px; font-size: 10px; padding: 6px 8px; }
