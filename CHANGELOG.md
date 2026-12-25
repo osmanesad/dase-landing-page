@@ -1,5 +1,11 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Sanat sayfasını genişliğe yayma
+
+- Sanat ana içeriğindeki 1280 piksel sınırı kaldırıldı. Başlık, sekmeler, eserler, sanatçılar ve workshop alanları mevcut kenar boşluklarıyla sayfaya yayılır.
+- Dört eserlik seçki masaüstünde tek sıra, 1100 piksel ve altında iki sütun halinde dengelendi. Ana sayfa ve kitap tasarımlarına dokunulmadı.
+- Türkçe/İngilizce, 320–1920 piksel aralığında 14 tarayıcı senaryosu geçti; yatay taşma saptanmadı.
+
 ## 26 Aralık 2026 — Son genel tasarım katmanını geri alma
 
 - Kullanıcının özgün DASE görünümüne dönme isteğiyle ana sayfayı küçülten, menü/alt alanı değiştiren ve bütün sayfalara yeni ölçüler uygulayan son genel düzenleme geri alındı.

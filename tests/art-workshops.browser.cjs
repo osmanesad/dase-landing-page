@@ -16,7 +16,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     const contentType={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ttf':'font/ttf'}[path.extname(file)];
     return route.fulfill({body:fs.readFileSync(file),contentType});
   });
-  for(const width of [320,390,600,768,1024,1440])for(const lang of ['tr','en']) {
+  for(const width of [320,390,600,768,1024,1440,1920])for(const lang of ['tr','en']) {
     await page.setViewportSize({width,height:950});
     await page.goto('https://dase.test/art/');
     await page.locator(`[data-lang="${lang}"]`).click();
@@ -25,6 +25,13 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await page.locator('[role=tabpanel]:visible').count(),1);
     assert(await page.locator('#koleksiyon').isVisible());
     assert(await page.locator('#sanatci').isHidden());
+    const layout=await page.evaluate(()=>({
+      mainWidth:document.querySelector('main').getBoundingClientRect().width,
+      pageWidth:document.documentElement.clientWidth,
+      columns:getComputedStyle(document.querySelector('.product-grid')).gridTemplateColumns.split(' ').length
+    }));
+    assert(Math.abs(layout.mainWidth-layout.pageWidth)<2,'Art must use the full page width');
+    assert.equal(layout.columns,width>1100?4:2,'Four preview artworks must form complete rows');
     if([390,1440].includes(width))await page.screenshot({path:path.join(out,`tabs-${width}-${lang}.png`),fullPage:true});
     await page.locator('.art-navigation a[href="#sanatci"]').click();
     const preview=await page.locator('.artist-featured').first().boundingBox();
