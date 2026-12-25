@@ -14,7 +14,7 @@
     for(const button of document.querySelectorAll('[data-books-lang]')) button.setAttribute('aria-pressed',String(button.dataset.booksLang===(en?'en':'tr')));
     get('back').textContent = en ? '← Back to books' : '← Kitaplara dön';
     get('visit').textContent = en ? 'Visit' : 'Ziyaret';
-    for(const a of document.querySelectorAll('[data-nav]')) a.textContent = (en ? {home:'Home',coffee:'Coffee',books:'Books',art:'Art',visit:'Visit'} : {home:'Ana sayfa',coffee:'Kahve',books:'Kitaplar',art:'Sanat',visit:'Ziyaret'})[a.dataset.nav];
+    for(const a of document.querySelectorAll('[data-nav]')) a.textContent = (en ? {home:'Home',coffee:'Coffee',books:'Books',art:'Art',workshops:'Workshops',visit:'Visit'} : {home:'Ana sayfa',coffee:'Kahve',books:'Kitaplar',art:'Sanat',workshops:'Workshop',visit:'Ziyaret'})[a.dataset.nav];
     get('detail-notice').textContent = en ? 'Browse and buy this book in store at DASE.' : 'Bu kitabı DASE’de inceleyebilir ve satın alabilirsin.';
     get('detail-price').textContent = new Intl.NumberFormat(en ? 'en-GB' : 'tr-TR', {style:'currency', currency:'TRY',maximumFractionDigits:2}).format(book.price);
     get('detail-stock').textContent = book.stock ? (en ? book.stock + ' in stock' : book.stock + ' adet stokta') : (en ? 'Sold out' : 'Tükendi');

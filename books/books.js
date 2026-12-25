@@ -183,7 +183,7 @@
     for(const button of document.querySelectorAll('[data-books-lang]')) button.setAttribute('aria-pressed',String(button.dataset.booksLang===(en?'en':'tr')));
     get('notice').textContent = en ? 'Available in store only.' : 'Satış şimdilik yalnızca dükkânda.';
     get('visit').textContent = en ? 'Visit' : 'Ziyaret';
-    for(const a of document.querySelectorAll('[data-nav]')) a.textContent = (en ? {home:'Home',coffee:'Coffee',books:'Books',art:'Art',visit:'Visit'} : {home:'Ana sayfa',coffee:'Kahve',books:'Kitaplar',art:'Sanat',visit:'Ziyaret'})[a.dataset.nav];
+    for(const a of document.querySelectorAll('[data-nav]')) a.textContent = (en ? {home:'Home',coffee:'Coffee',books:'Books',art:'Art',workshops:'Workshops',visit:'Visit'} : {home:'Ana sayfa',coffee:'Kahve',books:'Kitaplar',art:'Sanat',workshops:'Workshop',visit:'Ziyaret'})[a.dataset.nav];
     get('filter-jump').textContent=en?'Back to filters ↑':'Filtrelere dön ↑';
     get('date').textContent = (en ? 'Stock as of ' : 'Stok tarihi ') + new Date(updated+'T12:00').toLocaleDateString(en?'en-GB':'tr-TR',{dateStyle:'long'});
     get('only').textContent = en ? 'In stock' : 'Stoktakiler';
