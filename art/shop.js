@@ -235,7 +235,7 @@ function renderArtists() {
     works.type = "button";
     works.setAttribute("aria-label", artist.name + " · " + labels.viewWorks);
     works.addEventListener("click", () => selectArtist(artist.id));
-    content.append(element("p", "eyebrow", localized(artist.medium)), identity, element("p", "artist-bio", localized(artist.bio)), works);
+    content.append(identity, element("p", "eyebrow", localized(artist.medium)), element("p", "artist-bio", localized(artist.bio)), works);
     const workshop = element("a", "artist-workshop", language === "tr" ? "Workshop günü iste" : "Request a workshop date");
     workshop.href = "#workshops";
     workshop.addEventListener("click", () => {

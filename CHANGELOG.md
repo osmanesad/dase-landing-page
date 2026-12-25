@@ -1,5 +1,11 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Sanatçı profilinde görsel/metin dengesi
+
+- Sanatçı kartlarında masaüstünde eser solda, isim/biyografi/bağlantılar sağda yer alır. Büyük, metnin üstüne yığılan görseller kaldırıldı; isim, malzeme, biyografi ve eylem sırası netleştirildi.
+- Tabletlerde kartlar tek sütuna, mobilde üstte 180 piksel görsel ve altta bilgi düzenine geçer. Tam genişlik ve sade yeni sanatçı duyurusu korunur.
+- 30 uygulama testi ve iki dilde 14 mobil/masaüstü tarayıcı senaryosu geçti.
+
 ## 26 Aralık 2026 — Sanat sayfasını genişliğe yayma
 
 - Sanat ana içeriğindeki 1280 piksel sınırı kaldırıldı. Başlık, sekmeler, eserler, sanatçılar ve workshop alanları mevcut kenar boşluklarıyla sayfaya yayılır.

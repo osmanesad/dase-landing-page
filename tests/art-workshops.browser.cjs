@@ -35,7 +35,10 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     if([390,1440].includes(width))await page.screenshot({path:path.join(out,`tabs-${width}-${lang}.png`),fullPage:true});
     await page.locator('.art-navigation a[href="#sanatci"]').click();
     const preview=await page.locator('.artist-featured').first().boundingBox();
-    assert(preview.height>200 && preview.width/preview.height<1.3,'Artist artwork must fill the card instead of a narrow strip');
+    const artistCopy=await page.locator('.artist-profile-copy').first().boundingBox();
+    assert(preview.height<=420,'Artist preview must not dominate the profile');
+    if(width>600)assert(artistCopy.x>=preview.x+preview.width-2,'Desktop profile must place image and text side by side');
+    else assert(preview.height<=180 && artistCopy.y>=preview.y+preview.height-2,'Mobile preview must stay compact above the text');
     assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)));
     const proportions=await page.evaluate(()=>{
       const grid=document.querySelector('.artist-profiles').getBoundingClientRect();
