@@ -8,7 +8,7 @@ Sanat sayfasında tablet isim bölünmeleri, düğme hizaları, gereksiz biyogra
 
 Aşağıdaki `5786079` referansı satış altyapısının temel commit’idir; devam ederken `main` dalının güncel halini kullan.
 
-Bu belge, başka bir bilgisayardaki Codex oturumunun çalışmaya devam edebilmesi için hazırlanmıştır. Son uygulama çalışması sanat bölümünü orijinal eser satışına ve kişiye özel siparişlere hazırladı. **Satış henüz açılmadı.**
+Bu belge, başka bir bilgisayardaki Codex oturumunun çalışmaya devam edebilmesi için hazırlanmıştır. Son uygulama çalışması sanat bölümünü orijinal eser satışına ve kişiye özel siparişlere hazırladı. **Ayşegül’ün eserleri artık teklifle satışta.**
 
 ## Depo ve referans sürüm
 
@@ -60,7 +60,7 @@ Korunacaklar:
 - Krem, adaçayı yeşili, sıcak turuncu renkler; minimal galeri kimliği.
 - Türkçe ve İngilizce destek.
 - Mobil/masaüstü uyumluluğu.
-- Mevcut 15 eser, gerçek fotoğrafları ve sanatçı profilleri.
+- Mevcut 17 eser, gerçek fotoğrafları ve sanatçı profilleri.
 - Beyza ve İrem’in mevcut satış koşulları.
 - Ana sayfa, kahve ve kitap alanlarına gereksiz müdahale yapılmaması.
 - Eser fotoğraflarının yapay zekâyla yeniden üretilmemesi veya değiştirilmemesi.
@@ -69,19 +69,19 @@ Korunacaklar:
 
 ### Ayşegül — @lulashel
 
-- Üç orijinal tuval: `A01`, `A02`, `A03`.
-- Önceden “satılık değil” olarak gösteriliyordu.
-- Artık `coming-soon` / **Yakında** durumundalar.
-- Satın alma talepleri kapalı.
-- Fiyat, kesin ölçü/malzeme ve diğer eksik bilgiler uydurulmadı.
-- Mevcut başlıklar betimleyici; sanatçı tarafından onaylanmış eser adı olmadıkları belirtiliyor.
-- Bilgi alma ve ayrı özel çalışma talebi mümkün.
+- A01–A05, arşivdeki Eser_01–05 sırasıyla eşleşiyor. 29 fotoğraf ve betimleyici başlık kullanıldı.
+- Teklifler WhatsApp üzerinden iletilir. Sanatçıya Instagram üzerinden ulaşılabilir.
+- Eserler DASE’de görülebilir. Türkiye içine güvenli paketlemeyle gönderilebilir.
 
 ### Beyza — @lartedibeyz
 
 - Dört suluboya: `B01–B04`.
 - `in-store` durumu korundu.
-- Fiyat için dükkâna ziyaret yönlendirmesi var; fiyat eklenmedi.
+- Canlı katalogdaki onaylı adlar ve fiyatlar yerel sürüme aktarıldı. Satın alma dükkânda, WhatsApp üzerinden uygunluk soruluyor.
+- B01 — Not in the mood — 7.000 TL
+- B02 — scorpionfish — 9.500 TL
+- B03 — red betta — 9.500 TL
+- B04 — blue way — 4.500 TL
 
 ### İrem — @atelier.tue
 
@@ -165,5 +165,3 @@ Henüz veritabanı kurulmadı ve mevcut Supabase projelerine müdahale edilmedi.
 Önceki çalışma alanında proje kökü doğrudan Git deposu değildi; `.github-publish/` ayrı Git çalışma kopyasıydı. Gönderim oradan yapıldı. Yeni bilgisayarda GitHub’dan doğrudan klonlayarak normal depo kökünde çalışılabilir.
 
 `sunucu-guncel/` ve `sunucu-guncel.zip` yerel olarak güncellendi; GitHub’da takip edilmiyor. Yeni bilgisayarda gerekiyorsa güncel kaynaklardan yeniden oluştur.
-
-**Devam ederken Ayşegül’ün eserlerini kendiliğinden satışa açma. Gerçek fiyatlar, sanatçı izinleri, eser bilgileri ve satış koşulları kullanıcı tarafından sağlanana kadar “Yakında” durumunu koru.**

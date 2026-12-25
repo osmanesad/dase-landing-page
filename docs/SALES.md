@@ -4,7 +4,7 @@
 
 ### Bu sürüm
 
-Mevcut 15 eser, fotoğrafları ve üç sanatçı korunur. Ayşegül’ün A01–A03 eserleri `coming-soon`; Beyza ve İrem’in `in-store` koşulları aynıdır. Online sepet/ödeme anahtarı `ordersEnabled: false` kalır. Ana sayfa, kahve ve kitap bölümleri bu değişiklikte düzenlenmedi.
+Mevcut 17 eser, fotoğrafları ve üç sanatçı korunur. Ayşegül’ün A01–A05 eserleri `open-to-offers`; Beyza ve İrem’in `in-store` koşulları aynıdır. Online sepet/ödeme anahtarı `ordersEnabled: false` kalır. Ana sayfa, kahve ve kitap bölümleri bu değişiklikte düzenlenmedi.
 
 `art/catalog.js` tek merkezi, herkese açık veri kaynağıdır. `art/data.js` yayınlanmış eserleri listeleme, kodla bulma ve satışa uygunluğu değerlendirme işlemlerini ayırır. `art/shop.js` sunumu ve etkileşimleri yönetir. Veritabanı veya Supabase projesi oluşturulmadı/değiştirilmedi.
 
@@ -34,6 +34,7 @@ Boş/kararlaştırılmamış bilgiler, hikâye ve teslim bölümleri gösterilme
 
 | Değer | Ziyaretçiye gösterilen durum | Satın alma talebi |
 | --- | --- | --- |
+| `open-to-offers` | Teklif ver | DASE ekibi WhatsApp üzerinden değerlendirir |
 | `coming-soon` | Yakında / Coming Soon | Kapalı; yalnızca bilgi veya ayrı özel sipariş |
 | `available` | Satışta / Available | Tüm onaylar ve stok tamamlanmışsa WhatsApp |
 | `reserved` | Rezerve / Reserved | Kapalı |
@@ -43,7 +44,7 @@ Boş/kararlaştırılmamış bilgiler, hikâye ve teslim bölümleri gösterilme
 
 WhatsApp satın alma talebi; `published`, `available`, `saleApproved: true`, `priceApproved: true`, gerçek fotoğraf, pozitif tam sayı fiyat ve pozitif tam sayı stok gerektirir. `ordersEnabled` bunun için açılmaz. Mesaj; eser adı, sanatçı, kod, fiyat ve doğrudan bağlantıyı içerir. Talep ödeme ya da rezervasyon değildir. Sepet/ödeme altyapısı korunur ama bu sürümde devre dışıdır.
 
-Ayşegül için gerçek bilgiler ve satış izni geldikten sonra ilgili alanlar doğrulanarak doldurulmalı; ancak bundan sonra durum `available` yapılmalı. Bu sürüm, bu izinlerin alındığı veya eserlerin satışa açıldığı anlamına gelmez.
+Teklif WhatsApp’ta gönderilir. Instagram ve WhatsApp mesajları kullanıcı tarafından değiştirilebilir. Teklif, ödeme veya rezervasyon oluşturmaz.
 
 ### Gelecekte Supabase
 
@@ -53,7 +54,7 @@ Rezervasyon, satış kaydı, sanatçı komisyon oranları, işletme finansı ve 
 
 ## English
 
-This release retains all 15 works and original photos. Ayşegül’s A01–A03 are `coming-soon`; Beyza/İrem retain their in-store conditions. Basket and payment infrastructure remains disabled. No database or Supabase project was created or changed.
+This release retains all 17 works and original photos. Ayşegül’s A01–A05 are `open-to-offers`; Beyza/İrem retain their in-store conditions. Basket and payment infrastructure remains disabled. No database or Supabase project was created or changed.
 
 `catalog.js` is the public snapshot. `data.js` exposes listing, lookup and sale-eligibility rules; `shop.js` handles the interface. Records support bilingual titles/descriptions/stories, artist IDs, year, centimetre dimensions, technique/materials, frame/signature/certificate states, approved prices in kurus, galleries, sale/publication states, commission eligibility and confirmed fulfillment options. Unknown fields/sections are hidden. Descriptive headings are not presented as artist-approved titles.
 

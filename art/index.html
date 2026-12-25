@@ -6,11 +6,11 @@
   <meta name="description" content="DASE’de sanat: özgün eserler, üç sanatçı ve sana özel çalışmalar.">
   <title>Sanat — DASE Coffee</title>
   <link rel="icon" href="../assets/favicon.png?v=1" type="image/png">
-  <link rel="stylesheet" href="art.css?v=20261225-proportions">
-  <link rel="stylesheet" href="../assets/warmth.css?v=20261225-orange">
-  <script src="catalog.js?v=20261225-copy" defer></script>
-  <script src="data.js?v=20261225-platform" defer></script>
-  <script src="shop.js?v=20261225-proportions" defer></script>
+  <link rel="stylesheet" href="art.css?v=20261225-direct">
+  <link rel="stylesheet" href="../assets/warmth.css?v=20261225-direct">
+  <script src="catalog.js?v=20261225-direct" defer></script>
+  <script src="data.js?v=20261225-direct" defer></script>
+  <script src="shop.js?v=20261225-direct" defer></script>
 </head>
 <body class="art-page">
   <header class="site-header">
@@ -47,7 +47,7 @@
     <aside class="preparation-notice" aria-labelledby="preparation-title">
       <p class="eyebrow"><span class="preparation-signal" aria-hidden="true"></span><span data-copy="preparationLabel">DASE’DE SANAT</span></p>
       <div><h2 id="preparation-title" data-copy="preparationTitle">Üç sanatçı, aynı buluşma noktası.</h2>
-      <p data-copy="preparationCopy">Beyza’nın suluboyaları dükkânda; fiyat için uğra. İrem’in mozaikleri DASE’de 300 TL. Ayşegül’ün üç tuvali satışa hazırlanıyor: yakında.</p></div>
+      <p data-copy="preparationCopy">Beyza’nın suluboyaları dükkânda. İrem’in mozaikleri DASE’de 300 TL. Ayşegül’ün eserlerini DASE’de görebilir, WhatsApp üzerinden satın alma talebi veya teklif iletebilirsin.</p></div>
     </aside>
     <section class="hero" aria-labelledby="title">
       <div class="hero-copy">
@@ -58,7 +58,7 @@
         <a class="action" href="#ozel-siparis" data-copy="commissionLink">Sana özel bir resim</a></div>
       </div>
       <figure class="hero-art">
-        <div class="studio-collage real-collage" aria-hidden="true"><img class="hero-watercolor" src="photos/beyza/b01.jpg" alt="" width="1289" height="1268"><img class="hero-canvas" src="photos/aysegul/aysegul-eser-02.webp" alt=""><img class="hero-mosaic" src="photos/irem/m01.jpg" alt=""></div>
+        <div class="studio-collage real-collage" aria-hidden="true"><img class="hero-watercolor" src="photos/beyza/b01.jpg" alt="" width="1289" height="1268"><img class="hero-canvas" src="photos/aysegul/aysegul-02-katalog-dsc06150.jpg" alt=""><img class="hero-mosaic" src="photos/irem/m01.jpg" alt=""></div>
         <figcaption data-copy="illustration">Beyza · İrem · Ayşegül — DASE’den bir seçki</figcaption>
       </figure>
     </section>
@@ -139,6 +139,12 @@
     <button id="product-add" class="action primary" type="button" data-copy="add">Sepete ekle</button>
     <a id="product-payment" class="action primary" target="_blank" rel="noopener noreferrer" hidden data-copy="pay">Ödeme linkiyle satın al</a>
     <a id="product-whatsapp" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="askProduct">WhatsApp’tan bilgi al</a>
+    <form id="work-offer" hidden>
+      <label for="offer-amount" id="offer-label"></label>
+      <p id="offer-help"></p>
+      <input id="offer-amount" type="number" inputmode="numeric" min="1" step="1" required aria-describedby="offer-help">
+      <button class="action primary" id="offer-send" type="submit"></button>
+    </form>
     <a id="product-instagram" class="action" target="_blank" rel="noopener noreferrer" hidden data-copy="moreOnInstagram">Instagram’da diğer çalışmalar</a>
     <a id="product-commission" class="action" href="#ozel-siparis" hidden data-copy="commissionNav">Özel Eser Siparişi</a>
     <a class="action" href="../index.html#visit" data-copy="visitDase">DASE’de yakından gör</a>

@@ -14,8 +14,8 @@ window.DASE_ART = {
         "en": "Watercolour · Works on paper"
       },
       "bio": {
-        "tr": "Beyza’nın balık temalı suluboyalarını DASE’de görebilir, fiyatını öğrenip satın alabilirsin. Özel bir çalışma için bize yaz.",
-        "en": "See Beyza’s fish-themed watercolours at DASE. Visit for prices and purchases, or ask us about a commission."
+        "tr": "Beyza’nın balık temalı suluboyaları DASE’de. Eserleri dükkânda görebilir ve satın alabilirsin. Özel bir çalışma için bize yaz.",
+        "en": "Beyza’s fish-themed watercolours are at DASE. See and purchase the works in store, or ask us about a commission."
       },
       "commissionAvailable": true
     },
@@ -42,12 +42,12 @@ window.DASE_ART = {
       "instagram": "https://www.instagram.com/lulashel/",
       "profileImage": "photos/artists/aysegul-profile.jpg",
       "medium": {
-        "tr": "Tuval · Farklı materyaller",
-        "en": "Canvas · Mixed materials"
+        "tr": "Tuval ve kâğıt",
+        "en": "Canvas and paper"
       },
       "bio": {
-        "tr": "Ayşegül’ün üç tuvali DASE’de sergileniyor. Satış bilgileri yakında. Sana özel bir çalışma için bize yaz.",
-        "en": "Three of Ayşegül’s canvases are on view at DASE. Sales details coming soon. Contact us about a commission."
+        "tr": "Ayşegül’ün beş özgün eserini DASE’de görebilirsin. Satın almak için Ayşegül’e Instagram’dan yaz veya DASE’ye teklifini ilet.",
+        "en": "See five original works by Ayşegül at DASE. To buy a piece, message her on Instagram or send DASE an offer."
       },
       "commissionAvailable": true
     }
@@ -590,17 +590,17 @@ window.DASE_ART = {
       "category": "watercolor",
       "status": "in-store",
       "name": {
-        "tr": "Yeşil balık",
-        "en": "Green fish"
+        "tr": "Not in the mood",
+        "en": "Not in the mood"
       },
       "description": {
-        "tr": "Beyza’nın balık temalı suluboya çalışmalarından. Bu eseri DASE Coffee’de görebilir, fiyatını öğrenebilir ve dükkândan satın alabilirsin. Diğer çalışmalarını Instagram hesabında keşfedebilir, sana özel bir çalışma için DASE’ye WhatsApp’tan veya Beyza’ya Instagram’dan ulaşabilirsin.",
-        "en": "A fish-themed watercolour by Beyza. See this work at DASE Coffee, ask for its price and purchase it in store. Explore more on her Instagram and contact DASE on WhatsApp or Beyza on Instagram for a commission."
+        "tr": "Beyza’nın balık temalı suluboya eseri. DASE’de yakından görebilir ve dükkândan satın alabilirsin.",
+        "en": "A fish-themed watercolour by Beyza. See it at DASE and purchase in store."
       },
       "image": "photos/beyza/b01.jpg",
       "images": [],
       "size": "",
-      "priceKurus": null,
+      "priceKurus": 700000,
       "stock": 0,
       "photoEdgeColors": [
         "#e0dace",
@@ -623,7 +623,7 @@ window.DASE_ART = {
         ]
       ],
       "publicationStatus": "published",
-      "nameConfirmed": false,
+      "nameConfirmed": true,
       "year": null,
       "widthCm": null,
       "heightCm": null,
@@ -642,7 +642,7 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
+      "priceApproved": true,
       "saleApproved": false,
       "commissionAvailable": true,
       "fulfillment": {
@@ -658,17 +658,17 @@ window.DASE_ART = {
       "category": "watercolor",
       "status": "in-store",
       "name": {
-        "tr": "Turuncu balık",
-        "en": "Orange fish"
+        "tr": "scorpionfish",
+        "en": "scorpionfish"
       },
       "description": {
-        "tr": "Beyza’nın balık temalı suluboya çalışmalarından. Bu eseri DASE Coffee’de görebilir, fiyatını öğrenebilir ve dükkândan satın alabilirsin. Diğer çalışmalarını Instagram hesabında keşfedebilir, sana özel bir çalışma için DASE’ye WhatsApp’tan veya Beyza’ya Instagram’dan ulaşabilirsin.",
-        "en": "A fish-themed watercolour by Beyza. See this work at DASE Coffee, ask for its price and purchase it in store. Explore more on her Instagram and contact DASE on WhatsApp or Beyza on Instagram for a commission."
+        "tr": "Beyza’nın balık temalı suluboya eseri. DASE’de yakından görebilir ve dükkândan satın alabilirsin.",
+        "en": "A fish-themed watercolour by Beyza. See it at DASE and purchase in store."
       },
       "image": "photos/beyza/b02.jpg",
       "images": [],
       "size": "",
-      "priceKurus": null,
+      "priceKurus": 950000,
       "stock": 0,
       "photoEdgeColors": [
         "#d8cec2",
@@ -691,7 +691,7 @@ window.DASE_ART = {
         ]
       ],
       "publicationStatus": "published",
-      "nameConfirmed": false,
+      "nameConfirmed": true,
       "year": null,
       "widthCm": null,
       "heightCm": null,
@@ -710,7 +710,7 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
+      "priceApproved": true,
       "saleApproved": false,
       "commissionAvailable": true,
       "fulfillment": {
@@ -726,17 +726,17 @@ window.DASE_ART = {
       "category": "watercolor",
       "status": "in-store",
       "name": {
-        "tr": "Kırmızı balık",
-        "en": "Red fish"
+        "tr": "red betta",
+        "en": "red betta"
       },
       "description": {
-        "tr": "Beyza’nın balık temalı suluboya çalışmalarından. Bu eseri DASE Coffee’de görebilir, fiyatını öğrenebilir ve dükkândan satın alabilirsin. Diğer çalışmalarını Instagram hesabında keşfedebilir, sana özel bir çalışma için DASE’ye WhatsApp’tan veya Beyza’ya Instagram’dan ulaşabilirsin.",
-        "en": "A fish-themed watercolour by Beyza. See this work at DASE Coffee, ask for its price and purchase it in store. Explore more on her Instagram and contact DASE on WhatsApp or Beyza on Instagram for a commission."
+        "tr": "Beyza’nın balık temalı suluboya eseri. DASE’de yakından görebilir ve dükkândan satın alabilirsin.",
+        "en": "A fish-themed watercolour by Beyza. See it at DASE and purchase in store."
       },
       "image": "photos/beyza/b03.jpg",
       "images": [],
       "size": "",
-      "priceKurus": null,
+      "priceKurus": 950000,
       "stock": 0,
       "photoEdgeColors": [
         "#ddd5c9",
@@ -759,7 +759,7 @@ window.DASE_ART = {
         ]
       ],
       "publicationStatus": "published",
-      "nameConfirmed": false,
+      "nameConfirmed": true,
       "year": null,
       "widthCm": null,
       "heightCm": null,
@@ -778,7 +778,7 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
+      "priceApproved": true,
       "saleApproved": false,
       "commissionAvailable": true,
       "fulfillment": {
@@ -794,17 +794,17 @@ window.DASE_ART = {
       "category": "watercolor",
       "status": "in-store",
       "name": {
-        "tr": "Mavi balık",
-        "en": "Blue fish"
+        "tr": "blue way",
+        "en": "blue way"
       },
       "description": {
-        "tr": "Beyza’nın balık temalı suluboya çalışmalarından. Bu eseri DASE Coffee’de görebilir, fiyatını öğrenebilir ve dükkândan satın alabilirsin. Diğer çalışmalarını Instagram hesabında keşfedebilir, sana özel bir çalışma için DASE’ye WhatsApp’tan veya Beyza’ya Instagram’dan ulaşabilirsin.",
-        "en": "A fish-themed watercolour by Beyza. See this work at DASE Coffee, ask for its price and purchase it in store. Explore more on her Instagram and contact DASE on WhatsApp or Beyza on Instagram for a commission."
+        "tr": "Beyza’nın balık temalı suluboya eseri. DASE’de yakından görebilir ve dükkândan satın alabilirsin.",
+        "en": "A fish-themed watercolour by Beyza. See it at DASE and purchase in store."
       },
       "image": "photos/beyza/b04.jpg",
       "images": [],
       "size": "",
-      "priceKurus": null,
+      "priceKurus": 450000,
       "stock": 0,
       "photoEdgeColors": [
         "#dcd4c8",
@@ -827,7 +827,7 @@ window.DASE_ART = {
         ]
       ],
       "publicationStatus": "published",
-      "nameConfirmed": false,
+      "nameConfirmed": true,
       "year": null,
       "widthCm": null,
       "heightCm": null,
@@ -846,7 +846,7 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
+      "priceApproved": true,
       "saleApproved": false,
       "commissionAvailable": true,
       "fulfillment": {
@@ -859,38 +859,40 @@ window.DASE_ART = {
     {
       "id": "A01",
       "artistId": "aysegul",
-      "category": "canvas",
-      "status": "coming-soon",
+      "category": "original",
+      "status": "open-to-offers",
       "name": {
-        "tr": "Lila ve sarı tonlarda tuval",
-        "en": "Canvas in lilac and yellow"
+        "tr": "Lila Arasında Işık",
+        "en": "Light Among Lilacs"
       },
       "description": {
-        "tr": "DASE’de görebileceğin bu orijinal eserin satış bilgileri hazırlanıyor.",
-        "en": "Sales details for this original work, on view at DASE, are being prepared."
+        "tr": "Lila ve mürdüm katmanlarının arasından açık sarı bir alan beliriyor. Sağdaki koyu çizgi, yüzeye yayılan küçük renk izlerini bir arada tutuyor.",
+        "en": "Pale yellow emerges between layers of lilac and plum. A dark line on the right anchors the scattered marks of colour."
       },
-      "image": "photos/aysegul/aysegul-eser-01.webp",
-      "images": [],
-      "size": "",
-      "priceKurus": null,
-      "stock": 0,
-      "presentation": "gallery-wall",
-      "photoEdgeColors": [
-        "#e3dbe1",
-        "#c9bec9"
+      "image": "photos/aysegul/aysegul-01-katalog-dsc06143.jpg",
+      "images": [
+        "photos/aysegul/aysegul-01-eser-dsc06143.jpg",
+        "photos/aysegul/aysegul-01-detay-dsc06145.jpg",
+        "photos/aysegul/aysegul-01-detay-dsc06146.jpg",
+        "photos/aysegul/aysegul-01-detay-dsc06147.jpg",
+        "photos/aysegul/aysegul-01-mekan-dsc06148.jpg",
+        "photos/aysegul/aysegul-01-mekan-dsc06149.jpg"
       ],
+      "size": "",
+      "priceKurus": 1250000,
+      "stock": 1,
       "publicationStatus": "published",
       "nameConfirmed": false,
       "year": null,
-      "widthCm": null,
-      "heightCm": null,
+      "widthCm": 70,
+      "heightCm": 100,
       "technique": {
         "tr": "",
         "en": ""
       },
       "materials": {
-        "tr": "",
-        "en": ""
+        "tr": "Tuval",
+        "en": "Canvas"
       },
       "story": {
         "tr": "",
@@ -899,51 +901,52 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
-      "saleApproved": false,
+      "priceApproved": true,
+      "saleApproved": true,
       "commissionAvailable": true,
       "fulfillment": {
         "pickup": null,
         "istanbulDelivery": null,
-        "turkeyShipping": null,
-        "securePackaging": null
+        "turkeyShipping": true,
+        "securePackaging": true
       }
     },
     {
       "id": "A02",
       "artistId": "aysegul",
-      "category": "canvas",
-      "status": "coming-soon",
+      "category": "original",
+      "status": "open-to-offers",
       "name": {
-        "tr": "Pembe ve yeşil tonlarda tuval",
-        "en": "Canvas in pink and green"
+        "tr": "Pembe Akıntı",
+        "en": "Pink Current"
       },
       "description": {
-        "tr": "DASE’de görebileceğin bu orijinal eserin satış bilgileri hazırlanıyor.",
-        "en": "Sales details for this original work, on view at DASE, are being prepared."
+        "tr": "Pembe yüzeye serpişen turkuaz dokunuşlar, gözün aşağıdaki koyu bordo kıvrıma kadar izleyebileceği bir yol çiziyor.",
+        "en": "Touches of turquoise lead the eye across a pink field towards a deep burgundy curve at the lower edge."
       },
-      "image": "photos/aysegul/aysegul-eser-02.webp",
-      "images": [],
-      "size": "",
-      "priceKurus": null,
-      "stock": 0,
-      "presentation": "gallery-wall",
-      "photoEdgeColors": [
-        "#e8dcd9",
-        "#d3b8be"
+      "image": "photos/aysegul/aysegul-02-katalog-dsc06150.jpg",
+      "images": [
+        "photos/aysegul/aysegul-02-eser-dsc06150.jpg",
+        "photos/aysegul/aysegul-02-detay-dsc06152.jpg",
+        "photos/aysegul/aysegul-02-detay-dsc06153.jpg",
+        "photos/aysegul/aysegul-02-mekan-dsc06154.jpg",
+        "photos/aysegul/aysegul-02-mekan-dsc06155.jpg"
       ],
+      "size": "",
+      "priceKurus": 950000,
+      "stock": 1,
       "publicationStatus": "published",
       "nameConfirmed": false,
       "year": null,
-      "widthCm": null,
-      "heightCm": null,
+      "widthCm": 50,
+      "heightCm": 70,
       "technique": {
         "tr": "",
         "en": ""
       },
       "materials": {
-        "tr": "",
-        "en": ""
+        "tr": "Tuval",
+        "en": "Canvas"
       },
       "story": {
         "tr": "",
@@ -952,51 +955,53 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
-      "saleApproved": false,
+      "priceApproved": true,
+      "saleApproved": true,
       "commissionAvailable": true,
       "fulfillment": {
         "pickup": null,
         "istanbulDelivery": null,
-        "turkeyShipping": null,
-        "securePackaging": null
+        "turkeyShipping": true,
+        "securePackaging": true
       }
     },
     {
       "id": "A03",
       "artistId": "aysegul",
-      "category": "canvas",
-      "status": "coming-soon",
+      "category": "original",
+      "status": "open-to-offers",
       "name": {
-        "tr": "Gri ve yeşil tonlarda tuval",
-        "en": "Canvas in grey and green"
+        "tr": "Gece Girdabı",
+        "en": "Night Eddy"
       },
       "description": {
-        "tr": "DASE’de görebileceğin bu orijinal eserin satış bilgileri hazırlanıyor.",
-        "en": "Sales details for this original work, on view at DASE, are being prepared."
+        "tr": "Koyu mavi ve gri fırça izleri kâğıdın üzerinde geniş yaylar çiziyor. Aralarındaki kırmızı ve sarı noktalar bu akışa ritim katıyor.",
+        "en": "Broad arcs of deep blue and grey sweep across the paper, punctuated by flecks of red and yellow."
       },
-      "image": "photos/aysegul/aysegul-eser-03.webp",
-      "images": [],
-      "size": "",
-      "priceKurus": null,
-      "stock": 0,
-      "presentation": "gallery-wall",
-      "photoEdgeColors": [
-        "#dce2d9",
-        "#b9c5bd"
+      "image": "photos/aysegul/aysegul-03-katalog-dsc06158.jpg",
+      "images": [
+        "photos/aysegul/aysegul-03-eser-dsc06158.jpg",
+        "photos/aysegul/aysegul-03-detay-dsc06159.jpg",
+        "photos/aysegul/aysegul-03-detay-dsc06160.jpg",
+        "photos/aysegul/aysegul-03-mekan-dsc06156.jpg",
+        "photos/aysegul/aysegul-03-mekan-dsc06157.jpg",
+        "photos/aysegul/aysegul-03-mekan-dsc06161.jpg"
       ],
+      "size": "",
+      "priceKurus": 700000,
+      "stock": 1,
       "publicationStatus": "published",
       "nameConfirmed": false,
       "year": null,
-      "widthCm": null,
-      "heightCm": null,
+      "widthCm": 50,
+      "heightCm": 70,
       "technique": {
         "tr": "",
         "en": ""
       },
       "materials": {
-        "tr": "",
-        "en": ""
+        "tr": "Kalın gramajlı kâğıt",
+        "en": "Heavyweight paper"
       },
       "story": {
         "tr": "",
@@ -1005,14 +1010,119 @@ window.DASE_ART = {
       "frameStatus": null,
       "signatureStatus": null,
       "authenticityCertificate": null,
-      "priceApproved": false,
-      "saleApproved": false,
+      "priceApproved": true,
+      "saleApproved": true,
       "commissionAvailable": true,
       "fulfillment": {
         "pickup": null,
         "istanbulDelivery": null,
-        "turkeyShipping": null,
-        "securePackaging": null
+        "turkeyShipping": true,
+        "securePackaging": true
+      }
+    },
+    {
+      "id": "A04",
+      "artistId": "aysegul",
+      "category": "original",
+      "status": "open-to-offers",
+      "name": {
+        "tr": "Toprak Kıvrımları",
+        "en": "Folds of Earth"
+      },
+      "description": {
+        "tr": "Kum ve kil tonları sol kenarda geniş bir kıvrım oluşturuyor. Kabarık boya izlerinin üzerinde ışık ve gölge yan yana düşüyor.",
+        "en": "Sand and clay tones curl along the left edge. Light catches the raised ridges of paint and casts fine shadows."
+      },
+      "image": "photos/aysegul/aysegul-04-katalog-dsc06166.jpg",
+      "images": [
+        "photos/aysegul/aysegul-04-eser-dsc06166.jpg",
+        "photos/aysegul/aysegul-04-detay-dsc06167.jpg",
+        "photos/aysegul/aysegul-04-detay-dsc06168.jpg",
+        "photos/aysegul/aysegul-04-detay-dsc06172.jpg"
+      ],
+      "size": "",
+      "priceKurus": 650000,
+      "stock": 1,
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": 35,
+      "heightCm": 50,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "Tuval",
+        "en": "Canvas"
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": true,
+      "saleApproved": true,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": true,
+        "securePackaging": true
+      }
+    },
+    {
+      "id": "A05",
+      "artistId": "aysegul",
+      "category": "original",
+      "status": "open-to-offers",
+      "name": {
+        "tr": "Sarı Kesişimler",
+        "en": "Crossings in Yellow"
+      },
+      "description": {
+        "tr": "Gri ve morun içinden geçen sarı çizgiler, ortadaki gülkurusu izlerle kesişiyor. Yatay yüzey boyunca kısa renk hareketleri birbirini izliyor.",
+        "en": "Yellow strokes thread through grey and violet, crossing dusty rose marks at the centre. Short bursts of colour travel across the horizontal composition."
+      },
+      "image": "photos/aysegul/aysegul-05-katalog-dsc06169.jpg",
+      "images": [
+        "photos/aysegul/aysegul-05-eser-dsc06169.jpg",
+        "photos/aysegul/aysegul-05-detay-dsc06170.jpg",
+        "photos/aysegul/aysegul-05-detay-dsc06171.jpg"
+      ],
+      "size": "",
+      "priceKurus": 700000,
+      "stock": 1,
+      "publicationStatus": "published",
+      "nameConfirmed": false,
+      "year": null,
+      "widthCm": 35,
+      "heightCm": 50,
+      "technique": {
+        "tr": "",
+        "en": ""
+      },
+      "materials": {
+        "tr": "Tuval",
+        "en": "Canvas"
+      },
+      "story": {
+        "tr": "",
+        "en": ""
+      },
+      "frameStatus": null,
+      "signatureStatus": null,
+      "authenticityCertificate": null,
+      "priceApproved": true,
+      "saleApproved": true,
+      "commissionAvailable": true,
+      "fulfillment": {
+        "pickup": null,
+        "istanbulDelivery": null,
+        "turkeyShipping": true,
+        "securePackaging": true
       }
     }
   ],
