@@ -1,5 +1,7 @@
 # DASE Coffee — Codex devam notu
 
+> **26 Aralık 2026 güncellemesi:** Bu belgenin aşağısındaki Ayşegül / A01–A05 bölümleri tarihsel nottur. Ayşegül artık aktif katalogda değildir. Güncel sanatçılar Beyza ve İrem; 12 eser, handmade “yakında” alanı ve e-posta taslaklı workshop takvimi/başvuru akışı vardır. Güncel sözleşme ve yayın adımları: [WORKSHOPS.md](WORKSHOPS.md). Onaylı workshop tarihi henüz yoktur.
+
 ## Son metin ve yerleşim düzeltmeleri
 
 Bu notun temel satış altyapısından sonra kullanıcı mevcut kimliğin korunmasını özellikle istedi. Geniş tema değişikliği geri alındı; yeni illüstrasyon veya renkli kart tasarımı kullanılmıyor. Yalnızca ortak temadaki soluk turuncu `#ed7948` ile canlandırıldı. Ana başlıklar korunarak TR/EN uzun açıklamalar ve biyografiler kısaltıldı.

@@ -8,8 +8,8 @@ const copy = {
   tr: {
     coffee: "KAHVE", books: "KİTAPLAR", art: "SANAT", visit: "ZİYARET",
     nav: "Ana menü", language: "Dil seçimi", basket: "Sepet", close: "Kapat",
-    headline: "bir kahve.<br>biraz sanat.", intro: "Beyza, İrem ve Ayşegül’den özgün eserler. DASE’de yakından keşfet.",
-    description: "DASE’de sanat: özgün eserler, üç sanatçı ve sana özel çalışmalar.",
+    headline: "bir kahve.<br>biraz sanat.", intro: "Beyza’nın suluboyaları ve İrem’in mozaikleri. DASE’de yakından keşfet.",
+    description: "DASE’de Beyza ve İrem’den özgün eserler. Yeni üreticiler ve workshoplar yakında.",
     collectionLink: "Koleksiyona bak", illustration: "Mozaik illüstrasyonu",
     collection: "eserleri keşfet.", coming: "Eserlerin fotoğrafları ve satış bilgileri hazırlanıyor.", piece: "Eser",
     photoSoon: "Fotoğraf yakında", sold: "Tükendi", add: "Sepete ekle",
@@ -22,8 +22,8 @@ const copy = {
   en: {
     coffee: "COFFEE", books: "BOOKS", art: "ART", visit: "VISIT",
     nav: "Main navigation", language: "Language selection", basket: "Basket", close: "Close",
-    headline: "a coffee.<br>a little art.", intro: "Original works by Beyza, İrem and Ayşegül. Discover them in person at DASE.",
-    description: "Art at DASE: original works, three artists and commissions made for you.",
+    headline: "a coffee.<br>a little art.", intro: "Watercolours by Beyza and mosaics by İrem. Discover them in person at DASE.",
+    description: "Original works by Beyza and İrem at DASE. New makers and workshops coming soon.",
     collectionLink: "View the collection", illustration: "Mosaic illustration",
     collection: "explore the works.", coming: "Photographs and sales details are being prepared.", piece: "Artwork",
     photoSoon: "Photo coming soon", sold: "Sold out", add: "Add to basket",
@@ -39,8 +39,8 @@ const byId = (id) => document.getElementById(id);
 Object.assign(copy.tr, {
   welcomeLabel: "SOFT OPENING · KAPIMIZ AÇIK", welcomeCopy: "Soft opening dönemindeyiz. Bir kahveye gel, fikrini paylaş.",
   welcomeDays: "Hafta içi ve cumartesi", welcomeSunday: "Pazar şimdilik kapalı.", hoursUpdates: "Güncel saatler Instagram’da ↗",
-  preparationLabel: "DASE’DE SANAT", preparationTitle: "Üç sanatçı, aynı buluşma noktası.",
-  preparationCopy: "Beyza’nın suluboyaları dükkânda. İrem’in mozaikleri DASE’de 300 TL. Ayşegül’ün eserlerini DASE’de görebilir, WhatsApp üzerinden satın alma talebi veya teklif iletebilirsin.",
+  preparationLabel: "DASE’DE SANAT", preparationTitle: "Sanat, el emeği ve yeni buluşmalar.",
+  preparationCopy: "Beyza’nın suluboyaları ve İrem’in mozaikleri DASE’de. İrem’in mozaikleri dükkânda 300 TL. Handmade seçkimiz ve workshop takvimimiz yakında.",
   onDisplay: "DASE’de sergileniyor · Satılık değil", priceInStore: "Dükkânda satın al · Fiyat için ziyaret et",
   inStoreSale: "Dükkânda satın al", inStoreSaleNote: "Eseri DASE’de görebilir ve dükkândan satın alabilirsin. Gelmeden önce uygunluğunu sor.",
   pricedStoreInquiry: "Merhaba DASE, bu eseri dükkândan almak istiyorum. Hâlâ mevcut mu?",
@@ -49,14 +49,14 @@ Object.assign(copy.tr, {
   commissionSimilar: "Benzer bir çalışma için yaz", similarInquiry: "Merhaba DASE, bu eser gibi bana özel bir çalışma yaptırmak istiyorum:",
   watercolorInquiry: "Merhaba DASE, bu suluboya eserini dükkânda görmek ve fiyatını öğrenmek istiyorum:",
   moreOnInstagram: "Instagram’da diğer çalışmalar", visitDase: "DASE’de yakından gör",
-  artistLabel: "ÜÇ SANATÇI, FARKLI DÜNYALAR",
+  artistLabel: "İKİ SANATÇI, FARKLI DÜNYALAR",
   pay: "Ödeme linkiyle satın al", askProduct: "WhatsApp’tan bilgi al", photoUnavailable: "Görsel yüklenemedi. Fotoğraf için bize yazabilirsin.",
   related: "Diğer eserlere göz at", allProducts: "Genel seçkiye dön", collectionOverview: "Her sanatçıdan iki eser. Tümünü görmek için sanatçı seç.", preview: "Temsili çizim · Eser fotoğrafları yakında.",
   detailsSoon: "Eser bilgileri yakında. Ayrıntılar için bize yaz.",
   paymentSoon: "Online ödeme kapalı. Bilgi için bize yaz.",
   paymentReady: "Ödeme, bağlantıda açılan sağlayıcının sayfasında tamamlanır. Stok ve teslimat bilgilerini satın almadan önce teyit et.",
   askMessage: "Merhaba DASE, bu eser hakkında bilgi alabilir miyim?", image: "Görsel",
-  illustration: "Beyza · İrem · Ayşegül — DASE’den bir seçki", meetArtists: "Sanatçıları keşfet", artistsTitle: "üretenlerle tanış.", artistsIntro: "Sanatçıyı tanı. Eserlerini keşfet.",
+  illustration: "Beyza · İrem — DASE’den bir seçki", meetArtists: "Sanatçıları keşfet", artistsTitle: "üretenlerle tanış.", artistsIntro: "Sanatçıyı tanı. Eserlerini keşfet.",
   viewWorks: "Eserlerini keşfet", commissionLink: "Sana özel bir resim", allArtists: "Tüm sanatçılar", artistPrefix: "Sanatçı: ", worksSuffix: " · eserleri",
   emptyWorks: "Bu seçkide henüz eser yok. Diğer sanatçılara göz at.",
   commissionLabel: "BİRLİKTE BİR FİKİRDEN BAŞLAYALIM", commissionTitle: "senin için, sana özel.",
@@ -72,8 +72,8 @@ Object.assign(copy.tr, {
 Object.assign(copy.en, {
   welcomeLabel: "SOFT OPENING · OUR DOOR IS OPEN", welcomeCopy: "We’re in our soft opening. Come for a coffee and tell us what you think.",
   welcomeDays: "Weekdays and Saturday", welcomeSunday: "Closed on Sundays for now.", hoursUpdates: "Latest hours on Instagram ↗",
-  preparationLabel: "ART AT DASE", preparationTitle: "Three artists, one meeting place.",
-  preparationCopy: "Beyza’s watercolours are available in store. İrem’s mosaics: 300 TL in store. View Ayşegül’s works at DASE and send a purchase request or offer via WhatsApp.",
+  preparationLabel: "ART AT DASE", preparationTitle: "Art, handmade work and new encounters.",
+  preparationCopy: "Beyza’s watercolours and İrem’s mosaics are at DASE. İrem’s mosaics: 300 TL in store. A handmade collection and workshop programme are coming soon.",
   onDisplay: "On display at DASE · Not for sale", priceInStore: "Purchase in store · Visit for prices",
   inStoreSale: "Purchase in store", inStoreSaleNote: "See this work at DASE and purchase in store. Check availability before visiting.",
   pricedStoreInquiry: "Hello DASE, I would like to buy this artwork in store. Is it still available?",
@@ -82,14 +82,14 @@ Object.assign(copy.en, {
   commissionSimilar: "Ask about a similar commission", similarInquiry: "Hello DASE, I would like to commission a work like this:",
   watercolorInquiry: "Hello DASE, I would like to see this watercolour in store and ask for its price:",
   moreOnInstagram: "Explore more on Instagram", visitDase: "See it in person at DASE",
-  artistLabel: "THREE ARTISTS, DIFFERENT WORLDS",
+  artistLabel: "TWO ARTISTS, DIFFERENT WORLDS",
   pay: "Buy with payment link", askProduct: "Ask on WhatsApp", photoUnavailable: "The image could not be loaded. Contact us for a photograph.",
   related: "Explore other works", allProducts: "Back to the selection", collectionOverview: "Two works per artist. Choose an artist to see them all.", preview: "Illustrative drawing · Artwork photographs coming soon.",
   detailsSoon: "Artwork details coming soon. Contact us for more.",
   paymentSoon: "Online payment is closed. Contact us for details.",
   paymentReady: "Payment is completed on the provider’s linked page. Confirm availability and delivery before purchasing.",
   askMessage: "Hello DASE, could you tell me more about this artwork?", image: "Image",
-  illustration: "Beyza · İrem · Ayşegül — A selection at DASE", meetArtists: "Meet the artists", artistsTitle: "meet the makers.", artistsIntro: "Meet the artists. Discover their work.",
+  illustration: "Beyza · İrem — A selection at DASE", meetArtists: "Meet the artists", artistsTitle: "meet the makers.", artistsIntro: "Meet the artists. Discover their work.",
   viewWorks: "Explore their works", commissionLink: "A painting for you", allArtists: "All artists", artistPrefix: "Artist: ", worksSuffix: " · works",
   emptyWorks: "No works in this selection yet. Explore the other artists.",
   commissionLabel: "LET’S START WITH AN IDEA", commissionTitle: "made for you.",
@@ -235,6 +235,13 @@ function renderArtists() {
     works.setAttribute("aria-label", artist.name + " · " + labels.viewWorks);
     works.addEventListener("click", () => selectArtist(artist.id));
     content.append(element("p", "eyebrow", localized(artist.medium)), identity, element("p", "artist-bio", localized(artist.bio)), works);
+    const workshop = element("a", "artist-workshop", language === "tr" ? "Workshop günü iste" : "Request a workshop date");
+    workshop.href = "#workshops";
+    workshop.addEventListener("click", () => {
+      const select = byId("workshop-interest-artist");
+      if (select) { select.value = artist.id; select.dispatchEvent(new Event("input", { bubbles: true })); }
+    });
+    content.append(workshop);
     if (artist.instagram) {
       const instagram = element("a", "artist-instagram", "Instagram · @" + new URL(artist.instagram).pathname.split("/").filter(Boolean)[0]);
       instagram.href = artist.instagram;
@@ -294,7 +301,7 @@ function media(product, lazy = false) {
     return wrapper;
   }
   wrapper.classList.add("has-photo");
-  if (product.artistId === "aysegul") wrapper.classList.add("original-work");
+  if (product.category === "canvas") wrapper.classList.add("original-work");
   if (product.presentation === "gallery-wall") wrapper.classList.add("gallery-wall");
   if (product.photoEdgeColors) {
     const [left, right] = product.photoEdgeColors;
@@ -366,7 +373,7 @@ function renderCatalog() {
   const artist = artists.find(item => item.id === selectedArtist);
   let visible = artist ? products.filter(product => product.artistId === artist.id) : mixedCatalog();
   if (selectedWorks === "available") visible = visible.filter(data.isAvailable);
-  else if (selectedWorks === "selection" && !artist) visible = visible.slice(0, 6);
+  else if (selectedWorks === "selection" && !artist) visible = visible.slice(0, artists.length * 2);
   byId("collection-title").textContent = artist ? artist.name + labels.worksSuffix : selectedWorks === "available" ? labels.availableWorks : selectedWorks === "all" ? labels.allWorks : labels.collection;
   byId("collection-context").textContent = selectedWorks === "available" ? labels.availableContext : artist ? localized(artist.medium) : selectedWorks === "all" ? labels.allContext : labels.collectionOverview;
   for (const button of document.querySelectorAll("[data-selection]")) button.setAttribute("aria-pressed", String(button.dataset.selection === selectedWorks));
@@ -604,6 +611,7 @@ function setLanguage(next) {
   byId("product-gallery").setAttribute("aria-label", language === "tr" ? "Görsel galerisi" : "Image gallery");
   if (activeProduct) renderProduct();
   if (activeProduct && byId("zoom-dialog").open) byId("zoom-image").alt = productName(activeProduct);
+  document.dispatchEvent(new CustomEvent("dase-language-change"));
 }
 
 byId("product-add").addEventListener("click", () => {
@@ -650,7 +658,7 @@ Object.assign(copy.tr, {
   commissionConcept: "Konu (isteğe bağlı)", commissionBudget: "Bütçe (isteğe bağlı)", commissionNotes: "Ek açıklamalar (isteğe bağlı)",
   sendCommission: "WhatsApp mesajını hazırla", openCommission: "WhatsApp’ta devam et", commissionReady: "Talebin hazır. WhatsApp’ta inceleyip gönder.",
   contactUnavailable: "İletişim şu anda kullanılamıyor. info@dasecoffee.co adresine yazabilirsin.",
-  preparationCopy: "Beyza’nın suluboyaları dükkânda. İrem’in mozaikleri DASE’de 300 TL. Ayşegül’ün eserlerini DASE’de görebilir, WhatsApp üzerinden satın alma talebi veya teklif iletebilirsin."
+  preparationCopy: "Beyza’nın suluboyaları ve İrem’in mozaikleri DASE’de. İrem’in mozaikleri dükkânda 300 TL. Handmade seçkimiz ve workshop takvimimiz yakında."
 });
 Object.assign(copy.en, {
   allWorks: "All Artworks", availableWorks: "Available Works", artistsNav: "Artists", commissionNav: "Commission a Work",
@@ -673,7 +681,7 @@ Object.assign(copy.en, {
   commissionConcept: "Subject (optional)", commissionBudget: "Budget (optional)", commissionNotes: "Additional notes (optional)",
   sendCommission: "Prepare WhatsApp message", openCommission: "Continue on WhatsApp", commissionReady: "Your request is ready. Review and send it on WhatsApp.",
   contactUnavailable: "Contact is currently unavailable. Email info@dasecoffee.co.",
-  preparationCopy: "Beyza’s watercolours are available in store. İrem’s mosaics: 300 TL in store. View Ayşegül’s works at DASE and send a purchase request or offer via WhatsApp."
+  preparationCopy: "Beyza’s watercolours and İrem’s mosaics are at DASE. İrem’s mosaics: 300 TL in store. A handmade collection and workshop programme are coming soon."
 });
 
 function workUrl(work) {
@@ -692,13 +700,13 @@ function renderOffer(work, note) {
   const instagram = byId("product-instagram");
   instagram.textContent = labels.moreOnInstagram;
   if (!data.canOffer(work)) return;
-  instagram.textContent = tr ? "Instagram’da Ayşegül’e yaz" : "Message Ayşegül on Instagram";
+  instagram.textContent = tr ? "Sanatçıya Instagram’dan yaz" : "Message the artist on Instagram";
   byId("offer-label").textContent = tr ? "Teklif ver (TL)" : "Make an Offer (TRY)";
   byId("offer-help").textContent = tr ? "Teklifini WhatsApp üzerinden ilet. DASE ekibi her teklifi ayrı ayrı değerlendirir." : "Send your offer via WhatsApp. The DASE team reviews each offer individually.";
   byId("offer-send").textContent = tr ? "WhatsApp’ta teklifi aç" : "Review offer on WhatsApp";
   note.textContent = tr
-    ? "Eseri DASE’de görebilirsin. Türkiye içine güvenli paketlemeyle kargoluyoruz. WhatsApp’tan gönderdiğin talep veya teklif otomatik ödeme ya da rezervasyon oluşturmaz."
-    : "View this work at DASE. We ship securely packed works within Türkiye. WhatsApp requests and offers do not trigger payment or reserve the work.";
+    ? "Eseri DASE’de görebilirsin. Teslim ayrıntıları görüşmede netleşir. WhatsApp’tan gönderdiğin talep veya teklif otomatik ödeme ya da rezervasyon oluşturmaz."
+    : "View this work at DASE. Delivery details are agreed with DASE. WhatsApp requests and offers do not trigger payment or reserve the work.";
 }
 
 offerForm.addEventListener("submit", event => {

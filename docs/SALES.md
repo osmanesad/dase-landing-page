@@ -4,7 +4,7 @@
 
 ### Bu sürüm
 
-Mevcut 17 eser, fotoğrafları ve üç sanatçı korunur. Ayşegül’ün A01–A05 eserleri `open-to-offers`; Beyza ve İrem’in `in-store` koşulları aynıdır. Online sepet/ödeme anahtarı `ordersEnabled: false` kalır. Ana sayfa, kahve ve kitap bölümleri bu değişiklikte düzenlenmedi.
+Aktif katalog Beyza ve İrem’in 12 eserini içerir. Ayşegül ve A01–A05 kaldırılmıştır. İrem ve Beyza’nın mevcut dükkân fiyatları ve satıldı durumları korunur. Online sepet/ödeme anahtarı `ordersEnabled: false` kalır. Workshop başvuruları rezervasyon oluşturmaz; e-posta taslak akışı için `docs/WORKSHOPS.md` dosyasına bakın.
 
 `art/catalog.js` tek merkezi, herkese açık veri kaynağıdır. `art/data.js` yayınlanmış eserleri listeleme, kodla bulma ve satışa uygunluğu değerlendirme işlemlerini ayırır. `art/shop.js` sunumu ve etkileşimleri yönetir. Veritabanı veya Supabase projesi oluşturulmadı/değiştirilmedi.
 
@@ -54,12 +54,12 @@ Rezervasyon, satış kaydı, sanatçı komisyon oranları, işletme finansı ve 
 
 ## English
 
-This release retains all 17 works and original photos. Ayşegül’s A01–A05 are `open-to-offers`; Beyza/İrem retain their in-store conditions. Basket and payment infrastructure remains disabled. No database or Supabase project was created or changed.
+The active catalog contains 12 works by Beyza and İrem. Ayşegül and A01–A05 have been withdrawn. Existing in-store prices and sold states are preserved. Basket/payment remain disabled. Workshop requests prepare email drafts; no database is changed and no reservation is created.
 
 `catalog.js` is the public snapshot. `data.js` exposes listing, lookup and sale-eligibility rules; `shop.js` handles the interface. Records support bilingual titles/descriptions/stories, artist IDs, year, centimetre dimensions, technique/materials, frame/signature/certificate states, approved prices in kurus, galleries, sale/publication states, commission eligibility and confirmed fulfillment options. Unknown fields/sections are hidden. Descriptive headings are not presented as artist-approved titles.
 
 Purchase requests require a published, available work with explicit sale and price approvals, a photo, positive integer stock and a positive integer price. WhatsApp receives the title, artist, code, approved price and canonical artwork link. Reserved, sold, coming-soon and exhibition-only works cannot be purchased. Sold works remain in the portfolio. Existing in-store inquiries retain their behaviour.
 
-Artwork URLs use `/art/#work=A01` and also accept legacy index paths. They can be used in future QR labels. Sharing includes a clipboard fallback. Original photos can be enlarged in a native dialog with a keyboard-operable zoom control. Commission briefs are separate from original-art purchases: optional size, colours, subject, budget and notes form a WhatsApp message that the visitor reviews and sends. No fixed price, timing, shipping fee, returns policy, payment or reservation is promised.
+Artwork URLs use `/art/#work=M01` and also accept legacy index paths. They can be used in future QR labels. Sharing includes a clipboard fallback. Original photos can be enlarged in a native dialog with a keyboard-operable zoom control. Commission briefs are separate from original-art purchases: optional size, colours, subject, budget and notes form a WhatsApp message that the visitor reviews and sends. No fixed price, timing, shipping fee, returns policy, payment or reservation is promised.
 
 A future authenticated admin/backend may manage artwork, photos, stock and artists. Supply only a public artwork/artist projection to the adapter; asynchronous loading will need initialization/loading/error handling. Keep reservations, sales, commission rates, internal finances and customer briefs in separate server-authorized tables. Stock/reservation transitions must be atomic server operations. Never publish service credentials or internal financial fields. Client-side publication filtering is not access control: all records shipped in the snapshot can be downloaded, so confidential drafts must be filtered on the server.

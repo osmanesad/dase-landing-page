@@ -1,5 +1,14 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Sanatçı seçkisi ve workshoplar
+
+- Ayşegül ve A01–A05 aktif katalogdan çıkarıldı; sanatçılar Beyza ve İrem, aktif eser sayısı 12. Mevcut fiyatlar/satıldı durumları korundu. Eski eser URL’leri ve sepetleri işlem oluşturmaz.
+- Kimliği henüz açıklanmayan handmade sanatçısı için “yakında” alanı eklendi. Ana sayfa ve sanat sayfasının iki dildeki metinleri güncellendi.
+- Pazartesi başlangıçlı, Türkiye saatini kullanan workshop takvimi; ay gezinmesi, klavye kullanımı, gün tercihi ve onaylı etkinlik pin altyapısı eklendi. Onaylı tarih verilmediği için etkinlik listesi boş.
+- Katılımcı gün talebi ve workshop işbirliği formu eklendi. İsim, iletişim, sosyal medya/portfolyo, plan, deneyim, tarih/saat, kişi sayısı, bütçe ve malzeme ihtiyaçları DASE e-posta taslağına aktarılır; zorunlu olmayan alanlar açıkça belirtilir.
+- Taslaklar göndermeden önce incelenir; kısa taslaklar e-posta uygulamasında açılabilir, uzun planlar UTF-8 `.eml` olarak indirilebilir. Form verileri saklanmaz, otomatik e-posta veya rezervasyon oluşturulmaz.
+- Güncel veri sözleşmesi ve yayın adımları: `docs/WORKSHOPS.md`.
+
 ## 26 Aralık 2026 — Kitap bölümünde ortak DASE kimliği
 
 - Kitap kataloğu ve ISBN sayfaları mevcut `warmth.css` temasına bağlandı; renkler, Manrope ağırlıkları ve yardımcı metin stilleri ana sayfa/sanat bölümüyle eşleştirildi.
