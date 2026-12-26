@@ -9,6 +9,14 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   page.on('pageerror',error=>errors.push(error.message));
   page.on('response',response=>{if(response.status()>=400)failed.push(response.url());});
   page.on('request',request=>requests.push(request.url()));
+  async function checkFooter(){
+    const geometry=await page.evaluate(()=>{
+      const footer=document.querySelector('body>footer').getBoundingClientRect();
+      const panel=document.querySelector('[role=tabpanel]:not([hidden])').getBoundingClientRect();
+      return {bottom:footer.bottom+scrollY,documentHeight:Math.max(innerHeight,document.documentElement.scrollHeight),afterPanel:footer.top>=panel.bottom-1};
+    });
+    assert(Math.abs(geometry.bottom-geometry.documentHeight)<2 && geometry.afterPanel,'Footer must finish the page without a trailing gap or overlapping content');
+  }
   await page.route('https://dase.test/**',async route=>{
     let relative=decodeURIComponent(new URL(route.request().url()).pathname).slice(1);if(!relative||relative.endsWith('/'))relative+='index.html';
     const file=path.resolve(root,relative);
@@ -25,6 +33,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
     assert.equal(await page.locator('[role=tabpanel]:visible').count(),1);
     assert(await page.locator('#koleksiyon').isVisible());
     assert(await page.locator('#sanatci').isHidden());
+    await checkFooter();
     const layout=await page.evaluate(()=>({
       mainWidth:document.querySelector('main').getBoundingClientRect().width,
       pageWidth:document.documentElement.clientWidth,
@@ -46,6 +55,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
       return {aligned:Math.abs(grid.left-notice.left)<2&&Math.abs(grid.right-notice.right)<2,noticeHeight:notice.height};
     });
     assert(proportions.aligned && proportions.noticeHeight<170,'New artist announcement must stay aligned and secondary');
+    await checkFooter();
     if([390,1440].includes(width))await page.screenshot({path:path.join(out,`artists-${width}-${lang}.png`),fullPage:true});
     assert(!(await page.locator('body').textContent()).includes('Ayşegül'));
     await page.locator('#sanatci-beyza .artist-workshop').click();

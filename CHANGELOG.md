@@ -1,5 +1,11 @@
 # Değişiklikler ve denetim
 
+## 26 Aralık 2026 — Sanat alt alanı ve yaklaşan sanatçı duyurusu
+
+- Kısa sekmelerde alt alanın altında kalan boşluk giderildi; alt alan sayfanın sonunda kalır. Logo, adres ve e-posta masaüstünde üç sütun, mobilde iki satırlı düzene alındı.
+- Yaklaşan sanatçı duyurusu DASE yeşili zemin, açık renk başlık ve turuncu kenar vurgusuyla belirginleştirildi; metin kısa ve mevcut kartlarla hizalı tutuldu.
+- İki dilde 14 tarayıcı senaryosunda alt alan konumu, taşma, duyuru boyutu ve mevcut etkileşimler doğrulandı.
+
 ## 26 Aralık 2026 — Sanatçı profilinde görsel/metin dengesi
 
 - Sanatçı kartlarında masaüstünde eser solda, isim/biyografi/bağlantılar sağda yer alır. Büyük, metnin üstüne yığılan görseller kaldırıldı; isim, malzeme, biyografi ve eylem sırası netleştirildi.

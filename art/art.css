@@ -494,9 +494,9 @@ img[src*="photos/aysegul/"]:is([src*="-04-eser-"], [src*="-05-eser-"]) {
 .art-page .artist-profile-copy>.artist-instagram{overflow-wrap:anywhere}
 @media(max-width:1100px){.art-page .artist-profiles{grid-template-columns:1fr}.art-page .artist-profile{grid-template-columns:minmax(160px,.6fr) minmax(0,1.4fr)}}
 @media(max-width:600px){.art-page .artist-profile{grid-template-columns:1fr}.art-page .artist-featured{height:180px}.art-page .artist-profile-copy{gap:8px 12px;padding:16px}}
-.art-page .handmade-teaser{padding:16px 0 0;margin-top:20px;gap:12px 20px;grid-template-columns:auto 1fr;align-items:baseline;border:0;border-top:1px solid var(--line);background:transparent}
-.art-page .handmade-teaser h3{font-size:18px;margin-bottom:4px;line-height:1.35;letter-spacing:-.035em}
-.art-page .handmade-teaser p:last-child{font-size:13px;line-height:1.5}
+.art-page .handmade-teaser{padding:20px 24px;margin-top:20px;gap:12px 28px;grid-template-columns:auto 1fr;align-items:center;border:1px solid var(--green);border-left:4px solid var(--orange);background:var(--green);color:var(--paper)}
+.art-page .handmade-teaser h3{font-size:24px;margin-bottom:6px;line-height:1.25;letter-spacing:-.035em;color:var(--paper)}
+.art-page .handmade-teaser p:last-child{font-size:14px;line-height:1.5}
 .art-page .workshop-makers{margin-bottom:16px;gap:12px 24px}
 .art-page .workshop-calendar{padding:16px}
 .art-page .workshop-layout{gap:24px}
@@ -508,7 +508,12 @@ img[src*="photos/aysegul/"]:is([src*="-04-eser-"], [src*="-05-eser-"]) {
 .art-page .workshop-partner-section>div>p:not(.eyebrow),.art-page .artist-section p:not(.eyebrow){font-size:14px;line-height:1.6}
 .art-page .workshop-partner-section>div>.eyebrow,.art-page .artist-section>.eyebrow{display:none}
 .art-page .artist-section{grid-template-columns:1fr}
-.art-page footer{padding-top:24px;padding-bottom:24px}
+.art-page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.art-page>.site-header{flex-shrink:0}
+.art-page>main{flex:1 0 auto}
+.art-page>footer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;padding:26px var(--pad);width:100%;flex-shrink:0}
+.art-page>footer>address{justify-self:center}
+.art-page>footer>a:last-child{justify-self:end;overflow-wrap:anywhere}
 /* Common DASE palette and a single content rhythm across the art tabs. */
 .art-page{--line:rgba(37,38,31,.18)}
 .art-page main{width:100%;max-width:none;margin:0}
@@ -525,7 +530,7 @@ img[src*="photos/aysegul/"]:is([src*="-04-eser-"], [src*="-05-eser-"]) {
 .art-page .artist-section .action:hover{background:var(--paper-2)}
 .art-page .art-navigation a[aria-selected=true]{border-bottom-color:var(--green)}
 .art-page .art-navigation a:not([aria-selected=true]):hover{border-bottom-color:var(--orange)}
-.art-page .handmade-teaser .eyebrow{font-size:10px;letter-spacing:.1em;line-height:1.5;margin:0;color:var(--green)}
+.art-page .handmade-teaser .eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.5;margin:0;color:var(--paper)}
 .art-page .handmade-teaser .eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);flex:none}
 @media(max-width:760px){
  .art-intro{padding-top:20px;padding-bottom:14px;gap:8px}
@@ -537,5 +542,9 @@ img[src*="photos/aysegul/"]:is([src*="-04-eser-"], [src*="-05-eser-"]) {
  .art-page .workshop-makers p{flex:none;min-width:0;flex-direction:row;gap:8px}
  .art-page .workshop-makers span{font-size:11px}
  .art-page .workshop-layout,.art-page .workshop-partner-section{gap:20px}
- .art-page .handmade-teaser{grid-template-columns:1fr;gap:6px}
+ .art-page .handmade-teaser{grid-template-columns:1fr;gap:8px;padding:18px}
+ .art-page .handmade-teaser h3{font-size:22px}
+ .art-page>footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+ .art-page>footer>address{justify-self:end;font-size:12px}
+ .art-page>footer>a:last-child{grid-column:1/-1;justify-self:start}
 }
