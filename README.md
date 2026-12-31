@@ -8,6 +8,15 @@ A bilingual website for DASE Coffee in Beyoğlu, Istanbul.
 
 ## Türkçe
 
+**Ana site [public/index.html](public/index.html) dosyasından açılır. Sunucuya yalnızca `public/` klasörünün içeriğini yükleyin.** Sunucunun web kökünde doğrudan `index.html`, `robots.txt`, `art/`, `assets/` ve `books/` bulunmalı.
+
+- `data/books/` kitap sayfalarını üretmek için kullanılan kaynak verileri içerir.
+- `scripts/`, `tests/` ve `docs/` geliştirme araçlarını, testleri ve belgeleri içerir.
+- `denemeler/` eski tasarım ve yedek sayfayı içerir.
+- `arsiv/` eski paketleri, kopyaları ve ek font dosyalarını içerir. Hem `arsiv/` hem de `denemeler/` yalnızca yerelde saklanır.
+
+Önizleme için proje kökünde `python3 -m http.server 8000 --bind 127.0.0.1 --directory public` çalıştırıp [yerel siteyi](http://127.0.0.1:8000/) açın. Aşağıdaki site yolları `public/` klasörüne göredir.
+
 ### Sanatçılar ve workshoplar
 
 Aktif sanatçılar Beyza ve İrem; katalogda 12 eser var. Ayşegül ve A01–A05 aktif katalogdan çıkarıldı. Yeni handmade sanatçısı yalnızca “yakında” alanında duyuruluyor.
@@ -52,7 +61,7 @@ Sitede belirtilen soft opening saatleri hafta içi ve cumartesi **09:30–21:30*
 
 ### Çalıştırma ve kontrol
 
-Site için Node.js veya derleme gerekmez. Proje kökünü bir statik HTTP sunucusuyla açın: ana sayfa `/`, sanat sayfası `/art/`. Dosyadan önizlemede `art/index.html` yolunu açıkça kullanın. Göreli bağlantılar alt dizinde barındırmayı destekler.
+Site için Node.js veya derleme gerekmez. `public/` klasörünü bir statik HTTP sunucusuyla açın: ana sayfa `/`, sanat sayfası `/art/`. Dosyadan önizlemede `art/index.html` yolunu açıkça kullanın. Göreli bağlantılar alt dizinde barındırmayı destekler.
 
 Geliştirme kontrolleri için Node.js 22.22.2+ veya 24.15.0+ (ilgili ana sürümlerde), ya da 26+ gerekir:
 
@@ -73,9 +82,7 @@ Online satış açılmadan önce fiyat, stok ve ödeme sağlayıcı bilgileri do
 
 ### Sunucuya yükleme
 
-`index.html`, `styles.css`, `assets/`, `books/` ve `art/` klasörlerini aynı dizin yapısıyla yükleyin. `.git`, `node_modules`, testler ve geliştirme dosyaları statik sunucu yüklemesine dahil edilmez. GitHub’a gönderim, canlı hosting dağıtımının doğrulandığı anlamına gelmez.
-
-Yerel `sunucu-guncel/` ve ZIP dosyası ayrı yükleme kopyalarıdır. `.github-publish/` ayrı Git gönderim klasörüdür; GitHub kaynaklarıyla karıştırılmamalıdır.
+Yalnızca `public/` içeriğini web köküne yükleyin. GitHub’a gönderim canlı yayını doğrulamaz.
 
 Fotoğraflar, eserler ve marka varlıkları için bu depoda yeniden kullanım lisansı verilmez. Manrope font lisansı `assets/fonts/manrope/OFL.txt` içindedir.
 
@@ -91,17 +98,15 @@ Static website; no build step required.
 
 ## Upload
 
-Upload these files and folders together, preserving their structure:
+Upload only the contents of `public/` to the web root. Include all five entries.
 
 - `index.html`
-- `styles.css`
+- `robots.txt`
 - `assets/` (images and fonts)
 - `books/` (including local covers and inventory)
 - `art/` (`index.html`, `art.css`, `catalog.js`, `data.js`, `shop.js` and photos)
 
 Art page: `art/` (the previous `art/index.html` address remains valid). Relative links support subdirectory hosting. Open `art/index.html` explicitly when previewing without a web server.
-
-The project root is the source for this audit. `sunucu-guncel/` and `sunucu-guncel.zip` are synchronized upload copies; upload their contents together. `.github-publish/` is a separate publishing checkout and is not automatically synchronized.
 
 ## Soft opening and visual theme
 

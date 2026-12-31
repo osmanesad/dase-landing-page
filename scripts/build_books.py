@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOKS = ROOT / 'books'
+BOOKS = ROOT / 'public/books'
+DATA = ROOT / 'data/books'
 ORIGIN = 'https://dasecoffee.co'
 PUBLIC_META = ('description', 'descriptionExcerpt', 'excerptSource', 'excerptTruncated', 'pageCount', 'language', 'addedAt', 'sources', 'cover')
 
@@ -33,19 +34,19 @@ def public_metadata(metadata):
 
 def build():
     inventory = load_inventory()
-    raw = json.loads((BOOKS / 'metadata.json').read_text(encoding='utf8'))
+    raw = json.loads((DATA / 'metadata.json').read_text(encoding='utf8'))
     # Conflicting provider facts stay unpublished until explicitly verified in
     # curated.json. Keeping both source records is not a resolution.
     for info in raw.values():
         for conflict in info.get('reviewNotes', []):
             if conflict.get('field') in ('pageCount','language'):
                 info.pop(conflict['field'], None)
-    excerpts_path = BOOKS / 'excerpts.json'
+    excerpts_path = DATA / 'excerpts.json'
     excerpts = json.loads(excerpts_path.read_text(encoding='utf8')) if excerpts_path.exists() else {}
     for isbn, info in excerpts.items():
         original = raw.get(isbn, {})
         raw[isbn] = {**original, **info, 'sources':list(dict.fromkeys(original.get('sources', []) + [info['excerptSource']]))}
-    curated_path = BOOKS / 'curated.json'
+    curated_path = DATA / 'curated.json'
     curated = json.loads(curated_path.read_text(encoding='utf8')) if curated_path.exists() else {}
     for isbn, info in curated.items():
         original = raw.get(isbn, {})

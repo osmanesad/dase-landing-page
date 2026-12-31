@@ -9,3 +9,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+/arsiv/
+/denemeler/
+.DS_Store

@@ -64,8 +64,8 @@ def main():
     parser.add_argument('--missing-covers-only', action='store_true')
     parser.add_argument('--cached-only', action='store_true', help='Reprocess existing responses without network requests')
     args = parser.parse_args()
-    inventory = json.loads((ROOT/'books/inventory.js').read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))['books']
-    target = ROOT/'books/metadata.json'
+    inventory = json.loads((ROOT/'public/books/inventory.js').read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))['books']
+    target = ROOT/'data/books/metadata.json'
     metadata = json.loads(target.read_text(encoding='utf8'))
     books = [b for b in inventory if not b['cover']] if args.missing_covers_only else sorted(inventory, key=lambda b: (bool(b['cover']), bool(metadata.get(b['isbn'], {}).get('pageCount') and metadata.get(b['isbn'], {}).get('language'))))
     if args.cached_only:

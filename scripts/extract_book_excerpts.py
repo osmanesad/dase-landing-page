@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    target = ROOT/'books/excerpts.json'
+    target = ROOT/'data/books/excerpts.json'
     output = json.loads(target.read_text(encoding='utf8')) if target.exists() else {}
     output = {isbn:item for isbn,item in output.items()
               if 'telif hakları dolayısıyla' not in item.get('descriptionExcerpt','').lower()

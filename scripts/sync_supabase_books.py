@@ -66,7 +66,7 @@ def main():
         total = response.headers.get('Content-Range', '').rsplit('/',1)[-1]
     if not total.isdigit() or int(total) != len(rows):
         raise ValueError('Truncated projection refused; use an atomic snapshot endpoint for larger catalogs')
-    target = ROOT/'books/inventory.js'
+    target = ROOT/'public/books/inventory.js'
     inventory = json.loads(target.read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
     output = project_snapshot(rows, inventory)
     if args.write:

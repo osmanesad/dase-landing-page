@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 
-TARGET = Path(__file__).resolve().parents[1] / "books/inventory.js"
+TARGET = Path(__file__).resolve().parents[1] / "public/books/inventory.js"
 PREFIX = "window.DASE_BOOKS = "
 
 

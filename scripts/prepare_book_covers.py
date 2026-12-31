@@ -9,8 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
-    raw = json.loads((ROOT/'books/metadata.json').read_text(encoding='utf8'))
-    curated = json.loads((ROOT/'books/curated.json').read_text(encoding='utf8'))
+    raw = json.loads((ROOT/'data/books/metadata.json').read_text(encoding='utf8'))
+    curated = json.loads((ROOT/'data/books/curated.json').read_text(encoding='utf8'))
     for isbn, item in curated.items():
         raw[isbn] = {**raw.get(isbn, {}), **item}
     out = ROOT/'.audit-tools/cache/cover-review'

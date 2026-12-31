@@ -5,8 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 (async () => {
-  const root = path.resolve(__dirname,'..');
-  const out = path.join(root,'.audit-tools/books'); fs.mkdirSync(out,{recursive:true});
+  const root = path.resolve(__dirname,'..','public');
+  const out = path.join(root,'../.audit-tools/books'); fs.mkdirSync(out,{recursive:true});
   const browser = await chromium.launch({channel:'chrome',headless:true});
   const page = await browser.newPage();
   const errors = [], failed = [], checks = [];

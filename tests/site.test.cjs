@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { JSDOM, VirtualConsole } = require('jsdom');
-const root = path.resolve(__dirname, '..');
+const root = path.resolve(__dirname, '..', 'public');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
 function page(file, options = {}) {
@@ -673,9 +673,11 @@ test('books: public fields, search, categories, stock and language', () => {
   assert.notEqual(d.querySelector('.isbn').textContent,firstIsbn);
   assert.equal(new URL(w.location.href).searchParams.get('page'),'2');
   assert.equal(d.querySelector('#pagination [aria-current]').textContent,'2');
-  click(d, '#pagination a[href="?page=19"]');
-  assert.equal(d.querySelectorAll('article').length,13);
-  assert(d.querySelector('#page-summary').textContent.includes('433–445'));
+  const lastPage = Math.ceil(books.length / 24);
+  const offset = (lastPage - 1) * 24;
+  click(d, `#pagination a[href="?page=${lastPage}"]`);
+  assert.equal(d.querySelectorAll('article').length, books.length - offset);
+  assert(d.querySelector('#page-summary').textContent.includes(`${offset + 1}–${books.length}`));
   const query = d.querySelector('#query');
   const update = () => query.dispatchEvent(new w.Event('input', { bubbles: true }));
   query.value = '978-975-07-1853-3';

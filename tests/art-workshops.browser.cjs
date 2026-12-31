@@ -2,7 +2,7 @@
 const {chromium}=require(process.env.DASE_PLAYWRIGHT_PATH||'playwright');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 (async()=>{
-  const root=path.resolve(__dirname,'..'),out=path.join(root,'.audit-tools/workshops');fs.mkdirSync(out,{recursive:true});
+  const root=path.resolve(__dirname,'..','public'),out=path.join(root,'../.audit-tools/workshops');fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({channel:'chrome',headless:true});
   const page=await browser.newPage({acceptDownloads:true});
   const errors=[],failed=[],requests=[],checks=[];

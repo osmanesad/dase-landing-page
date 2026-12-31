@@ -3,7 +3,7 @@
 python scripts/enrich_books.py [--google] [--limit N]
 GOOGLE_BOOKS_API_KEY is optional; Google can rate-limit unidentified requests.
 Existing covers are retained. New cover candidates need explicit human approval
-in books/metadata.json before being downloaded by approve_book_covers.py.
+in data/books/metadata.json before being downloaded by approve_book_covers.py.
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / '.audit-tools/cache/book-metadata'
-TARGET = ROOT / 'books/metadata.json'
+TARGET = ROOT / 'data/books/metadata.json'
 
 
 class RateLimited(Exception):
@@ -76,7 +76,7 @@ def main():
     parser.add_argument('--limit', type=int, default=445)
     parser.add_argument('--details', action='store_true', help='Fetch edition languages and ISBN-specific cover IDs')
     args = parser.parse_args()
-    inventory = json.loads((ROOT / 'books/inventory.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))['books']
+    inventory = json.loads((ROOT / 'public/books/inventory.js').read_text(encoding='utf8').split('=', 1)[1].strip().rstrip(';'))['books']
     metadata = json.loads(TARGET.read_text(encoding='utf8')) if TARGET.exists() else {}
     books = sorted(inventory, key=lambda b: bool(b['cover']))[:args.limit]
     for offset in range(0, len(books), 20):
